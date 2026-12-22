@@ -3,7 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#EEF0EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14201A" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <title>Home · Amberline</title>
+<script src="../shared/theme.js"></script>
 <meta name="description" content="A concept home screen for Amberline, an invoicing and cash-flow app for freelancers. A design mockup by Ash.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ash · Concept sites">
@@ -15,7 +20,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The Amberline landing page: Know what is coming, and when">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B1F3A'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23173A2B'/%3E%3Crect x='13' y='6' width='6' height='20' rx='1.5' fill='%23E9A23B'/%3E%3C/svg%3E">
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("motion")</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -257,9 +262,94 @@ dialog::backdrop{background:rgba(10,18,11,.45)}
 .cols>*{min-width:0}
 /* the table scrolls inside its own panel; anchoring it keeps the absolutely positioned sr-only labels inside that scroller */
 .table{position:relative}
+
+/* ================= Mobile app layout (phones up to 760px) ================= */
+.m-bar{display:none}
+@media (max-width:760px){
+  body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+  /* top app bar */
+  .m-bar{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:20;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:color-mix(in srgb,var(--bg) 86%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--border)}
+  .m-logo .nav-mark{height:20px}
+  .m-logo a{display:inline-flex;align-items:center;min-height:40px}
+  .m-me{width:34px;height:34px;border-radius:50%;background:var(--forest-800);color:#EEF0EC;display:grid;place-items:center;font-weight:600;font-size:13px}
+
+  /* sidebar becomes a bottom tab bar */
+  .side{position:fixed;left:0;right:0;bottom:0;z-index:30;flex-direction:row;padding:6px 6px calc(6px + env(safe-area-inset-bottom));border:0;border-top:1px solid var(--border);background:color-mix(in srgb,var(--surface) 92%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px)}
+  .side .home,.plan-card,.me{display:none}
+  .side nav{flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:2px}
+  .side nav a{position:relative;flex-direction:column;justify-content:center;gap:3px;min-height:54px;padding:4px 2px;font-size:11px;font-weight:500;text-align:center;border-radius:12px}
+  .side nav a[aria-current="page"]{background:transparent;color:var(--paid);font-weight:600}
+  .side nav a[aria-current="page"] .icon{background:var(--paid-bg);border-radius:999px;padding:3px 14px;width:auto;height:26px;box-sizing:border-box;width:50px}
+  .side nav .icon{width:22px;height:22px}
+  .side nav .count{position:absolute;top:2px;left:calc(50% + 6px);margin:0;font-size:10px;padding:0 6px;line-height:16px}
+
+  /* greeting + floating New invoice button */
+  .top{padding:18px 16px 2px}
+  .top h1{font-size:26px}
+  #btn-new{display:none}   /* phones start a bill from the "New bill" tab in the bottom bar */
+  .content{padding:14px 16px 88px;gap:14px}
+
+  /* summary as a 2 x 2 grid */
+  .stats{grid-template-columns:1fr 1fr;gap:10px}
+  .stat{padding:14px;border-radius:14px}
+  .stat .k{font-size:12px;gap:6px}
+  .stat .v{font-size:22px}
+  .stat .s{font-size:12px}
+  .panel{border-radius:16px}
+  .panel-head{padding:14px 16px}
+  .mline{padding:16px}
+  .legend{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;font-size:13px}
+
+  /* filter tabs scroll sideways in one row */
+  .tabs{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:0 16px;scrollbar-width:none;-webkit-overflow-scrolling:touch;width:calc(100% + 32px)}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs button{flex:none;min-height:40px}
+
+  /* invoice table becomes a list of cards */
+  .table{overflow:visible}
+  .table table,.table tbody{display:block;min-width:0;width:100%}
+  .table thead{display:none}
+  .table tr{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;row-gap:8px;padding:14px 16px;border-bottom:1px solid var(--border)}
+  .table tr:last-child{border-bottom:0}
+  .table td{display:block;padding:0;border:0}
+  .table td:nth-child(1){grid-column:1;grid-row:1}
+  .table td.amt{grid-column:2;grid-row:1;align-self:start;font-weight:600}
+  .table td:nth-child(2){grid-column:1;grid-row:2;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+  .table td:nth-child(2) small{display:inline}
+  .table td:nth-child(3){grid-column:2;grid-row:2;align-self:center;text-align:right;font-size:13px;color:var(--fg-muted)}
+  .table td.act{grid-column:1/-1;grid-row:3;display:flex;gap:8px;text-align:left}
+  .table td.act:empty{display:none}
+  .table td.act .btn{margin:0;flex:1;min-height:40px;justify-content:center}
+  .table td.empty{grid-column:1/-1}
+
+  /* dialog slides up as a bottom sheet */
+  dialog{width:100%;max-width:100%;margin:auto 0 0;border-radius:22px 22px 0 0;border-bottom:0;max-height:92dvh}
+  dialog[open]{animation:sheetUp .35s cubic-bezier(.2,.8,.2,1)}
+  .dlg{padding:22px 18px calc(18px + env(safe-area-inset-bottom))}
+  .dlg-actions .btn{flex:1;justify-content:center;min-height:48px}
+  @keyframes sheetUp{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+
+  /* toast sits above the tab bar */
+  .toast{margin-bottom:calc(84px + env(safe-area-inset-bottom))}
+}
+@media (max-width:360px){.stat .v{font-size:19px}}
+@media (max-width:760px) and (prefers-reduced-motion: reduce){dialog[open]{animation:none}}
+
+/* rows open their bill */
+.table tr[data-bill]{cursor:pointer}
+.table tr[data-bill]:hover td{background:var(--sunken)}
+.row-link{color:inherit}
+.row-link:hover{text-decoration:underline;text-underline-offset:3px}
+.side nav a[href="#"][aria-disabled="true"]{opacity:.55}
+.reset-demo{margin-top:6px;align-self:flex-start;font:inherit;font-size:13px;background:none;border:0;padding:4px 0;color:var(--fg-muted);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.demo-bar{font-size:12px;font-weight:500;text-align:center;padding:7px 16px;background:var(--fg);color:var(--bg)}
+.panel-link{color:inherit}
+.panel-link span{color:var(--accent-text);display:inline-block;transition:transform .2s}
+.panel-link:hover span{transform:translateX(3px)}
 </style>
 </head>
 <body>
+<aside class="demo-bar" aria-label="Demo notice">Concept demo by Ash · sample data</aside>
 <div class="app">
   <aside class="side">
     <a href="../" class="home" aria-label="Amberline home"><svg class="nav-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 5402 926" aria-hidden="true" xmlns:c2pa="http://c2pa.org/manifest">
@@ -270,20 +360,19 @@ dialog::backdrop{background:rgba(10,18,11,.45)}
 </svg></a>
     <nav aria-label="App">
       <a href="./" aria-current="page"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>Home</a>
-      <a href="#" aria-disabled="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg>Invoices<span class="count" id="side-late">1</span></a>
-      <a href="#" aria-disabled="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2 .6 3 2.8 3 6"/></svg>Clients</a>
-      <a href="#" aria-disabled="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>Tax pot</a>
-      <a href="#" aria-disabled="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19h16M5 15l4-5 4 3 6-7"/></svg>Forecast</a>
-      <a href="#" aria-disabled="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/></svg>Settings</a>
+      <a href="new/"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New bill</a>
+      <a href="tax/"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>Tax pot</a>
+      <a href="forecast/"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19h16M5 15l4-5 4 3 6-7"/></svg>Forecast</a>
     </nav>
-    <div class="plan-card"><b>Amberline Pro</b><span>Unlimited clients, tax pot and forecast.</span></div>
+    <div class="plan-card"><b>Amberline Pro</b><span>Unlimited clients, tax pot and forecast.</span><button type="button" class="reset-demo" id="reset-demo">Reset the demo</button></div>
     <div class="me"><i aria-hidden="true">AS</i><span>Ash<span>Studio Ash</span></span></div>
   </aside>
 
   <div class="main">
+    <div class="m-bar" role="region" aria-label="Account"><span class="m-logo"></span><span class="m-me" aria-label="Ash, Studio Ash">AS</span></div>
     <header class="top">
       <div class="reveal" style="--i:0"><h1>Good afternoon, Ash</h1><p>Thursday, 15 October</p></div>
-      <button class="btn btn-primary reveal" style="--i:1" type="button" id="btn-new"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New invoice</button>
+      <div class="top-act"><button type="button" class="theme-btn" data-theme-toggle aria-label="Switch theme"><svg class="t-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="t-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button><button class="btn btn-primary reveal" style="--i:1" type="button" id="btn-new"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New bill</button></div>
     </header>
 
     <main class="content">
@@ -295,7 +384,7 @@ dialog::backdrop{background:rgba(10,18,11,.45)}
       </section>
 
       <section class="panel reveal" style="--i:6" aria-labelledby="ml-h">
-        <div class="panel-head"><h2 id="ml-h">October, on the line</h2><p>Every invoice this month, by where its money is</p></div>
+        <div class="panel-head"><h2 id="ml-h">October, on the line</h2><p>Every bill this month, by where its money is</p></div>
         <div class="mline">
           <div class="bar" id="bar" role="img" aria-label=""><span id="b-paid" style="background:var(--paid)"></span><span id="b-in" style="background:var(--accent)"></span><span id="b-late" style="background:var(--clay-500)"></span><span id="b-draft" style="background:var(--stone-300)"></span></div>
           <div class="legend"><span><i style="background:var(--paid)"></i>Paid <b class="money" id="l-paid"></b></span><span><i style="background:var(--accent)"></i>On its way <b class="money" id="l-in"></b></span><span><i style="background:var(--clay-500)"></i>Overdue <b class="money" id="l-late"></b></span><span><i style="background:var(--stone-300)"></i>Draft <b class="money" id="l-draft"></b></span></div>
@@ -305,8 +394,8 @@ dialog::backdrop{background:rgba(10,18,11,.45)}
       <div class="cols">
         <section class="panel reveal" style="--i:7" aria-labelledby="inv-h">
           <div class="panel-head">
-            <h2 id="inv-h">Invoices</h2>
-            <div class="tabs" role="group" aria-label="Filter invoices" id="tabs">
+            <h2 id="inv-h">Bills</h2>
+            <div class="tabs" role="group" aria-label="Filter bills" id="tabs">
               <button type="button" data-f="all" aria-pressed="true">All <span class="n"></span></button>
               <button type="button" data-f="in" aria-pressed="false">On its way <span class="n"></span></button>
               <button type="button" data-f="late" aria-pressed="false">Overdue <span class="n"></span></button>
@@ -332,7 +421,7 @@ dialog::backdrop{background:rgba(10,18,11,.45)}
               </div>
             </div>
             <section class="panel peel-content" id="peel-content" aria-labelledby="pot-h">
-              <div class="panel-head"><h2 id="pot-h">Tax pot</h2><p>Q4 estimate due 15 Jan</p></div>
+              <div class="panel-head"><h2 id="pot-h"><a class="panel-link" href="tax/">Tax pot <span aria-hidden="true">&rarr;</span></a></h2><p>Q4 estimate due 15 Jan</p></div>
               <div class="pot">
                 <span class="v money" id="pot-v"></span>
                 <div class="meter" role="progressbar" aria-label="Tax pot progress toward the Q4 estimate" aria-valuemin="0" aria-valuemax="5200" id="pot-m"><span id="pot-fill"></span></div>
@@ -344,7 +433,7 @@ dialog::backdrop{background:rgba(10,18,11,.45)}
           </div>
 
           <section class="panel reveal" style="--i:9" aria-labelledby="fc-h">
-            <div class="panel-head"><h2 id="fc-h">Next 90 days</h2><p>Lowest point flagged</p></div>
+            <div class="panel-head"><h2 id="fc-h"><a class="panel-link" href="forecast/">Next 90 days <span aria-hidden="true">&rarr;</span></a></h2><p>Lowest point flagged</p></div>
             <div class="chart-wrap"><svg class="chart" viewBox="0 0 560 200" role="img" aria-label="Cash forecast for the next 90 days: balance stays between about $4 thousand and $8 thousand dollars, with the lowest point of $4,115 in early November.">
           <line class="grid" x1="36" x2="544" y1="148.6" y2="148.6"/><text class="axis" x="0" y="152.6">$4k</text><line class="grid" x1="36" x2="544" y1="105.7" y2="105.7"/><text class="axis" x="0" y="109.7">$8k</text><line class="grid" x1="36" x2="544" y1="62.9" y2="62.9"/><text class="axis" x="0" y="66.9">$12k</text><line class="grid" x1="36" x2="544" y1="20.0" y2="20.0"/><text class="axis" x="0" y="24.0">$16k</text><text class="axis" x="64.2" y="194" text-anchor="middle">Oct</text><text class="axis" x="239.2" y="194" text-anchor="middle">Nov</text><text class="axis" x="408.5" y="194" text-anchor="middle">Dec</text>
           <line class="today" x1="171.5" x2="171.5" y1="14" y2="170"/>
@@ -384,27 +473,24 @@ dialog::backdrop{background:rgba(10,18,11,.45)}
 
 <div class="toast" id="toast" role="status" aria-live="polite"><i aria-hidden="true"></i><span id="toast-t"></span></div>
 
+<script src="../shared/store.js"></script>
 <script>
 (function () {
   var reduced = !document.documentElement.classList.contains("motion");
   var $ = function (id) { return document.getElementById(id); };
   var MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   var TODAY = new Date(2026, 9, 15);
-  var paidEarlier = 4070, pot = 3812, POT_GOAL = 5200, nextId = 149;
-  var inv = [
-    { id: 145, client: "Oakmere Coffee", desc: "Menu design", amt: 1850, due: new Date(2026, 9, 15), state: "in", note: "Opened yesterday" },
-    { id: 139, client: "Haldane & Co", desc: "Pitch deck", amt: 1800, due: new Date(2026, 9, 3), state: "late", note: "Reminder sent 5 days ago" },
-    { id: 148, client: "Kestrel Films", desc: "Title cards", amt: 3600, due: null, state: "draft", note: "Not sent yet" },
-    { id: 147, client: "Northvale Expeditions", desc: "Trail guide layout", amt: 2400, due: new Date(2026, 9, 24), state: "in", note: "Opened 2 days ago" },
-    { id: 146, client: "Fernhill Bakery", desc: "Packaging labels", amt: 980, due: new Date(2026, 9, 29), state: "in", note: "Not opened yet" },
-    { id: 142, client: "Brightside Studio", desc: "Brand refresh", amt: 3150, due: new Date(2026, 9, 9), state: "paid", note: "Paid 8 Oct" },
-    { id: 141, client: "Lumen Press", desc: "Book cover", amt: 2100, due: new Date(2026, 9, 1), state: "paid", note: "Paid 30 Sep" }
-  ];
-  var feed = [
-    ["in", "Oakmere Coffee opened INV-0145", "Yesterday, 16:20"],
-    ["late", "Reminder sent to Haldane & Co", "5 days ago"],
-    ["paid", "Brightside Studio paid $3,150", "8 Oct · $788 to your tax pot"]
-  ];
+  var POT_GOAL = 5200, nextId = 149, paidEarlier = AL.paidEarlier, pot, inv, feed, potItems;
+  function toDash(b) {
+    return { id: b.id, client: b.client, desc: b.items[0][0] + (b.items.length > 1 ? " +" + (b.items.length - 1) + " more" : ""), amt: AL.amount(b), due: AL.parse(b.due), state: b.state, note: b.note };
+  }
+  function sync() {
+    inv = AL.bills().map(toDash);
+    feed = AL.feed();
+    pot = AL.pot();
+    potItems = AL.potItems().map(function (p) { return [p[0], p[1], p[2]]; });
+  }
+  sync();
   var filter = "all";
   var potItems = [["Brightside Studio", "8 Oct", 787.5], ["Lumen Press", "30 Sep", 525], ["Earlier this quarter", "Jul to Sep", 2499.5]];
   function renderUnder() {
@@ -447,12 +533,12 @@ dialog::backdrop{background:rgba(10,18,11,.45)}
   function renderSummary() {
     var pd = sum("paid"), ins = sum("in"), lt = sum("late"), dr = sum("draft");
     setMoney("s-coming", ins + lt);
-    $("s-coming-n").textContent = (count("in") + count("late")) + " invoices on their way";
+    $("s-coming-n").textContent = (count("in") + count("late")) + " bills on their way";
     setMoney("s-paid", pd + paidEarlier);
     setMoney("s-pot", pot);
     setMoney("s-late", lt);
-    $("s-late-n").textContent = count("late") ? count("late") + (count("late") === 1 ? " invoice needs a nudge" : " invoices need a nudge") : "Nothing overdue";
-    $("side-late").textContent = count("late"); $("side-late").hidden = !count("late");
+    $("s-late-n").textContent = count("late") ? count("late") + (count("late") === 1 ? " bill needs a nudge" : " bills need a nudge") : "Nothing overdue";
+    ($("side-late")||{style:{}}).textContent = count("late"); ($("side-late")||{style:{}}).hidden = !count("late");
     $("b-paid").style.flexGrow = pd; $("b-in").style.flexGrow = ins; $("b-late").style.flexGrow = lt; $("b-draft").style.flexGrow = dr;
     setMoney("l-paid", pd); setMoney("l-in", ins); setMoney("l-late", lt); setMoney("l-draft", dr);
     $("bar").setAttribute("aria-label", "This month: " + usd(pd) + " paid, " + usd(ins) + " on its way, " + usd(lt) + " overdue, " + usd(dr) + " in drafts.");
@@ -474,7 +560,7 @@ dialog::backdrop{background:rgba(10,18,11,.45)}
       if (i.state === "late") acts = '<button class="btn btn-ghost btn-sm" data-a="remind" data-id="' + i.id + '">Remind</button><button class="btn btn-ghost btn-sm" data-a="paid" data-id="' + i.id + '">Mark paid</button>';
       if (i.state === "in") acts = '<button class="btn btn-ghost btn-sm" data-a="paid" data-id="' + i.id + '">Mark paid</button>';
       var cls = i.id === enterId ? "enter" : i.id === flashId ? "flash" : "";
-      return '<tr class="' + cls + '"><td><b>' + esc(i.client) + '</b><small class="ref">INV-0' + i.id + " · " + esc(i.desc) + "</small></td>" +
+      return '<tr class="' + cls + '" data-bill="' + i.id + '"><td><b><a class="row-link" href="bill/?id=' + i.id + '">' + esc(i.client) + '</a></b><small class="ref">INV-0' + i.id + " · " + esc(i.desc) + "</small></td>" +
         '<td><span class="pill ' + PILL[i.state] + '">' + LABEL[i.state] + '</span><small>' + esc(i.note) + "</small></td>" +
         "<td>" + dueText(i) + '</td><td class="amt"><span class="money">' + moneyHTML(i.amt) + '</span></td><td class="act">' + acts + "</td></tr>";
     }).join("");
@@ -501,24 +587,21 @@ dialog::backdrop{background:rgba(10,18,11,.45)}
 
   // actions
   $("rows").addEventListener("click", function (e) {
+    if (!e.target.closest("button,a")) { var tr = e.target.closest("tr[data-bill]"); if (tr) { location.href = "bill/?id=" + tr.getAttribute("data-bill"); return; } }
     var b = e.target.closest("button[data-a]"); if (!b) return;
     var id = Number(b.getAttribute("data-id")), i = inv.filter(function (x) { return x.id === id; })[0], a = b.getAttribute("data-a");
     if (a === "paid") {
-      i.state = "paid"; i.note = "Paid today"; i.due = TODAY;
-      var share = Math.round(i.amt * 0.25 * 100) / 100; pot += share;
-      potItems.unshift([i.client, "Today", share]);
-      log("paid", i.client + " paid " + usd(i.amt), "Just now · " + usd(Math.round(share)) + " to your tax pot");
-      toast(i.client + " paid " + usd(i.amt) + ". " + usd(Math.round(share)) + " moved to your tax pot.");
+      var nb = AL.markPaid(id, "Marked as paid");
+      toast(i.client + " paid " + usd(i.amt) + ". " + usd(Math.round(nb.tax)) + " moved to your tax pot.");
       bounce();
     } else if (a === "remind") {
-      i.note = "Reminder sent just now";
-      log("late", "Reminder sent to " + i.client, "Just now · friendly tone");
+      AL.remind(id, "friendly");
       toast("Reminder sent to " + i.client + ".");
     } else if (a === "send") {
-      i.state = "in"; i.note = "Sent just now"; i.due = new Date(TODAY.getTime() + 14 * 864e5);
-      log("in", "Invoice sent to " + i.client, "Just now · " + usd(i.amt));
-      toast("Invoice sent to " + i.client + ".");
+      AL.send(id);
+      toast("Bill sent to " + i.client + ".");
     }
+    sync(); renderFeed(true); if (typeof renderUnder === "function") renderUnder();
     renderSummary(); renderRows(null, id);
     var again = document.querySelector('button[data-id="' + id + '"]') || $("btn-new");
     again.focus({ preventScroll: true });
@@ -556,7 +639,7 @@ dialog::backdrop{background:rgba(10,18,11,.45)}
       document.querySelectorAll("#f-due button").forEach(function (o) { o.setAttribute("aria-pressed", String(o === b)); });
     });
   });
-  $("btn-new").addEventListener("click", function () { $("f-err").textContent = ""; note(); dlg.showModal(); $("f-amt").focus(); $("f-amt").select(); });
+  $("btn-new").addEventListener("click", function () { location.href = "new/"; });
   $("f-draft").addEventListener("click", function () { sendMode = false; $("dlg-form").requestSubmit ? $("dlg-form").requestSubmit() : submit(); });
   $("f-send").addEventListener("click", function () { sendMode = true; });
   $("dlg-form").addEventListener("submit", function (e) { e.preventDefault(); submit(); });
@@ -577,6 +660,7 @@ dialog::backdrop{background:rgba(10,18,11,.45)}
     $("btn-new").focus();
   }
 
+  $("reset-demo").addEventListener("click", function () { AL.reset(); sync(); renderSummary(); renderRows(); renderFeed(false); if (typeof renderUnder === "function") renderUnder(); toast("Demo reset. All sample bills are back."); });
   renderSummary(); renderRows(); renderFeed(false);
 })();
 </script>
@@ -704,10 +788,22 @@ void main () { vec2 uv = clamp(vUv, vec2(0.001), vec2(uMaxX - 0.001, 0.999)); ve
   wrap.addEventListener("pointerleave", function () { ptr.u = FAR; peel.target = 0; start(); });
   new ResizeObserver(function () { size(); start(); }).observe(output);
   window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function () { syncShine(); dirty = true; capture(); });
+  window.addEventListener("amberline:theme", function () { requestAnimationFrame(function () { syncShine(); dirty = true; capture(); }); });
   size(); syncShine();
   (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () { setTimeout(capture, 1600); });
 })();
 </script>
 <script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[aria-disabled="true"]');if(a)e.preventDefault()});</script>
+
+<script>
+/* Phone app bar: reuse the sidebar logo */
+(function () {
+  var home = document.querySelector(".side .home"), slot = document.querySelector(".m-logo");
+  if (!home || !slot) return;
+  var c = home.cloneNode(true);
+  c.querySelectorAll("[id]").forEach(function (el) { el.removeAttribute("id"); });
+  slot.appendChild(c);
+})();
+</script>
 </body>
 </html>

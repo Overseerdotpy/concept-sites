@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Amberline case study · Ash</title>
+<script src="../shared/theme.js"></script>
 <meta name="description" content="Case study: designing Amberline, a concept invoicing and cash-flow app for freelancers.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ash · Concept sites">
@@ -15,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The Amberline landing page: Know what is coming, and when">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B1F3A'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23173A2B'/%3E%3Crect x='13' y='6' width='6' height='20' rx='1.5' fill='%23E9A23B'/%3E%3C/svg%3E">
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver" in window)document.documentElement.classList.add("motion")</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -203,6 +204,21 @@ section.block{padding-top:104px}
 .motion .rise{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
 .motion .rise.in{opacity:1;transform:none}
 @media (prefers-reduced-motion: reduce){.moments i{animation:none!important}}
+.prose a{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px;color:var(--accent-text,inherit)}
+
+.phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 24px;margin-top:8px}
+.phones figure{margin:0}
+.phones img{display:block;width:100%;height:auto;aspect-ratio:540/920;object-fit:cover;object-position:top;border-radius:28px;border:1px solid var(--border);background:var(--surface);box-shadow:0 24px 48px -32px rgba(20,32,26,.35)}
+.phones figcaption{margin-top:12px;font-size:14px;line-height:1.5;color:var(--fg-muted);max-width:30em}
+.decisions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px 48px}
+.decisions h3{font-size:18px;font-weight:600;letter-spacing:-.01em;margin:0 0 8px}
+.decisions p{color:var(--fg-2);font-size:16px;line-height:1.6;margin:0}
+@media (max-width:760px){
+  .phones{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:72%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;-webkit-overflow-scrolling:touch}
+  .phones figure{scroll-snap-align:start}
+}
+.card-white .cap{color:#586058}
+.phones:focus-visible{outline:2px solid var(--fg);outline-offset:6px;border-radius:12px}
 </style>
 </head>
 <body>
@@ -218,16 +234,19 @@ section.block{padding-top:104px}
   </g>
 </svg>
 </h1>
-    <p class="lede">Brand, logo and motion, a landing page and product UI for an invoicing app that shows freelancers their money on its way to them.</p>
+    <p class="lede">Brand, logo and motion, a landing page and product UI for an invoicing app that shows freelancers their money on its way to them. Designed for the phone and the desktop, with twelve pages you can click through.</p>
     <dl class="meta">
       <div><dt>Role</dt><dd>Brand, UI/UX design, motion and front-end build</dd></div>
-      <div><dt>Deliverables</dt><dd>Color and type system, logo set, logo animation, landing page, dashboard</dd></div>
+      <div><dt>Deliverables</dt><dd>Color and type system, logo set, logo animation, landing page, phone versions, a 12-page clickable demo</dd></div>
       <div><dt>Built with</dt><dd>HTML, CSS, JavaScript, outlined SVG, Tailwind v4 tokens</dd></div>
       <div><dt>Year</dt><dd>2026</dd></div>
     </dl>
     <div class="links">
       <a class="btn btn-primary" href="../">View the landing page</a>
       <a class="btn btn-ghost" href="../app/">Open the dashboard</a>
+      <a class="btn btn-ghost" href="../app/new/">Send a bill</a>
+      <a class="btn btn-ghost" href="../pay/">The client's bill</a>
+      <a class="btn btn-ghost" href="../start/">Sign up</a>
       <a class="btn btn-ghost" href="../logo/">Logo guidelines</a>
     </div>
   </section>
@@ -325,14 +344,14 @@ section.block{padding-top:104px}
 </div><div class="t"><span class="n">04 · Vector rebuild</span><h3>Cut from the real letters</h3><p>Familjen has no single-story "a", so I cut one from its "d". Its stem matches the l's exactly, which made the animation possible.</p></div></div>
     </div>
     <div class="grid2" style="margin-top:16px">
-      <div class="card" style="background:#FFFFFF"><div style="display:grid;place-items:center;padding:12px 0"><svg class="wm-step" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 5136 922" role="img" aria-label="Final version: single-story a, with an amber l exactly as thick as the other strokes" xmlns:c2pa="http://c2pa.org/manifest">
+      <div class="card card-white" style="background:#FFFFFF"><div style="display:grid;place-items:center;padding:12px 0"><svg class="wm-step" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 5136 922" role="img" aria-label="Final version: single-story a, with an amber l exactly as thick as the other strokes" xmlns:c2pa="http://c2pa.org/manifest">
   <g transform="translate(3.8 867.2) scale(1 -1)">
     <path fill="#14201A" d="M276.75 -12.75Q344.25 -12.75 384.5 13.875Q424.75 40.5 444.5 78.0H468.5V0.0H605.0V612.75H456.5V532.5H432.5Q411.25 569.25 373.5 591.0Q335.75 612.75 276.25 612.75Q197.25 612.75 143.75 573.75Q90.25 534.75 63.25 464.625Q36.25 394.5 36.25 300.75Q36.25 209.25 62.875 138.375Q89.5 67.5 142.75 27.375Q196.0 -12.75 276.75 -12.75ZM316.0 95.25Q256.5 95.25 223.125 147.125Q189.75 199.0 189.75 300.0Q189.75 401.0 223.125 452.875Q256.5 504.75 316.0 504.75Q380.5 504.75 418.875 449.5Q457.25 394.25 457.25 300.0Q457.25 206.5 418.875 150.875Q380.5 95.25 316.0 95.25Z M730.0 0V600H866.5V509.75H890.5Q906.75 554.75 944.375 584.875Q982.0 615 1049.75 615.0Q1112.5 615.0 1153.875 587.25Q1195.25 559.5 1216.5 509.75H1240.5Q1258.25 556.25 1297.125 585.625Q1336.0 615 1402.25 615.0Q1499.75 615.0 1546.875 551.625Q1594.0 488.25 1594.0 382V0H1445.5V356.0Q1445.5 421.25 1424.25 457.125Q1403.0 493 1355.5 493.0Q1297.5 493.0 1266.875 444.125Q1236.25 395.25 1236.25 323.75V0.0H1087.75V356.0Q1087.75 421.25 1066.5 457.125Q1045.25 493.0 997.75 493.0Q940.5 493.0 909.5 444.125Q878.5 395.25 878.5 323.75V0.0Z M2038.25 -12.75Q1970.75 -12.75 1930.5 13.875Q1890.25 40.5 1870.5 78.0H1846.5V0.0H1710.0V800H1858.5V532.5H1882.5Q1904.0 569.25 1942.0 591.0Q1980.0 612.75 2038.75 612.75Q2117.75 612.75 2171.25 573.75Q2224.75 534.75 2251.75 464.625Q2278.75 394.5 2278.75 300.75Q2278.75 209.25 2252.125 138.375Q2225.5 67.5 2172.25 27.375Q2119.0 -12.75 2038.25 -12.75ZM1999.0 95.25Q2058.5 95.25 2091.875 147.125Q2125.25 199.0 2125.25 300.0Q2125.25 401.0 2091.875 452.875Q2058.5 504.75 1999.0 504.75Q1934.5 504.75 1896.125 449.5Q1857.75 394.25 1857.75 300.0Q1857.75 206.5 1896.125 150.875Q1934.5 95.25 1999.0 95.25Z M2608.25 -15.0Q2468.75 -15.0 2395.75 70.375Q2322.75 155.75 2322.75 300.75Q2322.75 397.75 2355.5 467.875Q2388.25 538.0 2451.5 576.5Q2514.75 615.0 2606.5 615.0Q2737.75 615.0 2807.5 534.25Q2877.25 453.5 2877.25 297.75V264.5H2467.5Q2472.5 185.5 2508.5 138.75Q2544.5 92.0 2608.5 92.0Q2658.0 92 2688.125 121.0Q2718.25 150.0 2728.75 192.0H2869.75Q2859.75 135.5 2829.0 88.625Q2798.25 41.75 2743.75 13.375Q2689.25 -15.0 2608.25 -15.0ZM2467.75 360.5H2732.5Q2728.75 433.25 2696.5 472.875Q2664.25 512.5 2605.5 512.5Q2546.5 512.5 2511.25 474.125Q2476.0 435.75 2467.75 360.5Z M2957.0 0V600H3092.0V492H3116.0Q3122.0 520.75 3138.125 546.875Q3154.25 573.0 3188.0 589.5Q3221.75 606.0 3279.5 606.0H3308.5V471.0H3268.0Q3181.75 471.0 3143.625 427.125Q3105.5 383.25 3105.5 294.0V0.0Z M3662.0 0V600H3810.5V0.0ZM3736.25 672.75Q3696.25 672.75 3675.375 694.125Q3654.5 715.5 3654.5 750.0Q3654.5 784.5 3675.375 805.875Q3696.25 827.25 3736.25 827.25Q3776.5 827.25 3797.25 805.875Q3818.0 784.5 3818.0 750.0Q3818.0 715.5 3797.25 694.125Q3776.5 672.75 3736.25 672.75Z M3935.0 0V600H4071.5V510.0H4095.5Q4113.25 556.25 4151.875 585.625Q4190.5 615.0 4261.5 615.0Q4362.75 615.0 4412.125 551.625Q4461.5 488.25 4461.5 382.0V0.0H4313.0V356Q4313.0 422 4289.5 457.5Q4266.0 493 4213.75 493.0Q4152.0 493 4117.75 444.5Q4083.5 396.0 4083.5 323.75V0.0Z M4823.25 -15.0Q4683.75 -15.0 4610.75 70.375Q4537.75 155.75 4537.75 300.75Q4537.75 397.75 4570.5 467.875Q4603.25 538.0 4666.5 576.5Q4729.75 615.0 4821.5 615.0Q4952.75 615.0 5022.5 534.25Q5092.25 453.5 5092.25 297.75V264.5H4682.5Q4687.5 185.5 4723.5 138.75Q4759.5 92.0 4823.5 92.0Q4873.0 92 4903.125 121.0Q4933.25 150.0 4943.75 192.0H5084.75Q5074.75 135.5 5044.0 88.625Q5013.25 41.75 4958.75 13.375Q4904.25 -15.0 4823.25 -15.0ZM4682.75 360.5H4947.5Q4943.75 433.25 4911.5 472.875Q4879.25 512.5 4820.5 512.5Q4761.5 512.5 4726.25 474.125Q4691.0 435.75 4682.75 360.5Z"/>
     <rect fill="#E9A23B" x="3384.0" y="0.0" width="148.0" height="800.0" rx="14.8"/>
   </g>
 </svg>
 </div><p class="cap" style="margin-top:4px">Final wordmark: every stroke the same weight, the "a" matching the monogram.</p></div>
-      <div class="card" style="background:#FFFFFF"><div style="display:grid;place-items:center;padding:12px 0"><svg class="wm-step" style="opacity:.9" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 5136 922" role="img" aria-label="First version: double-story a, with an amber l noticeably thicker than the other letters" xmlns:c2pa="http://c2pa.org/manifest">
+      <div class="card card-white" style="background:#FFFFFF"><div style="display:grid;place-items:center;padding:12px 0"><svg class="wm-step" style="opacity:.9" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 5136 922" role="img" aria-label="First version: double-story a, with an amber l noticeably thicker than the other letters" xmlns:c2pa="http://c2pa.org/manifest">
   <g transform="translate(3.2 867.2) scale(1 -1)">
     <path fill="#14201A" d="M280.25 -12.75Q198.0 -12.75 144.0 27.375Q90.0 67.5 63.375 138.375Q36.75 209.25 36.75 300.75Q36.75 394.5 63.75 464.625Q90.75 534.75 144.875 573.75Q199.0 612.75 280.0 612.75Q344.25 612.75 384.75 587.25Q425.25 561.75 445 522H469V600H605.5V0.0H469V78H445Q425.25 40.5 385.0 13.875Q344.75 -12.75 280.25 -12.75ZM316.5 95.25Q381.0 95.25 419.375 150.875Q457.75 206.5 457.75 300.0Q457.75 394.25 419.375 449.5Q381.0 504.75 316.5 504.75Q257.0 504.75 223.625 452.875Q190.25 401.0 190.25 300.0Q190.25 199.0 223.625 147.125Q257.0 95.25 316.5 95.25Z M730.0 0V600H866.5V509.75H890.5Q906.75 554.75 944.375 584.875Q982.0 615 1049.75 615.0Q1112.5 615.0 1153.875 587.25Q1195.25 559.5 1216.5 509.75H1240.5Q1258.25 556.25 1297.125 585.625Q1336.0 615 1402.25 615.0Q1499.75 615.0 1546.875 551.625Q1594.0 488.25 1594.0 382V0H1445.5V356.0Q1445.5 421.25 1424.25 457.125Q1403.0 493 1355.5 493.0Q1297.5 493.0 1266.875 444.125Q1236.25 395.25 1236.25 323.75V0.0H1087.75V356.0Q1087.75 421.25 1066.5 457.125Q1045.25 493.0 997.75 493.0Q940.5 493.0 909.5 444.125Q878.5 395.25 878.5 323.75V0.0Z M2038.25 -12.75Q1970.75 -12.75 1930.5 13.875Q1890.25 40.5 1870.5 78.0H1846.5V0.0H1710.0V800H1858.5V532.5H1882.5Q1904.0 569.25 1942.0 591.0Q1980.0 612.75 2038.75 612.75Q2117.75 612.75 2171.25 573.75Q2224.75 534.75 2251.75 464.625Q2278.75 394.5 2278.75 300.75Q2278.75 209.25 2252.125 138.375Q2225.5 67.5 2172.25 27.375Q2119.0 -12.75 2038.25 -12.75ZM1999.0 95.25Q2058.5 95.25 2091.875 147.125Q2125.25 199.0 2125.25 300.0Q2125.25 401.0 2091.875 452.875Q2058.5 504.75 1999.0 504.75Q1934.5 504.75 1896.125 449.5Q1857.75 394.25 1857.75 300.0Q1857.75 206.5 1896.125 150.875Q1934.5 95.25 1999.0 95.25Z M2608.25 -15.0Q2468.75 -15.0 2395.75 70.375Q2322.75 155.75 2322.75 300.75Q2322.75 397.75 2355.5 467.875Q2388.25 538.0 2451.5 576.5Q2514.75 615.0 2606.5 615.0Q2737.75 615.0 2807.5 534.25Q2877.25 453.5 2877.25 297.75V264.5H2467.5Q2472.5 185.5 2508.5 138.75Q2544.5 92.0 2608.5 92.0Q2658.0 92 2688.125 121.0Q2718.25 150.0 2728.75 192.0H2869.75Q2859.75 135.5 2829.0 88.625Q2798.25 41.75 2743.75 13.375Q2689.25 -15.0 2608.25 -15.0ZM2467.75 360.5H2732.5Q2728.75 433.25 2696.5 472.875Q2664.25 512.5 2605.5 512.5Q2546.5 512.5 2511.25 474.125Q2476.0 435.75 2467.75 360.5Z M2957.0 0V600H3092.0V492H3116.0Q3122.0 520.75 3138.125 546.875Q3154.25 573.0 3188.0 589.5Q3221.75 606.0 3279.5 606.0H3308.5V471.0H3268.0Q3181.75 471.0 3143.625 427.125Q3105.5 383.25 3105.5 294.0V0.0Z M3662.0 0V600H3810.5V0.0ZM3736.25 672.75Q3696.25 672.75 3675.375 694.125Q3654.5 715.5 3654.5 750.0Q3654.5 784.5 3675.375 805.875Q3696.25 827.25 3736.25 827.25Q3776.5 827.25 3797.25 805.875Q3818.0 784.5 3818.0 750.0Q3818.0 715.5 3797.25 694.125Q3776.5 672.75 3736.25 672.75Z M3935.0 0V600H4071.5V510.0H4095.5Q4113.25 556.25 4151.875 585.625Q4190.5 615.0 4261.5 615.0Q4362.75 615.0 4412.125 551.625Q4461.5 488.25 4461.5 382.0V0.0H4313.0V356Q4313.0 422 4289.5 457.5Q4266.0 493 4213.75 493.0Q4152.0 493 4117.75 444.5Q4083.5 396.0 4083.5 323.75V0.0Z M4823.25 -15.0Q4683.75 -15.0 4610.75 70.375Q4537.75 155.75 4537.75 300.75Q4537.75 397.75 4570.5 467.875Q4603.25 538.0 4666.5 576.5Q4729.75 615.0 4821.5 615.0Q4952.75 615.0 5022.5 534.25Q5092.25 453.5 5092.25 297.75V264.5H4682.5Q4687.5 185.5 4723.5 138.75Q4759.5 92.0 4823.5 92.0Q4873.0 92 4903.125 121.0Q4933.25 150.0 4943.75 192.0H5084.75Q5074.75 135.5 5044.0 88.625Q5013.25 41.75 4958.75 13.375Q4904.25 -15.0 4823.25 -15.0ZM4682.75 360.5H4947.5Q4943.75 433.25 4911.5 472.875Q4879.25 512.5 4820.5 512.5Q4761.5 512.5 4726.25 474.125Q4691.0 435.75 4682.75 360.5Z"/>
     <rect fill="#E9A23B" x="3383.2" y="0.0" width="210.0" height="800.0" rx="25.2"/>
@@ -385,13 +404,66 @@ section.block{padding-top:104px}
   </section>
 
   <section class="wrap block rise">
+    <div class="head">
+      <div><p class="k2">Both sides of the bill</p><h2>Sending a bill, and getting one.</h2></div>
+      <div class="prose">
+        <p>A bill has two people on it, so I designed both. <a href="../app/new/">New bill</a> is four short steps, each asking one plain question: who is it for, what did you do, when should they pay, then a check of exactly what the client will see before it goes. Errors appear next to the box that needs fixing, in everyday words.</p>
+        <p>The bill you make carries straight through to <a href="../pay/">the client's side</a>: a phone-first page with who it's from, what it's for, the same amber line, and one Pay button. Paying turns the line green and bounces the logo, the same moment the freelancer sees on their dashboard. Both pages are clearly labeled as a demo, and the card is a demo card, so nothing real is ever entered.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap block rise">
+    <div class="head">
+      <div><p class="k2">Mobile</p><h2>Built for the phone, not shrunk onto it.</h2></div>
+      <div class="prose">
+        <p>Freelancers check on money between jobs, so the phone version is designed as its own thing rather than the desktop squeezed down. Each screen asks one question and gives one obvious next step, and the main button sits where a thumb lands.</p>
+        <p>While building the phone version I kept the desktop layout fixed, comparing screenshots before and after each change. Two problems only showed up on a real iPhone. First, Safari wouldn't keep the pinned "How it works" panel in place, which came down to one line of page styling. Even after that fix, the panel jumped as the browser's address bar slid in and out. So on phones the steps now scroll along, each one sliding in and playing as it reaches the screen, while desktop keeps the pinned version. Both problems taught me to test on the device, not just a narrow browser window.</p>
+        <p>Phones open on the same logo animation as desktop, the stem leaving the "a" to become the "l", but only on the first visit, so clicking around never means waiting again. The glass moment is saved for the end of sign-up, where the app icon landing fits the meaning. It adapts an open-source effect (<a href="https://github.com/zanwei/glass-icon-reveal">glass-icon-reveal</a>, MIT license), and phones that can't run it go straight to the home screen.</p>
+      </div>
+    </div>
+    <div class="phones" tabindex="0" role="region" aria-label="Phone screenshots">
+      <figure><img src="img/phone-welcome.jpg" width="540" height="920" loading="lazy" alt="The end of sign-up: the app icon lands in a drop of glass with a welcome."><figcaption>The end of sign-up: the app icon lands in a drop of glass with a welcome.</figcaption></figure>
+      <figure><img src="img/phone-hero.jpg" width="540" height="920" loading="lazy" alt="The first screen: a short headline, one button and a live example."><figcaption>The first screen: a short headline, one button and a live example.</figcaption></figure>
+      <figure><img src="img/phone-how.jpg" width="540" height="920" loading="lazy" alt="How it works in three numbered steps, with a "Step 2 of 3" bar so you always know where you are."><figcaption>How it works in three numbered steps, with a "Step 2 of 3" bar so you always know where you are.</figcaption></figure>
+      <figure><img src="img/phone-menu.jpg" width="540" height="920" loading="lazy" alt="A full-screen menu with large words, plus a way into the demo."><figcaption>A full-screen menu with large words, plus a way into the demo.</figcaption></figure>
+      <figure><img src="img/phone-pay.jpg" width="540" height="920" loading="lazy" alt="The client's side: who it's from, what it's for and one Pay button."><figcaption>The client's side: who it's from, what it's for and one Pay button.</figcaption></figure>
+      <figure><img src="img/phone-dash.jpg" width="540" height="920" loading="lazy" alt="The dashboard on a phone: four totals and tabs within thumb reach."><figcaption>The dashboard on a phone: four totals and tabs within thumb reach.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="wrap block rise">
+    <div class="head">
+      <div><p class="k2">System</p><h2>Twelve pages that share one pretend bank.</h2></div>
+      <div class="prose">
+        <p>I wanted the demo to behave like a product, not a slideshow, so every page reads and writes the same demo data, kept in your browser. Send a $500 bill and the dashboard's "Coming to you" goes up. Open the client's link and pay it, and 25% moves into the tax pot, the forecast drops that bill, and the link now says "Already paid".</p>
+        <p>The whole demo runs on one fixed "today", Thursday 15 October 2026, so due dates, receipts and the forecast always agree. "Reset the demo" on the dashboard or the About page puts everything back.</p>
+        <p>Start anywhere: <a href="../start/">sign up</a>, <a href="../app/">the dashboard</a>, <a href="../app/new/">send a bill</a>, <a href="../app/tax/">the tax pot</a>, <a href="../app/forecast/">the forecast</a>, <a href="../pay/find/">find a bill as a client</a>, or <a href="../about/">the tour on the About page</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap block rise">
+    <div class="head"><div><p class="k2">Decisions</p><h2>Choices I'd defend in a review.</h2></div></div>
+    <div class="decisions">
+      <div><h3>Two price plans, not three</h3><p>Amberline has one kind of user, a person working alone. A third plan would have been filler or a decoy to push people toward Pro. Teams and accountants get one honest line under the plans instead of a fake tier.</p></div>
+      <div><h3>Plain English before product words</h3><p>"How it works" was first written for people who already invoice. I rewrote it for someone who never has: send the bill, they open it, you get paid, with what Amberline does for you at each step.</p></div>
+      <div><h3>A door for the other person</h3><p>Many people who land on an invoicing site are clients holding a bill, not freelancers. "Pay a bill" in the nav leads to a short find-your-bill form, so they aren't lost on a sign-up page.</p></div>
+      <div><h3>I graded my own hero</h3><p>Reviewing it as a senior designer would, I found pop-ups covering bill rows, two big numbers fighting for attention, and blurred text that read as a rendering error. I gave the pop-ups their own lane, kept one hero number, made the blur a shape only, cut the subheading to two lines, and measured contrast (5.7:1 to 7.1:1, above the 4.5:1 minimum).</p></div>
+      <div><h3>Your theme, remembered</h3><p>The site follows the device's light or dark setting until you choose with the toggle. After that your choice applies on every page, from the first paint, with no flash of the wrong colors.</p></div>
+      <div><h3>No invented proof</h3><p>A real product would show customer counts and logos. A concept that invents them loses trust, so the testimonial uses initials instead of a photo, because a realistic face on an invented customer would be fake proof. Every demo page also says it's a demo.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap block rise">
     <div class="head"><div><p class="k2">Craft</p><h2>The details behind it.</h2></div></div>
     <div class="craft">
       <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p><b>AA contrast throughout.</b> Bright amber is never used for text; a deep amber handles amber-colored words.</p></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p><b>Scanned, not assumed.</b> An automated WCAG check (axe-core) finds zero AA issues across all 13 pages, on phone and desktop, in light and dark.</p></div>
       <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p><b>Real logo files.</b> Outlined from the font with its kerning, in seven versions with usage rules.</p></div>
       <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p><b>Reduced motion respected.</b> Every animation has a finished, still state.</p></div>
       <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p><b>Quiet for screen readers.</b> Live demos announce one plain sentence, not every changing number.</p></div>
-      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p><b>Light and dark themes.</b> Both follow the visitor's system setting.</p></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p><b>Light and dark themes.</b> They follow the device until you pick one, then your choice carries to every page.</p></div>
       <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p><b>Honest fine print.</b> The tax calculator says it's an estimate, not advice.</p></div>
     </div>
   </section>
@@ -400,8 +472,9 @@ section.block{padding-top:104px}
     <div class="head">
       <div><p class="k2">Reflection</p><h2>What I'd do next.</h2></div>
       <div class="prose">
-        <p>This is a concept, so nothing has met real users yet. I'd test the reminder tones with freelancers who chase payments today, and whether "On its way" actually lowers anxiety compared with "Pending".</p>
-        <p>The biggest lesson was the logo: AI tools were great for finding the idea fast, but the real work was rebuilding it precisely from the letterforms, which is what made the motion possible.</p>
+        <p>This is a concept, so nothing has met real users yet. First I'd run short tests on phones: can someone new send their first bill without help, and can a client pay in under a minute? I'd also test the reminder tones with freelancers who chase payments today, and whether "On its way" actually lowers anxiety compared with "Pending".</p>
+        <p>Next to design: the client list, settings, and the unhappy paths, such as a declined card, an expired bill link, or a client who pays the wrong amount. I left them out on purpose so the main journey could be finished properly first.</p>
+        <p>The biggest lesson was the logo: AI tools were great for finding the idea fast, but the real work was rebuilding it precisely from the letterforms, which is what made the motion possible. The second was on mobile: layouts that look right in a narrow browser window can still break on a real phone, so I now test on the device early.</p>
       </div>
     </div>
   </section>

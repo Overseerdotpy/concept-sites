@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#EEF0EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14201A" media="(prefers-color-scheme: dark)">
+<title>New bill · Amberline</title>
+<script src="../../shared/theme.js"></script>
+<meta name="description" content="Concept: creating and sending a bill in Amberline. Designed and built by Ash.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23173A2B'/%3E%3Crect x='13' y='6' width='6' height='20' rx='1.5' fill='%23E9A23B'/%3E%3C/svg%3E">
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("motion")</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&display=swap">
+<style>
+
+:root{
+  --stone-50:#F6F8F6;--stone-100:#EEF0EC;--stone-200:#DBDFDB;--stone-300:#C0C6C0;--stone-400:#9AA09A;--stone-500:#757D75;--stone-600:#586058;--stone-700:#3F483F;--stone-800:#2A332A;--stone-900:#14201A;--stone-950:#0A120B;
+  --forest-100:#D2F1DF;--forest-200:#ADDFC3;--forest-300:#80C6A1;--forest-600:#286648;--forest-700:#215039;--forest-800:#173A2B;--forest-950:#091A11;
+  --amber-100:#FFE9CF;--amber-300:#FBB961;--amber-400:#E9A23B;--amber-700:#7A4E08;
+  --clay-100:#FFE2DD;--clay-300:#F69C8D;--clay-500:#CA5747;--clay-700:#883327;
+
+  --bg:var(--stone-100);--surface:#FFFFFF;--sunken:var(--stone-50);
+  --border:var(--stone-200);--border-strong:var(--stone-300);
+  --fg:var(--stone-900);--fg-2:var(--stone-700);--fg-muted:var(--stone-600);
+  --primary:var(--forest-800);--primary-hover:var(--forest-700);--on-primary:#FFFFFF;
+  --accent:var(--amber-400);--accent-text:var(--amber-700);
+  --paid:var(--forest-700);--paid-bg:var(--forest-100);
+  --incoming:var(--amber-700);--incoming-bg:var(--amber-100);
+  --overdue:var(--clay-700);--overdue-bg:var(--clay-100);
+  --track:var(--stone-200);--logo-ink:var(--stone-900);
+  --ring:var(--forest-600);
+  --glow-bg:var(--forest-600);--glow-1:rgba(55,130,94,.55);--glow-2:rgba(55,130,94,.32);--glow-3:rgba(128,198,161,.22);
+  --glow-text:0 0 5px rgba(255,255,255,.9),0 0 10px rgba(255,255,255,.55),0 0 20px rgba(255,255,255,.35);
+  --font:"Familjen Grotesk",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:var(--stone-950);--surface:var(--stone-900);--sunken:var(--stone-950);
+    --border:var(--stone-800);--border-strong:var(--stone-700);
+    --fg:var(--stone-100);--fg-2:var(--stone-300);--fg-muted:var(--stone-400);
+    --primary:var(--forest-300);--primary-hover:var(--forest-200);--on-primary:var(--forest-950);
+    --accent-text:var(--amber-300);
+    --paid:var(--forest-300);--paid-bg:rgba(128,198,161,.14);
+    --incoming:var(--amber-300);--incoming-bg:rgba(251,185,97,.14);
+    --overdue:var(--clay-300);--overdue-bg:rgba(246,156,141,.14);
+    --track:var(--stone-800);--logo-ink:var(--stone-100);
+    --ring:var(--forest-300);
+    --glow-bg:var(--forest-200);--glow-1:rgba(128,198,161,.6);--glow-2:rgba(128,198,161,.35);--glow-3:rgba(128,198,161,.18);--glow-text:none;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:var(--stone-950);--surface:var(--stone-900);--sunken:var(--stone-950);
+  --border:var(--stone-800);--border-strong:var(--stone-700);
+  --fg:var(--stone-100);--fg-2:var(--stone-300);--fg-muted:var(--stone-400);
+  --primary:var(--forest-300);--primary-hover:var(--forest-200);--on-primary:var(--forest-950);
+  --accent-text:var(--amber-300);
+  --paid:var(--forest-300);--paid-bg:rgba(128,198,161,.14);
+  --incoming:var(--amber-300);--incoming-bg:rgba(251,185,97,.14);
+  --overdue:var(--clay-300);--overdue-bg:rgba(246,156,141,.14);
+  --track:var(--stone-800);--logo-ink:var(--stone-100);
+  --ring:var(--forest-300);
+  --glow-bg:var(--forest-200);--glow-1:rgba(128,198,161,.6);--glow-2:rgba(128,198,161,.35);--glow-3:rgba(128,198,161,.18);--glow-text:none;
+  color-scheme:dark;
+}
+
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);font-size:16px;line-height:1.6;font-variant-numeric:tabular-nums lining-nums;-webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--ring);outline-offset:2px;border-radius:6px}
+h1,h2,h3{margin:0;font-weight:600;text-wrap:balance}
+p{margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding-left:24px;padding-right:24px}
+.money{font-weight:600;letter-spacing:-.02em;white-space:nowrap}
+.cents{font-size:.6em;font-weight:500;color:var(--fg-muted);letter-spacing:0}
+.ref{font-feature-settings:"zero" 1}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:10px;font:inherit;font-size:16px;font-weight:600;border:1px solid transparent;cursor:pointer;transition:background-color .15s,border-color .15s}
+/* Primary buttons: "tidy-sloth-40" by zjssun on Uiverse.io (MIT), retuned to Amberline green.
+   On hover the button brightens and gets a layered glow plus a soft glow on its label. */
+.btn-primary{background:var(--primary);color:var(--on-primary);border:1px solid var(--primary);transition:background-color .5s ease,border-color .5s ease,box-shadow .5s ease,text-shadow .5s ease}
+.btn-primary:hover,.btn-primary:focus-visible{background:var(--glow-bg);border-color:var(--glow-bg);text-shadow:var(--glow-text);
+  box-shadow:0 0 5px var(--glow-1),0 0 20px var(--glow-1),0 0 50px var(--glow-2),0 0 100px var(--glow-3)}
+.btn-primary:focus-visible{outline-offset:4px}
+.btn-ghost{background:transparent;color:var(--fg);border-color:var(--border-strong)}
+.btn-ghost:hover{background:var(--surface)}[hidden]{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.btn-link{background:none;border:0;color:var(--fg-2);text-decoration:underline;text-underline-offset:3px}
+.demo-bar{font-size:12px;font-weight:500;text-align:center;padding:7px 16px;background:var(--fg);color:var(--bg)}
+.flow,.bar,.prog{max-width:600px}
+.wrap.flow,.wrap.bar{margin:0 auto}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;padding-bottom:10px}
+.bar-mid{display:flex;flex-direction:column;align-items:center;line-height:1.25}
+.bar-mid b{font-weight:600}
+.bar-mid span{font-size:13px;color:var(--fg-muted)}
+.icon-btn{width:44px;height:44px;display:grid;place-items:center;border-radius:12px;color:var(--fg)}
+.icon-btn:hover{background:var(--surface)}
+.icon-btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.prog{height:6px;border-radius:3px;background:var(--track);margin:0 auto;overflow:hidden}
+.prog span{display:block;height:100%;width:25%;border-radius:3px;background:var(--accent);transition:width .6s cubic-bezier(.65,0,.35,1),background-color .4s}
+.is-sent .prog span{background:var(--paid)}
+
+.flow{padding-top:28px;padding-bottom:140px}
+.step h1{font-size:clamp(30px,8vw,40px);line-height:1.1;letter-spacing:-.025em}
+.lead{margin-top:8px;color:var(--fg-2);font-size:17px}
+.lead b{color:var(--fg);font-weight:600}
+.motion .step:not([hidden]){animation:stepIn .5s cubic-bezier(.2,.8,.2,1) both}
+.motion .step.back:not([hidden]){animation-name:stepBack}
+@keyframes stepIn{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+@keyframes stepBack{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
+
+/* 1 who */
+.search{display:flex;align-items:center;gap:10px;margin-top:22px;padding:0 14px;min-height:50px;border-radius:14px;background:var(--surface);border:1px solid var(--border)}
+.search svg{width:20px;height:20px;fill:none;stroke:var(--fg-muted);stroke-width:1.8;stroke-linecap:round}
+.search input{flex:1;border:0;background:none;font:inherit;font-size:16px;color:var(--fg);outline:none;min-height:48px}
+.search:focus-within{border-color:var(--ring);box-shadow:0 0 0 3px color-mix(in srgb,var(--ring) 20%,transparent)}
+.clients{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.client{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;color:var(--fg);padding:12px 14px;border-radius:16px;background:var(--surface);border:1px solid var(--border);cursor:pointer;transition:border-color .2s,box-shadow .2s}
+.client:hover{border-color:var(--border-strong)}
+.client[aria-checked="true"]{border-color:var(--paid);box-shadow:0 0 0 2px var(--paid) inset}
+.client .av{width:40px;height:40px;font-size:14px}
+.client .nm{flex:1;display:flex;flex-direction:column;line-height:1.3}
+.client .nm b{font-weight:600}
+.client .nm small{font-size:13px;color:var(--fg-muted)}
+.client .tick{width:24px;height:24px;border-radius:50%;border:2px solid var(--border-strong);display:grid;place-items:center;flex:none;transition:background-color .2s,border-color .2s}
+.client[aria-checked="true"] .tick{background:var(--paid);border-color:var(--paid)}
+.client[aria-checked="true"] .tick::after{content:"";width:9px;height:5px;border-left:2px solid var(--surface);border-bottom:2px solid var(--surface);transform:translateY(-1px) rotate(-45deg)}
+.av{border-radius:50%;display:grid;place-items:center;background:var(--forest-800);color:#EEF0EC;font-weight:600;flex:none}
+.empty{color:var(--fg-muted);padding:8px 2px}
+.add-client,.add-line{display:flex;align-items:center;gap:10px;width:100%;margin-top:10px;min-height:52px;padding:0 14px;border-radius:16px;border:1.5px dashed var(--border-strong);background:none;font:inherit;font-weight:600;color:var(--fg-2);cursor:pointer}
+.plus{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--incoming-bg);color:var(--incoming);font-size:18px;line-height:1}
+.new-client{margin-top:14px;padding:16px;border-radius:18px;background:var(--surface);border:1px solid var(--border);display:flex;flex-direction:column;gap:14px}
+
+/* fields */
+.f{display:flex;flex-direction:column;gap:6px}
+.f label{font-size:14px;font-weight:500;color:var(--fg-2)}
+.opt{font-weight:400;color:var(--fg-muted)}
+.f input{font:inherit;font-size:16px;min-height:50px;padding:0 14px;border-radius:12px;border:1px solid var(--border-strong);background:var(--sunken);color:var(--fg);width:100%}
+.f input:focus{outline:none;border-color:var(--ring);box-shadow:0 0 0 3px color-mix(in srgb,var(--ring) 20%,transparent)}
+.f input[aria-invalid="true"]{border-color:var(--overdue)}
+.err{font-size:14px;color:var(--overdue);min-height:0}
+.err:empty{display:none}
+.step>.err{margin-top:12px}
+
+/* 2 what */
+.items{display:flex;flex-direction:column;gap:12px;margin-top:22px}
+.line-item{position:relative;padding:16px;border-radius:18px;background:var(--surface);border:1px solid var(--border);display:grid;grid-template-columns:1fr;gap:12px}
+.line-item .amt-f{max-width:200px}
+.line-item .amt-wrap{position:relative}
+.line-item .amt-wrap span{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--fg-muted);pointer-events:none}
+.line-item .amt-wrap input{padding-left:28px;text-align:right;font-variant-numeric:tabular-nums}
+.line-item .rm{position:absolute;top:8px;right:8px;width:36px;height:36px;border:0;border-radius:10px;background:none;color:var(--fg-muted);cursor:pointer;display:grid;place-items:center}
+.line-item .rm svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.line-item .rm:hover{background:var(--sunken);color:var(--overdue)}
+.line-item .f:first-child{padding-right:36px}
+.line-item:first-child .f:first-child{padding-right:0}
+.motion .line-item.enter{animation:stepIn .4s cubic-bezier(.2,.8,.2,1) both}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin-top:18px;padding:16px 4px 0;border-top:1px solid var(--border);font-size:18px;font-weight:600}
+.total b{font-size:28px}
+
+/* 3 when */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chips button{font:inherit;font-size:16px;font-weight:500;min-height:48px;padding:0 18px;border-radius:999px;border:1px solid var(--border-strong);background:var(--surface);color:var(--fg-2);cursor:pointer}
+.chips button[aria-checked="true"]{background:var(--paid-bg);border-color:transparent;color:var(--paid);font-weight:600}
+.chips.small button{min-height:40px;font-size:15px;padding:0 14px}
+.due-line{margin-top:12px;color:var(--fg-2)}
+.due-line b{color:var(--fg);font-weight:600}
+.opt-card{margin-top:20px;padding:16px;border-radius:18px;background:var(--surface);border:1px solid var(--border)}
+.opt-row{display:flex;gap:14px;align-items:flex-start}
+.opt-row>span,.tax>span:last-child{flex:1;display:flex;flex-direction:column;gap:2px}
+.opt-row b,.tax b{font-weight:600}
+.opt-row small,.tax small{font-size:14px;color:var(--fg-muted);line-height:1.45}
+.tax small b{color:var(--fg)}
+.switch{flex:none;width:52px;height:32px;border-radius:999px;border:0;background:var(--border-strong);position:relative;cursor:pointer;transition:background-color .25s}
+.switch i{position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .25s cubic-bezier(.34,1.4,.64,1)}
+.switch[aria-checked="true"]{background:var(--paid)}
+.switch[aria-checked="true"] i{transform:translateX(20px)}
+.tone{margin-top:14px;padding-top:14px;border-top:1px solid var(--border)}
+.tone .chips{margin-top:8px}
+.mini{font-size:14px;color:var(--fg-2);font-weight:500}
+.tone-prev{margin-top:12px;font-size:14px;line-height:1.5;padding:12px 14px;border-radius:14px;background:var(--incoming-bg);color:var(--fg)}
+.tax{display:flex;gap:14px;align-items:flex-start}
+.tax-ic{flex:none;width:36px;height:44px;border-radius:8px;border:2px solid var(--border-strong);position:relative;overflow:hidden}
+.tax-ic::after{content:"";position:absolute;left:0;right:0;bottom:0;height:45%;background:var(--accent)}
+
+/* 4 check */
+.preview{margin-top:20px;padding:20px;border-radius:22px;background:var(--surface);border:1px solid var(--border);box-shadow:0 10px 24px -18px rgba(20,32,26,.28)}
+.pv-top{display:flex;align-items:center;gap:10px;line-height:1.3}
+.pv-top .av{width:36px;height:36px;font-size:13px}
+.pv-top b{font-weight:600;display:block}
+.pv-top small{font-size:13px;color:var(--fg-muted)}
+.pv-for{margin-top:18px;font-size:14px;color:var(--fg-muted)}
+.pv-amt{font-size:44px;line-height:1.05}
+.pv-due{color:var(--fg-2);margin-top:4px}
+.pv-items{list-style:none;margin:14px 0 0;padding:0}
+.pv-items li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--border);font-size:15px}
+.pv-items li b{font-weight:600;white-space:nowrap}
+.pv-btn{display:flex;align-items:center;justify-content:center;margin-top:14px;min-height:46px;border-radius:12px;background:var(--primary);color:var(--on-primary);font-weight:600}
+.summary{list-style:none;margin:18px 0 0;padding:0}
+.summary li{display:flex;justify-content:space-between;gap:12px;padding:12px 2px;border-bottom:1px solid var(--border);font-size:15px}
+.summary span{color:var(--fg-muted)}
+.summary b{font-weight:600;text-align:right;overflow-wrap:anywhere}
+
+/* sent */
+.sent{text-align:center;display:flex;flex-direction:column;align-items:center;outline:none;padding-top:20px}
+.fly{position:relative;width:100%;max-width:340px;height:96px;margin-bottom:12px}
+.fly-line{position:absolute;left:0;right:0;top:50%;height:6px;margin-top:-3px;border-radius:3px;background:var(--track);overflow:hidden}
+.fly-line i{display:block;height:100%;width:0;background:var(--accent);border-radius:3px}
+.fly svg{position:absolute;left:0;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;fill:var(--surface);stroke:var(--fg);stroke-width:1.6;stroke-linejoin:round;transform:rotate(45deg)}
+.motion .sent:not([hidden]) .fly-line i{animation:flyFill 1s cubic-bezier(.65,0,.35,1) forwards}
+.motion .sent:not([hidden]) .fly svg{animation:flyGo 1s cubic-bezier(.65,0,.35,1) forwards}
+.sent:not([hidden]) .fly-line i{width:100%}
+.motion .sent:not([hidden]) .fly-line i{width:0}
+@keyframes flyFill{to{width:100%}}
+@keyframes flyGo{from{left:0}to{left:100%;opacity:0;transform:rotate(45deg) translate(10px,-10px)}}
+.motion .sent:not([hidden])>*:not(.fly){animation:rise .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:.6s}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.mini-line{list-style:none;margin:26px 0 0;padding:0;width:100%;max-width:380px;display:grid;grid-template-columns:repeat(3,1fr);position:relative;font-size:14px;font-weight:600}
+.mini-line::before{content:"";position:absolute;left:10px;right:10px;top:8px;height:4px;border-radius:2px;background:var(--track)}
+.mini-line li{display:flex;flex-direction:column;align-items:center;gap:2px;position:relative}
+.mini-line li:first-child{align-items:flex-start}
+.mini-line li:last-child{align-items:flex-end}
+.mini-line i{width:20px;height:20px;border-radius:50%;background:var(--bg);border:2px solid var(--border-strong);margin-bottom:6px}
+.mini-line li.on i{border-color:var(--accent);background:var(--accent)}
+.mini-line small{font-size:12px;font-weight:400;color:var(--fg-muted)}
+.sent-actions{display:flex;flex-direction:column;gap:10px;width:100%;max-width:380px;margin-top:30px}
+.sent-actions .btn{width:100%;min-height:52px;border-radius:14px}
+
+/* bottom action */
+.cta{position:fixed;left:0;right:0;bottom:0;z-index:10;padding:12px 0 calc(12px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 97%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--border)}
+.cta-in{max-width:600px;margin:0 auto}
+.cta .btn{width:100%;min-height:56px;border-radius:14px;font-size:18px}
+.cta .spin{display:none;width:20px;height:20px;border-radius:50%;border:2.5px solid currentColor;border-right-color:transparent;animation:spin .8s linear infinite}
+.cta .busy .spin{display:inline-block}
+.cta .busy{pointer-events:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.is-sent .cta{display:none}
+@media (max-width:760px){.wrap{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}.flow{padding-top:22px}}
+@media (min-width:761px){.flow{padding-top:44px}}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}}
+
+.step h1:focus{outline:none}
+</style>
+</head>
+<body>
+<aside class="demo-bar" aria-label="Demo notice">Concept demo by Ash · nothing is really sent</aside>
+
+<header class="bar wrap">
+  <a class="icon-btn" id="back" href="../" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+  <div class="bar-mid"><b id="bar-title">New bill</b><span id="bar-step">Step 1 of 4</span></div>
+  <a class="icon-btn" href="../" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></a>
+</header>
+<div class="wrap"><div class="prog" aria-hidden="true"><span id="prog"></span></div></div>
+
+<main class="wrap flow" id="main">
+  <!-- 1. who -->
+  <section class="step" data-step="1" aria-labelledby="h1">
+    <h1 id="h1">Who is this bill for?</h1>
+    <p class="lead">Pick a client you've billed before, or add someone new.</p>
+    <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><span class="sr-only">Search clients</span><input id="q" type="search" placeholder="Search clients" autocomplete="off"></label>
+    <ul class="clients" id="clients" role="radiogroup" aria-label="Clients"></ul>
+    <button class="add-client" type="button" id="add-client"><span class="plus" aria-hidden="true">+</span>Add a new client</button>
+    <div class="new-client" id="new-client" hidden>
+      <div class="f"><label for="nc-name">Business or person's name</label><input id="nc-name" autocomplete="off"><p class="err" id="nc-name-err"></p></div>
+      <div class="f"><label for="nc-contact">Who should get the bill? <span class="opt">First name</span></label><input id="nc-contact" autocomplete="off"></div>
+      <div class="f"><label for="nc-email">Their email</label><input id="nc-email" type="email" inputmode="email" autocomplete="off"><p class="err" id="nc-email-err"></p></div>
+    </div>
+    <p class="err" id="who-err"></p>
+  </section>
+
+  <!-- 2. what -->
+  <section class="step" data-step="2" aria-labelledby="h2" hidden>
+    <h1 id="h2">What did you do?</h1>
+    <p class="lead">Add each piece of work and what it costs. Your client sees exactly this.</p>
+    <div class="items" id="items"></div>
+    <button class="add-line" type="button" id="add-line"><span class="plus" aria-hidden="true">+</span>Add another line</button>
+    <div class="total"><span>Total</span><b class="money" id="total">$0.00</b></div>
+    <p class="err" id="what-err"></p>
+  </section>
+
+  <!-- 3. when -->
+  <section class="step" data-step="3" aria-labelledby="h3" hidden>
+    <h1 id="h3">When should they pay?</h1>
+    <p class="lead">Most freelancers give 14 days.</p>
+    <div class="chips" role="radiogroup" aria-label="Due in">
+      <button type="button" role="radio" aria-checked="false" data-d="7">7 days</button>
+      <button type="button" role="radio" aria-checked="true" data-d="14">14 days</button>
+      <button type="button" role="radio" aria-checked="false" data-d="30">30 days</button>
+    </div>
+    <p class="due-line">Due <b id="due-date"></b></p>
+
+    <div class="opt-card">
+      <div class="opt-row">
+        <span><b>Remind them if it's late</b><small>Amberline sends a polite reminder for you, so you don't have to chase.</small></span>
+        <button class="switch" type="button" role="switch" aria-checked="true" id="remind" aria-label="Remind them if it's late"><i></i></button>
+      </div>
+      <div class="tone" id="tone-wrap">
+        <p class="mini">How should the reminder sound?</p>
+        <div class="chips small" role="radiogroup" aria-label="Reminder tone">
+          <button type="button" role="radio" aria-checked="true" data-t="friendly">Friendly</button>
+          <button type="button" role="radio" aria-checked="false" data-t="direct">Direct</button>
+        </div>
+        <p class="tone-prev" id="tone-prev"></p>
+      </div>
+    </div>
+
+    <div class="opt-card tax">
+      <span class="tax-ic" aria-hidden="true"></span>
+      <span><b>Saving for taxes</b><small>When this is paid, <b id="tax-amt">$0.00</b> (25%) moves to your tax pot. You keep <b id="keep-amt">$0.00</b>.</small></span>
+    </div>
+  </section>
+
+  <!-- 4. check -->
+  <section class="step" data-step="4" aria-labelledby="h4" hidden>
+    <h1 id="h4">Check it, then send</h1>
+    <p class="lead">This is what <b id="pv-who">your client</b> will see.</p>
+    <div class="preview">
+      <div class="pv-top"><span class="av" aria-hidden="true" id="pv-av">SA</span><span><b id="pv-from">Studio Ash</b><small>sent you a bill</small></span></div>
+      <p class="pv-for" id="pv-for"></p>
+      <p class="pv-amt money" id="pv-amt"></p>
+      <p class="pv-due" id="pv-due"></p>
+      <ul class="pv-items" id="pv-items"></ul>
+      <span class="pv-btn" aria-hidden="true" id="pv-btn">Pay</span>
+    </div>
+    <ul class="summary">
+      <li><span>Sends to</span><b id="sm-email"></b></li>
+      <li><span>Reminders</span><b id="sm-remind"></b></li>
+      <li><span>Tax pot</span><b id="sm-tax"></b></li>
+    </ul>
+  </section>
+
+  <!-- sent -->
+  <section class="step sent" data-step="5" aria-labelledby="h5" hidden tabindex="-1">
+    <div class="fly" aria-hidden="true"><span class="fly-line"><i></i></span><svg viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-3-7z"/></svg></div>
+    <h1 id="h5">Sent to <span id="sent-who"></span></h1>
+    <p class="lead" id="sent-lead"></p>
+    <ol class="mini-line" aria-label="Where this bill is">
+      <li class="on"><i></i>Sent<small>Just now</small></li>
+      <li><i></i>Opened<small>Waiting</small></li>
+      <li><i></i>Paid<small>Waiting</small></li>
+    </ol>
+    <div class="sent-actions">
+      <a class="btn btn-primary" id="see-link" href="../../pay/">See the bill <span id="see-who">they</span> got</a>
+      <a class="btn btn-ghost" id="open-bill" href="../bill/">Open this bill</a>
+      <a class="btn btn-ghost" href="../">See it on your dashboard</a>
+      <button class="btn btn-link" type="button" id="another">Send another bill</button>
+    </div>
+  </section>
+</main>
+
+<div class="cta" id="cta">
+  <div class="wrap cta-in">
+    <button class="btn btn-primary" type="button" id="next"><span id="next-label">Next</span><span class="spin" aria-hidden="true"></span></button>
+  </div>
+</div>
+<p class="sr-only" aria-live="polite" id="live"></p>
+<script src="../../shared/store.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var CLIENTS = [
+    ["Juniper Dental", "Dana", "dana@juniperdental.com", "#173A2B", "Last bill: $1,240"],
+    ["Oakmere Coffee", "Priya", "priya@oakmerecoffee.com", "#7A4E08", "Last bill: $1,850"],
+    ["Northvale Expeditions", "Erik", "erik@northvale.co", "#386B94", "Last bill: $2,400"],
+    ["Haldane & Co", "Tom", "tom@haldane.co", "#883327", "Last bill: $1,800"],
+    ["Brightside Studio", "Maya", "maya@brightside.studio", "#286648", "Last bill: $2,750"],
+    ["Fernhill Bakery", "Rosa", "rosa@fernhillbakery.com", "#8A5A12", "Last bill: $980"],
+    ["Kestrel Films", "Jonah", "jonah@kestrelfilms.com", "#3F483F", "No bills yet"]
+  ];
+  var FROM = "Studio Ash";
+  try { FROM = (localStorage.getItem("amberline:biz") || "").trim().slice(0, 60) || FROM; } catch (e) {}
+  var FIRST = /[?&]first=1/.test(location.search);
+  var state = { step: 1, client: null, items: [], due: 14, remind: true, tone: "friendly" };
+  var TITLES = ["Who it's for", "What you did", "When it's due", "Check and send"];
+
+  function initials(n) { return n.replace(/&/g, "").split(/\s+/).filter(Boolean).slice(0, 2).map(function (w) { return w[0]; }).join("").toUpperCase(); }
+  function money(n) { return "$" + (Math.round(n * 100) / 100).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function moneyHTML(n) { var s = money(n), i = s.indexOf("."); return s.slice(0, i) + '<span class="cents">' + s.slice(i) + "</span>"; }
+  function fmtD(d) { return ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][d.getDay()] + ", " + d.getDate() + " " + ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][d.getMonth()]; }
+  function dueDate(days) { var d = new Date(2026, 9, 15); d.setDate(d.getDate() + days); return fmtD(d); }
+  function total() { return state.items.reduce(function (a, it) { return a + (parseFloat(it.amt) || 0); }, 0); }
+  function setErr(id, msg) { var e = $(id); if (e) { e.textContent = msg || ""; if (msg) e.scrollIntoView({ block: "center", behavior: "smooth" }); } }
+  function live(t) { $("live").textContent = t; }
+
+  /* ---------- step 1: who ---------- */
+  var list = $("clients");
+  function renderClients() {
+    var q = $("q").value.trim().toLowerCase();
+    list.innerHTML = "";
+    var shown = CLIENTS.filter(function (c) { return !q || c[0].toLowerCase().indexOf(q) > -1 || c[1].toLowerCase().indexOf(q) > -1; });
+    if (!shown.length) { var li = document.createElement("li"); li.setAttribute("role", "none"); li.className = "empty"; li.textContent = "No clients match. Add them as a new client below."; list.appendChild(li); return; }
+    shown.forEach(function (c) {
+      var li = document.createElement("li"), b = document.createElement("button");
+      li.setAttribute("role", "none");
+      b.type = "button"; b.className = "client"; b.setAttribute("role", "radio");
+      var on = state.client && !state.client.isNew && state.client.name === c[0];
+      b.setAttribute("aria-checked", on ? "true" : "false");
+      var av = document.createElement("span"); av.className = "av"; av.style.background = c[3]; av.textContent = initials(c[0]); av.setAttribute("aria-hidden", "true");
+      var nm = document.createElement("span"); nm.className = "nm";
+      var bb = document.createElement("b"); bb.textContent = c[0];
+      var sm = document.createElement("small"); sm.textContent = c[1] + " · " + c[4];
+      nm.appendChild(bb); nm.appendChild(sm);
+      var tk = document.createElement("span"); tk.className = "tick"; tk.setAttribute("aria-hidden", "true");
+      b.appendChild(av); b.appendChild(nm); b.appendChild(tk);
+      b.addEventListener("click", function () {
+        state.client = { name: c[0], contact: c[1], email: c[2] };
+        $("new-client").hidden = true; setErr("who-err");
+        renderClients();
+      });
+      li.appendChild(b); list.appendChild(li);
+    });
+  }
+  $("q").addEventListener("input", renderClients);
+  $("add-client").addEventListener("click", function () {
+    state.client = { isNew: true };
+    $("new-client").hidden = false; renderClients(); setErr("who-err");
+    var q = $("q").value.trim(); if (q && !$("nc-name").value) $("nc-name").value = q;
+    $("nc-name").focus();
+  });
+
+  /* ---------- step 2: what ---------- */
+  var itemsEl = $("items"), uid = 0;
+  function addItem(desc, amt, focus) {
+    var it = { id: ++uid, desc: desc || "", amt: amt || "" };
+    state.items.push(it);
+    var row = document.createElement("div"); row.className = "line-item enter";
+    var n = state.items.length;
+    row.innerHTML =
+      '<div class="f"><label for="d' + it.id + '">Work done</label><input id="d' + it.id + '" placeholder="For example: Logo design" autocomplete="off"><p class="err" id="d' + it.id + '-err"></p></div>' +
+      '<div class="f amt-f"><label for="a' + it.id + '">Price</label><div class="amt-wrap"><span>$</span><input id="a' + it.id + '" inputmode="decimal" placeholder="0.00" autocomplete="off"></div><p class="err" id="a' + it.id + '-err"></p></div>';
+    var d = row.querySelector("#d" + it.id), a = row.querySelector("#a" + it.id);
+    d.value = it.desc; a.value = it.amt;
+    d.addEventListener("input", function () { it.desc = d.value; d.removeAttribute("aria-invalid"); setErr("d" + it.id + "-err"); });
+    a.addEventListener("input", function () {
+      var v = a.value.replace(/[^0-9.]/g, ""); var p = v.split("."); if (p.length > 2) v = p[0] + "." + p.slice(1).join("");
+      if (v !== a.value) a.value = v;
+      it.amt = v; a.removeAttribute("aria-invalid"); setErr("a" + it.id + "-err"); setErr("what-err"); updateTotal();
+    });
+    a.addEventListener("blur", function () { if (a.value && !isNaN(parseFloat(a.value))) { a.value = parseFloat(a.value).toFixed(2); it.amt = a.value; } });
+    if (n > 1) {
+      var rm = document.createElement("button"); rm.type = "button"; rm.className = "rm"; rm.setAttribute("aria-label", "Remove this line");
+      rm.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+      rm.addEventListener("click", function () { state.items = state.items.filter(function (x) { return x !== it; }); row.remove(); updateTotal(); $("add-line").focus(); });
+      row.appendChild(rm);
+    }
+    itemsEl.appendChild(row); updateTotal();
+    if (focus) d.focus();
+  }
+  function updateTotal() { $("total").innerHTML = moneyHTML(total()); }
+  $("add-line").addEventListener("click", function () { addItem("", "", true); });
+
+  /* ---------- step 3: when ---------- */
+  function radio(group, attr, cb) {
+    var bs = group.querySelectorAll("button");
+    bs.forEach(function (b) { b.addEventListener("click", function () { bs.forEach(function (o) { o.setAttribute("aria-checked", o === b); }); cb(b.getAttribute(attr)); }); });
+  }
+  radio(document.querySelector('.chips[aria-label="Due in"]'), "data-d", function (v) { state.due = +v; updateWhen(); });
+  radio(document.querySelector('.chips[aria-label="Reminder tone"]'), "data-t", function (v) { state.tone = v; updateWhen(); });
+  $("remind").addEventListener("click", function () { state.remind = !state.remind; this.setAttribute("aria-checked", state.remind); $("tone-wrap").hidden = !state.remind; });
+  function contactName() { return state.client ? (state.client.contact || state.client.name) : "your client"; }
+  function updateWhen() {
+    $("due-date").textContent = dueDate(state.due);
+    var who = contactName(), num = "your bill";
+    $("tone-prev").textContent = state.tone === "friendly"
+      ? "\u201CHi " + who + ", just a friendly nudge on " + num + ". You can pay in two taps below. Thanks so much!\u201D"
+      : "\u201CHi " + who + ", " + num + " was due on " + dueDate(state.due) + ". Please pay using the button below.\u201D";
+    var t = total();
+    $("tax-amt").textContent = money(t * 0.25); $("keep-amt").textContent = money(t * 0.75);
+  }
+
+  /* ---------- step 4: check ---------- */
+  function updateCheck() {
+    var c = state.client;
+    $("pv-who").textContent = contactName() + (c.contact ? " at " + c.name : "");
+    $("pv-for").textContent = "Bill for " + c.name;
+    $("pv-amt").innerHTML = moneyHTML(total());
+    $("pv-due").textContent = "Due " + dueDate(state.due);
+    var ul = $("pv-items"); ul.innerHTML = "";
+    state.items.forEach(function (it) {
+      var li = document.createElement("li"), s = document.createElement("span"), b = document.createElement("b");
+      s.textContent = it.desc.trim(); b.textContent = money(parseFloat(it.amt) || 0); li.appendChild(s); li.appendChild(b); ul.appendChild(li);
+    });
+    $("pv-btn").textContent = "Pay " + money(total());
+    $("pv-from").textContent = FROM; $("pv-av").textContent = initials(FROM);
+    $("sm-email").textContent = c.email;
+    $("sm-remind").textContent = state.remind ? (state.tone === "friendly" ? "Friendly, if it's late" : "Direct, if it's late") : "Off";
+    $("sm-tax").textContent = money(total() * 0.25) + " when paid";
+  }
+
+  /* ---------- validation ---------- */
+  function validate(step) {
+    if (step === 1) {
+      if (!state.client) { setErr("who-err", "Pick a client, or add a new one."); return false; }
+      if (state.client.isNew) {
+        var ok = true, nm = $("nc-name").value.trim(), em = $("nc-email").value.trim();
+        if (!nm) { setErr("nc-name-err", "Add their name."); $("nc-name").setAttribute("aria-invalid", "true"); ok = false; }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { setErr("nc-email-err", em ? "That email doesn't look right." : "Add an email so the bill has somewhere to go."); $("nc-email").setAttribute("aria-invalid", "true"); ok = false; }
+        if (!ok) { var f = document.querySelector('.new-client [aria-invalid="true"]'); if (f) f.focus(); return false; }
+        state.client = { isNew: true, name: nm, contact: $("nc-contact").value.trim(), email: em };
+      }
+      return true;
+    }
+    if (step === 2) {
+      var first = null;
+      state.items.forEach(function (it) {
+        var d = $("d" + it.id), a = $("a" + it.id);
+        if (!it.desc.trim()) { setErr("d" + it.id + "-err", "Say what this is for."); d.setAttribute("aria-invalid", "true"); first = first || d; }
+        if (!(parseFloat(it.amt) > 0)) { setErr("a" + it.id + "-err", "Add a price."); a.setAttribute("aria-invalid", "true"); first = first || a; }
+      });
+      if (first) { first.focus(); setErr("what-err", "Fill in the highlighted boxes to continue."); return false; }
+      return true;
+    }
+    return true;
+  }
+  ["nc-name", "nc-email"].forEach(function (id) { $(id).addEventListener("input", function () { this.removeAttribute("aria-invalid"); setErr(id + "-err"); }); });
+
+  /* ---------- navigation ---------- */
+  function go(step, backwards) {
+    state.step = step;
+    document.querySelectorAll(".step").forEach(function (s) {
+      var on = +s.getAttribute("data-step") === step;
+      s.hidden = !on; s.classList.toggle("back", !!backwards);
+    });
+    $("prog").style.width = Math.min(step, 4) / 4 * 100 + "%";
+    $("bar-step").textContent = step <= 4 ? "Step " + step + " of 4" : "Sent";
+    $("bar-title").textContent = step <= 4 ? TITLES[step - 1] : "Bill sent";
+    $("next-label").textContent = step === 4 ? "Send bill" : "Next";
+    $("back").setAttribute("aria-label", step === 1 ? "Back to home" : "Back");
+    if (step === 3) updateWhen();
+    if (step === 4) updateCheck();
+    window.scrollTo(0, 0);
+    var h = document.querySelector('.step[data-step="' + step + '"] h1');
+    if (h) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); }
+    live(step <= 4 ? "Step " + step + " of 4: " + TITLES[step - 1] : "");
+  }
+  $("back").addEventListener("click", function (e) {
+    if (state.step > 1 && state.step <= 4) { e.preventDefault(); go(state.step - 1, true); }
+  });
+  $("next").addEventListener("click", function () {
+    if (!validate(state.step)) return;
+    if (state.step < 4) { go(state.step + 1); return; }
+    var btn = this; btn.classList.add("busy"); $("next-label").textContent = "Sending…";
+    setTimeout(function () {
+      btn.classList.remove("busy");
+      document.body.classList.add("is-sent");
+      var c = state.client, who = c.contact || c.name;
+      $("sent-who").textContent = who; $("see-who").textContent = who;
+      $("sent-lead").textContent = "A bill for " + money(total()) + " is on its way to " + c.email + ". You'll see the moment it's opened.";
+      var known = CLIENTS.filter(function (x) { return x[0] === c.name; })[0];
+      var saved = AL.add({ client: c.name, who: c.contact || c.name, email: c.email, color: known ? known[3] : "#173A2B", dueDays: state.due,
+        tone: state.tone, remind: state.remind, from: FROM,
+        items: state.items.map(function (it) { return [it.desc.trim(), Math.round((parseFloat(it.amt) || 0) * 100) / 100]; }) });
+      var q = AL.clientLink(saved, "../../pay/");
+      try { localStorage.setItem("amberline:last-bill", q.slice(q.indexOf("?"))); } catch (e) {}
+      $("see-link").href = q + "#yours";
+      $("open-bill").href = "../bill/?id=" + saved.id;
+      go(5);
+      $("prog").style.width = "100%";
+      live("Bill sent to " + who + ".");
+    }, 1300);
+  });
+  $("another").addEventListener("click", function () {
+    document.body.classList.remove("is-sent");
+    state = { step: 1, client: null, items: [], due: 14, remind: true, tone: "friendly" };
+    itemsEl.innerHTML = ""; addItem("Logo design", "", false);
+    $("q").value = ""; $("new-client").hidden = true; ["nc-name", "nc-contact", "nc-email"].forEach(function (id) { $(id).value = ""; });
+    document.querySelectorAll('.chips[aria-label="Due in"] button').forEach(function (b) { b.setAttribute("aria-checked", b.getAttribute("data-d") === "14"); });
+    document.querySelectorAll('.chips[aria-label="Reminder tone"] button').forEach(function (b) { b.setAttribute("aria-checked", b.getAttribute("data-t") === "friendly"); });
+    $("remind").setAttribute("aria-checked", "true"); $("tone-wrap").hidden = false;
+    renderClients(); go(1);
+  });
+
+  renderClients();
+  addItem("Logo design", "", false);
+  go(1);
+  if (FIRST) { $("h1").textContent = "Your first bill. Who is it for?"; }
+  window.scrollTo(0, 0);
+})();
+</script>
+
+</body>
+</html>
