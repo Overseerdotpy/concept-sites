@@ -432,6 +432,48 @@ html.ob-loading .ob-loader.out{opacity:0;visibility:hidden}
   .bleed.drift.off .bl-glow{animation-play-state:paused}
   @keyframes blDrift{from{--x:12%}to{--x:88%}}
 }
+
+/* ================= Phone: the rest of the page ================= */
+@media (max-width:760px){
+  .nav .wordmark{display:inline-flex;align-items:center;min-height:44px}
+  .hero .term dt{font-size:12px}
+  /* sections breathe less on a small screen */
+  .features{padding-top:64px;padding-bottom:24px}
+  .how{padding-top:56px;padding-bottom:56px}
+  .steps{gap:28px;margin-top:32px}
+  .step{padding-top:18px;gap:8px}
+  .pricing{padding-bottom:64px}
+  .pricing-head{margin-bottom:24px;gap:16px}
+  .pricing-head p{font-size:17px}
+  /* GPU table becomes one card per GPU, price always visible */
+  .table{overflow:visible}
+  .table-inner{min-width:0}
+  .tr.th{display:none}
+  .tr{grid-template-columns:1fr auto;grid-template-areas:"name price" "mem price" "best best";gap:2px 12px;padding:16px 18px;align-items:baseline}
+  .tr .name{grid-area:name}
+  .tr>span:nth-child(2){grid-area:mem}
+  .tr>span:nth-child(3){grid-area:best;margin-top:6px}
+  .tr .price{grid-area:price;align-self:center;font-size:20px}
+  .tr .price::after{content:"/h";font-size:13px;color:var(--fg-muted);margin-left:2px}
+  .tr:last-child{border-bottom:0}
+  /* closing call to action: one clear button, the second as a full-width quiet one */
+  .cta{padding-top:64px;padding-bottom:64px;gap:20px;align-items:stretch}
+  .cta h2{font-size:clamp(36px,10.5vw,44px)}
+  .cta p{font-size:17px}
+  .cta .row{display:grid;gap:10px}
+  .cta .row .btn-primary{justify-content:center;min-height:54px;font-size:17px;border-radius:12px}
+  .cta .gen-wrap{display:block}
+  .cta .gen-btn{width:100%;justify-content:center}
+}
+@media (max-width:760px){
+  .cta .gen-btn{min-height:54px;border-radius:12px;background:transparent;color:var(--fg);border:1px solid var(--border-strong);box-shadow:none}
+  .cta .gen-btn .gen-icon{stroke:var(--fg-2);filter:none;animation:none}
+  .node .swl{font-size:10px;letter-spacing:.06em}
+}
+@media (max-width:760px){
+  .cta .gen-btn::before,.cta .gen-btn::after{display:none}
+  .cta .gen-btn .gen-letter{color:var(--fg);animation:none;text-shadow:none;opacity:1;filter:none;transform:none}
+}
 </style>
 </head>
 <body>
@@ -448,11 +490,11 @@ html.ob-loading .ob-loader.out{opacity:0;visibility:hidden}
     <div class="nav-links">
       <a href="#gpus">GPUs and pricing</a>
       <a href="#how">How it works</a>
-      <a href="#docs">Docs</a>
+      <a href="case-study/">Case study</a>
       <a href="#status">Status</a>
     </div>
     <div class="row" style="gap:8px">
-      <a href="#signin" class="btn" style="padding:0 14px">Sign in</a>
+      <a href="dashboard/" class="btn" style="padding:0 14px">Sign in</a>
       <a href="#start" class="btn btn-primary">Deploy a cluster</a>
     </div>
     <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="m-menu" aria-label="Open menu"><span></span><span></span></button>
@@ -487,7 +529,7 @@ html.ob-loading .ob-loader.out{opacity:0;visibility:hidden}
       <p class="lead">Spin up a GPU cluster in under a minute, pay only while it runs, and shut it down from the same terminal you deployed from. No waitlist, no sales call, no minimum term.</p>
       <div class="row">
         <a href="#start" class="btn btn-primary btn-shine"><span class="shine-text">Deploy a cluster</span><span class="shine-border" aria-hidden="true"></span></a>
-        <span class="gen-wrap"><a href="#docs" class="gen-btn" data-label="Read the quickstart" data-busy="Opening docs…" aria-label="Read the quickstart"><svg class="gen-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2v.5"/><path d="M4 19.5A1.5 1.5 0 0 0 5.5 21H19"/><path d="M9 7h6"/></svg></a></span>
+        <span class="gen-wrap"><a href="case-study/" class="gen-btn" data-label="Read the case study" data-busy="Opening…" aria-label="Read the case study"><svg class="gen-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2v.5"/><path d="M4 19.5A1.5 1.5 0 0 0 5.5 21H19"/><path d="M9 7h6"/></svg></a></span>
       </div>
       <p class="muted" style="font-size:14px">Billed per second after the first minute. Stop anytime.</p>
       <a class="m-alt" href="dashboard/">Or open the live dashboard <span aria-hidden="true">→</span></a>
@@ -650,8 +692,8 @@ html.ob-loading .ob-loader.out{opacity:0;visibility:hidden}
     <h2>Your first ten GPU-hours are on us.</h2>
     <p class="sec">Create an account, add a card, and deploy. Credits apply automatically to your first runs.</p>
     <div class="row">
-      <a href="#signup" class="btn btn-primary">Create an account</a>
-      <span class="gen-wrap"><a href="#sales" class="gen-btn" data-label="Talk to an engineer" data-busy="Connecting…" aria-label="Talk to an engineer"><svg class="gen-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg></a></span>
+      <a href="dashboard/" class="btn btn-primary">Create an account</a>
+      <span class="gen-wrap"><a href="mailto:ashlundg1@gmail.com?subject=Obsidra" class="gen-btn" data-label="Talk to an engineer" data-busy="Opening email…" aria-label="Talk to an engineer, by email"><svg class="gen-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg></a></span>
     </div>
   </section>
 </main>
@@ -988,7 +1030,13 @@ html.ob-loading .ob-loader.out{opacity:0;visibility:hidden}
     txt.innerHTML = '<span class="gen-t1">' + letters(btn.getAttribute("data-label")) + '</span><span class="gen-t2">' + letters(btn.getAttribute("data-busy")) + "</span>";
     btn.appendChild(txt);
     var timer;
-    btn.addEventListener("click", function () {
+    btn.addEventListener("click", function (e) {
+      // show the "busy" line for a moment, then follow the link (new-tab clicks and reduced motion go straight through)
+      var href = btn.getAttribute("href");
+      if (href && href.charAt(0) !== "#" && !(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) && !reduced) {
+        e.preventDefault();
+        setTimeout(function () { window.location.href = href; }, 650);
+      }
       btn.setAttribute("data-busy-on", "");
       clearTimeout(timer);
       timer = setTimeout(function () { btn.removeAttribute("data-busy-on"); }, 2800);
