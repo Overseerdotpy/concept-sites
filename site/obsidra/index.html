@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Obsidra — GPU compute by the second</title>
+<script>/* phones open on the Obsidra mark once per visit */(function(){var seen=false;try{seen=sessionStorage.getItem("obsidra:intro")==="1";sessionStorage.setItem("obsidra:intro","1")}catch(e){}if(!seen&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&matchMedia("(max-width:760px)").matches)document.documentElement.classList.add("ob-loading")})()</script>
+
 <meta name="description" content="Obsidra is a concept GPU cloud that rents compute by the second. A concept landing page by Ash.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ash · Concept sites">
@@ -357,9 +359,32 @@ footer{border-top:1px solid var(--border);overflow:hidden}
   .motion .m-menu:not([hidden]) .m-actions{animation-delay:.2s}
   @keyframes mIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 }
+
+/* ================= Phone loading screen: the shard assembles, catches the light, the wordmark opens ================= */
+.ob-loader{display:none}
+html.ob-loading{overflow:hidden}
+html.ob-loading .ob-loader{display:grid;place-items:center;align-content:center;gap:18px;position:fixed;inset:0;z-index:200;background:var(--ink-950);cursor:pointer;transition:opacity .5s ease,visibility .5s}
+html.ob-loading .ob-loader.out{opacity:0;visibility:hidden}
+.ob-shard{width:132px;height:auto;overflow:visible}
+.ob-shard .f{transform-box:fill-box;transform-origin:center;transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .6s ease}
+.ob-loader.pre .ob-shard .f{opacity:0}
+.ob-word{margin:6px 0 0;font-family:var(--font-display);font-weight:600;font-size:26px;text-transform:uppercase;color:#F6F6FB;letter-spacing:-.04em;margin-right:-.04em;opacity:0;
+  transition:letter-spacing 1.1s cubic-bezier(.2,.8,.2,1),margin-right 1.1s cubic-bezier(.2,.8,.2,1),opacity .5s ease}
+.ob-loader.word .ob-word{letter-spacing:.22em;margin-right:-.22em;opacity:1}
+.ob-ready{display:flex;align-items:center;gap:8px;margin:0;font-family:var(--font-mono);font-size:12px;letter-spacing:.02em;color:#8C8A98;opacity:0;transition:opacity .4s ease}
+.ob-loader.word .ob-ready{opacity:1}
+.ob-dot{width:7px;height:7px;border-radius:50%;background:#9D7BFF;box-shadow:0 0 0 3px rgba(157,123,255,.18)}
+.ob-loader.done .ob-dot{background:#4BE3A4;box-shadow:0 0 0 3px rgba(75,227,164,.2)}
+.ob-loader.done #ob-ready-t{color:#4BE3A4}
 </style>
 </head>
 <body>
+<div class="ob-loader" id="ob-loader" role="status" aria-label="Loading Obsidra">
+  <svg class="ob-shard" id="ob-shard" viewBox="40 -10 320 380" aria-hidden="true"></svg>
+  <p class="ob-word" aria-hidden="true">Obsidra</p>
+  <p class="ob-ready" aria-hidden="true"><span class="ob-dot"></span><span id="ob-ready-t">Provisioning</span></p>
+</div>
+
 
 <header>
   <nav class="wrap nav" aria-label="Main">
@@ -693,13 +718,18 @@ footer{border-top:1px solid var(--border);overflow:hidden}
     showMeter(849); // static snapshot: 00:14:09
   } else {
     // Assemble: facets drift in from outside, then the terminal starts
-    requestAnimationFrame(function () {
+    function heroIntro() {
       requestAnimationFrame(function () {
-        shard.classList.remove("pre");
-        facets.forEach(function (f) { f.el.style.transform = "translate(0px,0px)"; });
+        requestAnimationFrame(function () {
+          shard.classList.remove("pre");
+          facets.forEach(function (f) { f.el.style.transform = "translate(0px,0px)"; });
+        });
       });
-    });
-    setTimeout(startTerminal, 1100);
+      setTimeout(startTerminal, 1100);
+    }
+    // on a phone's first visit the loading screen plays first; the hero starts once it lifts
+    if (document.documentElement.classList.contains("ob-loading")) window.addEventListener("obsidra:ready", heroIntro, { once: true });
+    else heroIntro();
 
     // Light follows the mouse; otherwise it drifts slowly on its own
     var angle = HOME, target = HOME, pointer = false, visible = true, raf = 0;
@@ -946,6 +976,64 @@ footer{border-top:1px solid var(--border);overflow:hidden}
     }
   });
   window.addEventListener("resize", function () { if (!window.matchMedia("(max-width:760px)").matches && !menu.hidden) open(false); });
+})();
+</script>
+
+<script>
+/* Loading screen (phones, once per visit): the shard's facets drift in and lock, light sweeps across it,
+   the wordmark's tracking opens, "Provisioning" turns to "Ready", then the page appears. Tap to skip. */
+(function () {
+  var root = document.documentElement, L = document.getElementById("ob-loader");
+  if (!L) return;
+  if (!root.classList.contains("ob-loading")) { L.remove(); return; }
+  var NS = "http://www.w3.org/2000/svg", svg = document.getElementById("ob-shard");
+  var V = { A:[210,10], B:[330,110], C:[300,300], D:[190,350], E:[90,260], F:[70,120], O:[205,165], P:[232,250] };
+  var FACETS = [["A","B","O"],["A","O","F"],["F","O","E"],["O","B","P"],["B","C","P"],["P","C","D"],["E","P","D"],["O","P","E"]];
+  var OUTER = [["A","B"],["B","C"],["C","D"],["D","E"],["E","F"],["F","A"]];
+  var CX = 200, CY = 180, DARK = [15,15,21], LIT = [52,50,68], TINT = [74,58,132];
+  function mk(t, a) { var e = document.createElementNS(NS, t); for (var k in a) e.setAttribute(k, a[k]); return e; }
+  function dir(x, y) { var dx = x - CX, dy = y - CY, l = Math.hypot(dx, dy) || 1; return [dx / l, dy / l]; }
+  function mix(a, b, t) { return a.map(function (v, i) { return Math.round(v + (b[i] - v) * t); }); }
+  L.classList.add("pre");
+  var facets = FACETS.map(function (f, i) {
+    var cx = (V[f[0]][0] + V[f[1]][0] + V[f[2]][0]) / 3, cy = (V[f[0]][1] + V[f[1]][1] + V[f[2]][1]) / 3, d = dir(cx, cy);
+    var el = mk("polygon", { points: f.map(function (k) { return V[k].join(","); }).join(" "), "class": "f", stroke: "#35343F", "stroke-width": "1.5", "stroke-linejoin": "round" });
+    el.style.transform = "translate(" + (d[0] * 70).toFixed(1) + "px," + (d[1] * 70).toFixed(1) + "px)";
+    el.style.transitionDelay = (i * 60) + "ms";
+    svg.appendChild(el); return { el: el, n: d };
+  });
+  var edges = OUTER.map(function (e) {
+    var a = V[e[0]], b = V[e[1]], el = mk("line", { x1: a[0], y1: a[1], x2: b[0], y2: b[1], "stroke-width": "2", "stroke-linecap": "round", "stroke-opacity": "0" });
+    svg.appendChild(el); return { el: el, n: dir((a[0] + b[0]) / 2, (a[1] + b[1]) / 2) };
+  });
+  function light(ang) {
+    var lx = Math.cos(ang), ly = Math.sin(ang);
+    facets.forEach(function (f) { var t = (f.n[0] * lx + f.n[1] * ly + 1) / 2, c = mix(DARK, LIT, Math.pow(t, 1.5)); if (t > .85) c = mix(c, TINT, (t - .85) / .15 * .7); f.el.setAttribute("fill", "rgb(" + c.join(",") + ")"); });
+    edges.forEach(function (e) { var d = e.n[0] * lx + e.n[1] * ly;
+      if (d > .2) { e.el.setAttribute("stroke", "#9D7BFF"); e.el.setAttribute("stroke-opacity", ((d - .2) / .8).toFixed(2)); }
+      else if (d < -.4) { e.el.setAttribute("stroke", "#4BE3A4"); e.el.setAttribute("stroke-opacity", ((-d - .4) / .6 * .8).toFixed(2)); }
+      else e.el.setAttribute("stroke-opacity", "0"); });
+  }
+  var start = -2.6, t0 = 0, raf = 0;
+  light(start);
+  function sweep(now) { if (!t0) t0 = now; var k = Math.min(1, (now - t0) / 1300), e = 1 - Math.pow(1 - k, 3); light(start + e * 2.2); if (k < 1) raf = requestAnimationFrame(sweep); }
+  var done = false, timers = [];
+  function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+  function finish() {
+    if (done) return; done = true;
+    timers.forEach(clearTimeout); cancelAnimationFrame(raf);
+    L.classList.add("out");
+    setTimeout(function () { root.classList.remove("ob-loading"); L.remove(); window.dispatchEvent(new Event("obsidra:ready")); }, 450);
+  }
+  requestAnimationFrame(function () { requestAnimationFrame(function () {
+    L.classList.remove("pre");
+    facets.forEach(function (f) { f.el.style.transform = "translate(0px,0px)"; });
+    later(function () { raf = requestAnimationFrame(sweep); L.classList.add("word"); }, 700);
+    later(function () { L.classList.add("done"); document.getElementById("ob-ready-t").textContent = "Ready in 1.4 s"; }, 1900);
+    later(finish, 2600);
+  }); });
+  L.addEventListener("click", finish);
+  later(finish, 6000);
 })();
 </script>
 </body>
