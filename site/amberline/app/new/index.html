@@ -384,6 +384,13 @@ p{margin:0}
   function moneyHTML(n) { var s = money(n), i = s.indexOf("."); return s.slice(0, i) + '<span class="cents">' + s.slice(i) + "</span>"; }
   function fmtD(d) { return ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][d.getDay()] + ", " + d.getDate() + " " + ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][d.getMonth()]; }
   function dueDate(days) { var d = new Date(2026, 9, 15); d.setDate(d.getDate() + days); return fmtD(d); }
+  /* Accepts 1234, 1,234, $1,234.50 and .5. Anything else (-5, 12abc, 1.2.3, 1e3) is malformed, never silently reinterpreted. */
+  function amtState(value) {
+    var raw = String(value).trim().replace(/^\$/, "").replace(/,/g, "");
+    if (raw === "") return { v: 0, bad: false };
+    if (!/^(\d+(\.\d{0,2})?|\.\d{1,2})$/.test(raw)) return { v: 0, bad: true };
+    var v = parseFloat(raw); return { v: isFinite(v) ? v : 0, bad: false };
+  }
   function total() { return state.items.reduce(function (a, it) { return a + (parseFloat(it.amt) || 0); }, 0); }
   function setErr(id, msg) { var e = $(id); if (e) { e.textContent = msg || ""; if (msg) e.scrollIntoView({ block: "center", behavior: "smooth" }); } }
   function live(t) { $("live").textContent = t; }
@@ -438,11 +445,11 @@ p{margin:0}
     d.value = it.desc; a.value = it.amt;
     d.addEventListener("input", function () { it.desc = d.value; d.removeAttribute("aria-invalid"); setErr("d" + it.id + "-err"); });
     a.addEventListener("input", function () {
-      var v = a.value.replace(/[^0-9.]/g, ""); var p = v.split("."); if (p.length > 2) v = p[0] + "." + p.slice(1).join("");
-      if (v !== a.value) a.value = v;
-      it.amt = v; a.removeAttribute("aria-invalid"); setErr("a" + it.id + "-err"); setErr("what-err"); updateTotal();
+      var st = amtState(a.value);                       // what you type is kept as typed; a typo is flagged, never rewritten
+      it.amt = st.bad ? "" : String(st.v); it.bad = st.bad;
+      a.removeAttribute("aria-invalid"); setErr("a" + it.id + "-err"); setErr("what-err"); updateTotal();
     });
-    a.addEventListener("blur", function () { if (a.value && !isNaN(parseFloat(a.value))) { a.value = parseFloat(a.value).toFixed(2); it.amt = a.value; } });
+    a.addEventListener("blur", function () { var st = amtState(a.value); if (a.value.trim() && !st.bad) { a.value = st.v.toFixed(2); it.amt = a.value; } });
     if (n > 1) {
       var rm = document.createElement("button"); rm.type = "button"; rm.className = "rm"; rm.setAttribute("aria-label", "Remove this line");
       rm.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
@@ -511,7 +518,8 @@ p{margin:0}
       state.items.forEach(function (it) {
         var d = $("d" + it.id), a = $("a" + it.id);
         if (!it.desc.trim()) { setErr("d" + it.id + "-err", "Say what this is for."); d.setAttribute("aria-invalid", "true"); first = first || d; }
-        if (!(parseFloat(it.amt) > 0)) { setErr("a" + it.id + "-err", "Add a price."); a.setAttribute("aria-invalid", "true"); first = first || a; }
+        if (it.bad) { setErr("a" + it.id + "-err", "Enter an amount like 1,250 or 1,250.50."); a.setAttribute("aria-invalid", "true"); first = first || a; }
+        else if (!(parseFloat(it.amt) > 0)) { setErr("a" + it.id + "-err", "Add a price."); a.setAttribute("aria-invalid", "true"); first = first || a; }
       });
       if (first) { first.focus(); setErr("what-err", "Fill in the highlighted boxes to continue."); return false; }
       return true;
