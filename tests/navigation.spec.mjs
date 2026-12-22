@@ -45,20 +45,11 @@ test('the case-study top bar goes somewhere real', async ({ page }) => {
   expect(Object.fromEntries(bar)).toMatchObject({ Work: '../../#work', About: 'https://github.com/Overseerdotpy', Contact: 'mailto:ashlundg1@gmail.com' });
 });
 
-test('app wordmarks lead back to the project; unbuilt screens are disabled and do nothing', async ({ page }) => {
+test('app wordmarks lead back to the project, and neither app has dead links left', async ({ page }) => {
   for (const [path, home] of [['/obsidra/dashboard/', '/obsidra/'], ['/amberline/app/', '/amberline/']]) {
     await page.goto(path);
-    // Amberline's app screens are all built now, so only Obsidra still has disabled ones
-    if (path.startsWith('/obsidra/')) {
-      const disabled = page.locator('a[aria-disabled="true"]').first();
-      await expect(disabled).toBeVisible();
-      const before = page.url();
-      await disabled.click({ force: true });
-      expect(page.url(), 'a disabled link must not change the URL').toBe(before);
-    } else {
-      expect(await page.locator('a[aria-disabled="true"]').count(), 'no dead links left in the Amberline app').toBe(0);
-    }
-    await page.locator('a[aria-label$="home"]').first().click();
+    expect(await page.locator('a[aria-disabled="true"]').count(), `no dead links left in ${path}`).toBe(0);
+    await page.locator('a[aria-label$="home"]:visible').first().click();
     await expect(page).toHaveURL(new RegExp(home + '$'));
   }
 });

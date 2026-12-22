@@ -173,3 +173,66 @@ test.describe('theme switch and demo account', () => {
     await expect(page).toHaveURL(/\/obsidra\/dashboard\//);
   });
 });
+
+test.describe('dashboard console sections', () => {
+  test('every sidebar section opens, and a link with #keys opens that section', async ({ page }) => {
+    await page.goto('/obsidra/dashboard/');
+    for (const [label, title] of [['Volumes', 'Volumes'], ['Usage and billing', 'Usage and billing'], ['API keys', 'API keys'], ['Settings', 'Settings'], ['Clusters', 'h100-07']]) {
+      await page.locator('.side nav button', { hasText: label }).click();
+      await expect(page.locator('h1')).toHaveText(title);
+      await expect(page.locator('.side nav button', { hasText: label })).toHaveAttribute('aria-current', 'page');
+    }
+    await page.goto('/obsidra/dashboard/#keys');
+    await expect(page.locator('h1')).toHaveText('API keys');
+  });
+
+  test('billing counts the running cluster live', async ({ page }) => {
+    await page.goto('/obsidra/dashboard/#billing');
+    const v0 = await page.locator('#b-run').innerText();
+    await expect.poll(() => page.locator('#b-run').innerText(), { timeout: 4000 }).not.toBe(v0);
+    expect(await page.locator('#b-month').innerText()).toMatch(/^\$3\d\d\.\d\d$/);
+  });
+
+  test('create a key, see it once, then revoke it after confirming', async ({ page }) => {
+    await page.goto('/obsidra/dashboard/#keys');
+    await page.click('#btn-newkey');
+    await page.click('#key-make');
+    await expect(page.locator('#key-err')).toContainText('Give the key a name');
+    await page.fill('#key-name', 'render farm');
+    await page.click('#key-make');
+    await expect(page.locator('#key-secret')).toHaveText(/^obs_live_[0-9a-f]{32}$/);
+    await expect(page.locator('#keys .row')).toHaveCount(3);
+    await page.locator('#keys .row', { hasText: 'render-farm' }).getByRole('button', { name: 'Revoke' }).click();
+    await page.locator('#dlg-revoke').getByRole('button', { name: 'Keep key' }).click();
+    await expect(page.locator('#keys .row')).toHaveCount(3);
+    await page.locator('#keys .row', { hasText: 'render-farm' }).getByRole('button', { name: 'Revoke' }).click();
+    await page.locator('#dlg-revoke').getByRole('button', { name: 'Revoke key' }).click();
+    await expect(page.locator('#keys .row')).toHaveCount(2);
+  });
+
+  test('settings: the theme choice applies right away and System clears it', async ({ page }) => {
+    await page.emulateMedia({ colorScheme: 'light' });
+    await page.goto('/obsidra/dashboard/#settings');
+    await page.locator('#theme-pick label', { hasText: 'Dark' }).click();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    await page.locator('#theme-pick label', { hasText: 'System' }).click();
+    await expect(page.locator('html')).not.toHaveAttribute('data-theme', /./);
+  });
+
+  test('on a phone: no sidebar, tabs at the bottom, cluster first, and every tab works', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/obsidra/dashboard/');
+    await expect(page.locator('.side')).toBeHidden();
+    await expect(page.locator('.tabs-m')).toBeVisible();
+    await expect(page.locator('h1')).toHaveText('h100-07');
+    const box = await page.locator('.tabs-m').boundingBox();
+    expect(box.y + box.height).toBeGreaterThan(830);
+    for (const [label, title] of [['Volumes', 'Volumes'], ['Billing', 'Usage and billing'], ['Keys', 'API keys'], ['Settings', 'Settings'], ['Clusters', 'h100-07']]) {
+      await page.locator('.tabs-m button', { hasText: label }).click();
+      await expect(page.locator('h1')).toHaveText(title);
+    }
+    await page.locator('.mbar-me').click();
+    await expect(page.locator('h1')).toHaveText('Settings');
+    for (const b of await page.locator('.tabs-m button').all()) expect((await b.boundingBox()).height).toBeGreaterThanOrEqual(44);
+  });
+});
