@@ -1754,6 +1754,8 @@ p{margin:0}
   $("cnum").addEventListener("input", function () { var d = this.value.replace(/\D/g, "").slice(0, 16); this.value = d.replace(/(.{4})/g, "$1 ").trim(); });
   $("cexp").addEventListener("input", function () { var d = this.value.replace(/\D/g, "").slice(0, 4); this.value = d.length > 2 ? d.slice(0, 2) + "/" + d.slice(2) : d; });
   $("ccvc").addEventListener("input", function () { this.value = this.value.replace(/\D/g, "").slice(0, 4); });
+  /* Pay runs the booking without a real form submission, so it also works inside locked-down previews */
+  $("pay").addEventListener("click", function (e) { e.preventDefault(); if (!this.disabled) $("bk").dispatchEvent(new Event("submit", { bubbles: true, cancelable: true })); });
   $("bk").addEventListener("submit", function (ev) {
     ev.preventDefault(); if (st.step !== 5) return;
     var ok = true, first = null;
