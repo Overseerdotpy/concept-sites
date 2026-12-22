@@ -414,6 +414,24 @@ html.ob-loading .ob-loader.out{opacity:0;visibility:hidden}
   .hero-copy>.row{margin-top:16px}
   .hero-copy>.row .btn-primary{min-height:50px}
 }
+
+/* ================= Phone footer: tighter columns, the wordmark stays lit ================= */
+@media (max-width:760px){
+  .foot{grid-template-columns:1fr 1fr;gap:28px 16px;padding-top:40px}
+  .foot .col:first-child{grid-column:1/-1;gap:8px}
+  .foot .col:last-child{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;align-items:center;column-gap:20px;row-gap:0}
+  .foot .col:last-child>span{flex-basis:100%;margin-bottom:2px}
+  .foot .col{gap:0}
+  .foot .col>span.muted{margin-bottom:4px}
+  .foot .col a{display:inline-flex;align-items:center;min-height:40px;font-size:15px}
+  .bleed{margin-top:36px;color:color-mix(in srgb,var(--fg) 9%,var(--bg))}
+}
+@media (hover:none),(max-width:760px){
+  .bleed.drift .bl-glow{opacity:.95;animation:blDrift 7s ease-in-out infinite alternate}
+  .bleed.drift.steer .bl-glow{animation:none;transition:opacity .3s,--x .15s linear}
+  .bleed.drift.off .bl-glow{animation-play-state:paused}
+  @keyframes blDrift{from{--x:12%}to{--x:88%}}
+}
 </style>
 </head>
 <body>
@@ -1075,6 +1093,31 @@ html.ob-loading .ob-loader.out{opacity:0;visibility:hidden}
   }); });
   L.addEventListener("click", finish);
   later(finish, 6000);
+})();
+</script>
+
+<script>
+/* Touch screens have no cursor to steer the footer light, so after its first sweep it stays on and drifts
+   slowly across the wordmark. A finger on the footer steers it; it pauses while off screen. */
+(function () {
+  var bleed = document.getElementById("bleed"), foot = document.querySelector("footer");
+  if (!bleed || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!window.matchMedia("(hover:none), (max-width:760px)").matches) return;
+  var glow = null, started = false;
+  new IntersectionObserver(function (es) {
+    var on = es[0].isIntersecting;
+    bleed.classList.toggle("off", !on);
+    if (on && !started) { started = true; setTimeout(function () { bleed.classList.add("drift"); glow = document.getElementById("bl-glow"); }, 2700); }
+  }, { threshold: 0.2 }).observe(bleed);
+  function steer(e) {
+    if (!glow || !bleed.classList.contains("drift")) return;
+    var t = e.touches ? e.touches[0] : e, r = bleed.getBoundingClientRect();
+    bleed.classList.add("steer");
+    glow.style.setProperty("--x", Math.max(0, Math.min(100, (t.clientX - r.left) / r.width * 100)).toFixed(1) + "%");
+  }
+  foot.addEventListener("touchstart", steer, { passive: true });
+  foot.addEventListener("touchmove", steer, { passive: true });
+  foot.addEventListener("touchend", function () { setTimeout(function () { bleed.classList.remove("steer"); }, 1200); }, { passive: true });
 })();
 </script>
 </body>
