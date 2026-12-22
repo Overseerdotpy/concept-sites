@@ -70,3 +70,106 @@ test('the case study keeps its failing-contrast specimen labelled as a specimen'
   await expect(page.locator('[data-specimen]')).toHaveCount(1);
   await expect(page.locator('[data-specimen] .verdict')).toContainText('Fails WCAG AA');
 });
+
+test.describe('theme switch and demo account', () => {
+  test('the theme switch flips the page, and the choice follows you to other pages', async ({ page }) => {
+    await page.emulateMedia({ colorScheme: 'light' });
+    await page.goto('/obsidra/');
+    const bg = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+    const light = await bg();
+    await page.locator('.nav [data-theme-toggle]').click();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    await expect.poll(bg).toBe('rgb(11, 11, 16)');
+    expect(light).toBe('rgb(246, 246, 251)');
+    await expect(page.locator('.nav [data-theme-toggle]')).toHaveAttribute('aria-label', 'Switch to light theme');
+    for (const path of ['/obsidra/dashboard/', '/obsidra/case-study/', '/obsidra/deploy/', '/obsidra/signin/', '/obsidra/signup/']) {
+      await page.goto(path);
+      await expect(page.locator('html'), path).toHaveAttribute('data-theme', 'dark');
+      await expect(page.locator('[data-theme-toggle]').first(), path).toBeVisible();
+    }
+  });
+
+  test('sign up: checks the fields, asks for a code, signs you in, and never stores the password', async ({ page }) => {
+    await page.goto('/obsidra/signup/');
+    await page.getByRole('button', { name: 'Create account' }).click();
+    await expect(page.locator('#su-name-err')).toHaveText('Enter your name.');
+    await expect(page.locator('#su-name')).toBeFocused();
+    await page.fill('#su-name', 'Jordan Lee');
+    await page.fill('#su-email', 'jordan@example');
+    await page.fill('#su-pass', 'short');
+    await page.getByRole('button', { name: 'Create account' }).click();
+    await expect(page.locator('#su-email-err')).toContainText('you@company.com');
+    await page.fill('#su-email', 'jordan@example.com');
+    await page.fill('#su-pass', 'correct-horse-9');
+    await expect(page.locator('[data-rule="len"]')).toHaveClass(/ok/);
+    await page.check('#su-agree');
+    await page.getByRole('button', { name: 'Create account' }).click();
+    await expect(page.locator('#t-code')).toBeVisible();
+    await expect(page.locator('#code-to')).toHaveText('jordan@example.com');
+    await page.locator('#su-code').pressSequentially('12a3456');
+    await expect(page.locator('#t-done')).toContainText("You're in, Jordan.");
+    const stored = await page.evaluate(() => JSON.stringify(localStorage) + JSON.stringify(sessionStorage));
+    expect(stored).toContain('jordan@example.com');
+    expect(stored).not.toContain('correct-horse-9');
+    await page.click('#done-go');
+    await expect(page).toHaveURL(/\/obsidra\/dashboard\//);
+    await expect(page.locator('.side [data-user-name]')).toHaveText('Jordan Lee');
+  });
+
+  test('sign in, then the landing page shows you as signed in, and sign out undoes it', async ({ page }) => {
+    await page.goto('/obsidra/signin/');
+    await page.getByRole('button', { name: 'Sign in', exact: true }).click();
+    await expect(page.locator('#si-email-err')).toHaveText('Enter your email.');
+    await page.fill('#si-email', 'sam.whitfield@northbeam.io');
+    await page.fill('#si-pass', 'anything-at-all');
+    await page.getByRole('button', { name: 'Sign in', exact: true }).click();
+    await expect(page).toHaveURL(/\/obsidra\/dashboard\//);
+    await page.goto('/obsidra/');
+    await expect(page.locator('.nav a[href="dashboard/"][data-auth="in"]')).toBeVisible();
+    await expect(page.locator('.nav a[href="signin/"]')).toBeHidden();
+    const stored = await page.evaluate(() => JSON.stringify(localStorage));
+    expect(stored).not.toContain('anything-at-all');
+    await page.goto('/obsidra/dashboard/');
+    await page.locator('[data-signout]').first().click();
+    await expect(page).toHaveURL(/\/obsidra\/$/);
+    await expect(page.locator('.nav a[href="signin/"]')).toBeVisible();
+  });
+
+  test('forgot password shows where the link went', async ({ page }) => {
+    await page.goto('/obsidra/signin/');
+    await page.fill('#si-email', 'ines@quillframe.dev');
+    await page.getByRole('button', { name: 'Forgot password?' }).click();
+    await expect(page.locator('#rs-email')).toHaveValue('ines@quillframe.dev');
+    await page.getByRole('button', { name: 'Send reset link' }).click();
+    await expect(page.locator('#sent-to')).toHaveText('ines@quillframe.dev');
+  });
+
+  test('launching while signed out goes through sign-up and comes back to the same cluster', async ({ page }) => {
+    await page.goto('/obsidra/deploy/?gpu=l40s');
+    await page.click('#next');
+    await page.locator('label.chip', { hasText: '16' }).click();
+    await page.click('#next');
+    await expect(page.locator('#next')).toHaveText('Sign up to launch');
+    await page.click('#next');
+    await expect(page).toHaveURL(/\/obsidra\/signup\/\?next=/);
+    await page.fill('#su-name', 'Kofi Mensah');
+    await page.fill('#su-email', 'kofi@ridgeline.ai');
+    await page.fill('#su-pass', 'launch-week-64');
+    await page.check('#su-agree');
+    await page.getByRole('button', { name: 'Create account' }).click();
+    await expect(page.locator('#t-code')).toBeVisible();
+    await page.locator('#su-code').pressSequentially('000000');
+    await expect(page.locator('#done-go')).toHaveText('Launch your cluster');
+    await page.click('#done-go');
+    await expect(page).toHaveURL(/\/obsidra\/deploy\//);
+    await expect(page.locator('#launch-sub')).toContainText('16 × L40S');
+  });
+
+  test('a next link can only point back into this site', async ({ page }) => {
+    await page.goto('/obsidra/signin/?next=' + encodeURIComponent('https://example.com/steal'));
+    await page.fill('#si-email', 'a@b.co');
+    await page.fill('#si-pass', 'x');
+    await page.getByRole('button', { name: 'Sign in', exact: true }).click();
+    await expect(page).toHaveURL(/\/obsidra\/dashboard\//);
+  });
+});

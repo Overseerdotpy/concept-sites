@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>(function(){var r=document.documentElement;try{var t=localStorage.getItem("obsidra:theme");if(t==="light"||t==="dark")r.setAttribute("data-theme",t);if(localStorage.getItem("obsidra:user"))r.classList.add("ob-in")}catch(e){}})()</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>h100-07 · Clusters · Obsidra</title>
 <meta name="description" content="A concept cluster dashboard for Obsidra, a GPU compute provider. A design mockup by Ash.">
@@ -78,6 +79,13 @@ p{margin:0}
 .muted{color:var(--fg-muted)}.sec{color:var(--fg-2)}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 
+@media (min-width:861px){.side{position:sticky;top:0;height:100vh;height:100dvh;overflow-y:auto}}
+.me-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}
+.me-row .me{margin:0}
+.me-link{color:var(--primary-text);font-weight:600}
+.me-link:hover{text-decoration:underline}
+.me-out{align-self:flex-start;min-height:44px;margin-top:-16px;padding:0 4px;border:0;background:none;color:var(--fg-2);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.me-out:hover{color:var(--fg)}
 /* Shell */
 .app{display:flex;flex-wrap:wrap;min-height:100%}
 .side{flex:1 1 220px;max-width:100%;border-right:1px solid var(--border);padding:20px 14px;display:flex;flex-direction:column;gap:24px;background:var(--surface)}
@@ -191,7 +199,21 @@ dialog::backdrop{background:var(--scrim)}
   .bar-u,.bar-m,.btn{transition:none}
 }
 #hot-alert,#hot-alert span,#hot-alert b{color:#7D590B}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) #hot-alert,:root:not([data-theme="light"]) #hot-alert span,:root:not([data-theme="light"]) #hot-alert b{color:var(--gold-300)}}
+:root[data-theme="dark"] #hot-alert,:root[data-theme="dark"] #hot-alert span,:root[data-theme="dark"] #hot-alert b{color:var(--gold-300)}
+
+/* Theme switch and signed-in/out state, shared with every Obsidra page (see obsidra.js) */
+.theme-fade,.theme-fade *{transition:background-color .3s,color .3s,border-color .3s!important}
+.ob-in [data-auth="out"],html:not(.ob-in) [data-auth="in"]{display:none!important}
+.tt{width:44px;height:44px;display:inline-grid;place-items:center;flex:none;border:1px solid var(--border);border-radius:10px;background:transparent;color:var(--fg);cursor:pointer;padding:0}
+.tt:hover{background:var(--ghost)}
+.tt svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tt .sun{display:none}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .tt .sun{display:block}:root:not([data-theme="light"]) .tt .moon{display:none}}
+:root[data-theme="dark"] .tt .sun{display:block}:root[data-theme="dark"] .tt .moon{display:none}
+.u-av{width:28px;height:28px;border-radius:50%;display:inline-grid;place-items:center;background:var(--primary-subtle);color:var(--primary-text);font-size:12px;font-weight:600;flex:none}
 </style>
+<script src="../obsidra.js" defer></script>
 </head>
 <body>
 <div class="app">
@@ -211,7 +233,11 @@ dialog::backdrop{background:var(--scrim)}
       <div class="meter-track"><span id="credits-bar" style="width:62%;background:var(--chart-2)"></span></div>
       <span class="muted">Applied to runs automatically</span>
     </div>
-    <div class="me"><span class="av" aria-hidden="true">AS</span><span>Ash<br><span class="muted" style="font-size:12px">Personal workspace</span></span></div>
+    <div class="me-row">
+      <div class="me"><span class="av" aria-hidden="true" data-user-initials="DW">DW</span><span><span data-user-name="Demo workspace">Demo workspace</span><br><span class="muted" style="font-size:12px"><span data-auth="in">Personal workspace</span><a data-auth="out" href="../signin/?next=../dashboard/" class="me-link">Sign in</a></span></span></div>
+      <button type="button" class="tt" data-theme-toggle aria-label="Switch theme"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 13.2A8.5 8.5 0 1 1 10.8 3.5a6.6 6.6 0 0 0 9.7 9.7z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M2.5 12h2M19.5 12h2M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button>
+    </div>
+    <button type="button" class="me-out" data-auth="in" data-signout="../">Sign out</button>
   </aside>
 
   <div class="main">
@@ -382,6 +408,7 @@ dialog::backdrop{background:var(--scrim)}
     });
   }
   function avg(key) {
+    if (!gpuData.length) return key === "util" ? 93 : 60;
     return gpuData.reduce(function (s, g) { return s + g[key]; }, 0) / gpuData.length;
   }
 

@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>(function(){var r=document.documentElement;try{var t=localStorage.getItem("obsidra:theme");if(t==="light"||t==="dark")r.setAttribute("data-theme",t);if(localStorage.getItem("obsidra:user"))r.classList.add("ob-in")}catch(e){}})()</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Obsidra — GPU compute by the second</title>
 <script>/* phones open on the Obsidra mark once per visit */(function(){var seen=false;try{seen=sessionStorage.getItem("obsidra:intro")==="1";sessionStorage.setItem("obsidra:intro","1")}catch(e){}if(!seen&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&matchMedia("(max-width:760px)").matches)document.documentElement.classList.add("ob-loading")})()</script>
@@ -389,11 +390,16 @@ footer{border-top:1px solid var(--border);overflow:hidden}
 
 /* ================= Phone: sticky header with a menu button, full-screen menu ================= */
 .nav-toggle,.m-menu{display:none}
+.nav-tt{margin-left:-12px}
+.m-who{display:flex;align-items:center;gap:10px;margin:0 0 4px;font-size:15px;color:var(--fg-2)}
+.m-who b{color:var(--fg)}
+.m-out{min-height:44px;border:0;background:none;color:var(--fg-2);font:inherit;font-size:15px;font-weight:600;cursor:pointer}
 @media (max-width:760px){
   body{overflow-x:clip}
   header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px)}
   .nav{flex-wrap:nowrap;padding-top:10px;padding-bottom:10px}
   .nav .nav-links,.nav .row{display:none}
+  .nav-tt{margin-left:auto;margin-right:4px;border-color:transparent}
   .nav-toggle{display:grid;align-content:center;justify-items:center;gap:6px;width:44px;height:44px;margin-right:-10px;border:0;border-radius:10px;background:none;color:var(--fg);cursor:pointer}
   .nav-toggle span{display:block;width:22px;height:2px;border-radius:1px;background:currentColor;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
   .nav-toggle[aria-expanded="true"] span:first-child{transform:translateY(4px) rotate(45deg)}
@@ -537,7 +543,19 @@ html.ob-loading .ob-loader.out{opacity:0;visibility:hidden}
   .cta .gen-btn::before,.cta .gen-btn::after{display:none}
   .cta .gen-btn .gen-letter{color:var(--fg);animation:none;text-shadow:none;opacity:1;filter:none;transform:none}
 }
+
+/* Theme switch and signed-in/out state, shared with every Obsidra page (see obsidra.js) */
+.theme-fade,.theme-fade *{transition:background-color .3s,color .3s,border-color .3s!important}
+.ob-in [data-auth="out"],html:not(.ob-in) [data-auth="in"]{display:none!important}
+.tt{width:44px;height:44px;display:inline-grid;place-items:center;flex:none;border:1px solid var(--border);border-radius:10px;background:transparent;color:var(--fg);cursor:pointer;padding:0}
+.tt:hover{background:var(--ghost)}
+.tt svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tt .sun{display:none}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .tt .sun{display:block}:root:not([data-theme="light"]) .tt .moon{display:none}}
+:root[data-theme="dark"] .tt .sun{display:block}:root[data-theme="dark"] .tt .moon{display:none}
+.u-av{width:28px;height:28px;border-radius:50%;display:inline-grid;place-items:center;background:var(--primary-subtle);color:var(--primary-text);font-size:12px;font-weight:600;flex:none}
 </style>
+<script src="obsidra.js" defer></script>
 </head>
 <body>
 <div class="ob-loader" id="ob-loader" role="status" aria-label="Loading Obsidra">
@@ -557,9 +575,11 @@ html.ob-loading .ob-loader.out{opacity:0;visibility:hidden}
       <a href="#status">Status</a>
     </div>
     <div class="row" style="gap:8px">
-      <a href="dashboard/" class="btn" style="padding:0 14px">Sign in</a>
+      <a href="signin/" class="btn" style="padding:0 14px" data-auth="out">Sign in</a>
+      <a href="dashboard/" class="btn" style="padding:0 14px 0 8px;gap:8px" data-auth="in"><span class="u-av" data-user-initials aria-hidden="true"></span>Dashboard</a>
       <a href="deploy/" class="btn btn-primary">Deploy a cluster</a>
     </div>
+    <button type="button" class="tt nav-tt" data-theme-toggle aria-label="Switch theme"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 13.2A8.5 8.5 0 1 1 10.8 3.5a6.6 6.6 0 0 0 9.7 9.7z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M2.5 12h2M19.5 12h2M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button>
     <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="m-menu" aria-label="Open menu"><span></span><span></span></button>
   </nav>
 </header>
@@ -577,8 +597,12 @@ html.ob-loading .ob-loader.out{opacity:0;visibility:hidden}
     </div>
   </nav>
   <div class="m-actions">
-    <a href="dashboard/" class="btn btn-ghost">Sign in</a>
+    <p class="m-who" data-auth="in"><span class="u-av" data-user-initials aria-hidden="true"></span><span>Signed in as <b data-user-name></b></span></p>
+    <a href="signin/" class="btn btn-ghost" data-auth="out">Sign in</a>
+    <a href="signup/" class="btn btn-ghost" data-auth="out">Create an account</a>
+    <a href="dashboard/" class="btn btn-ghost" data-auth="in">Open the dashboard</a>
     <a href="deploy/" class="btn btn-primary">Deploy a cluster</a>
+    <button type="button" class="m-out" data-auth="in" data-signout>Sign out</button>
   </div>
 </div>
 
@@ -766,7 +790,7 @@ html.ob-loading .ob-loader.out{opacity:0;visibility:hidden}
     <h2>Your first ten GPU-hours are on us.</h2>
     <p class="sec">Create an account, add a card, and deploy. Credits apply automatically to your first runs.</p>
     <div class="row">
-      <a href="dashboard/" class="btn btn-primary">Create an account</a>
+      <a href="signup/" class="btn btn-primary" data-auth="out">Create an account</a><a href="deploy/" class="btn btn-primary" data-auth="in">Deploy a cluster</a>
       <span class="gen-wrap"><a href="mailto:ashlundg1@gmail.com?subject=Obsidra" class="gen-btn" data-label="Talk to an engineer" data-busy="Opening email…" aria-label="Talk to an engineer, by email"><svg class="gen-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg></a></span>
     </div>
   </section>
