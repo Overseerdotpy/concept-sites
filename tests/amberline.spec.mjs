@@ -20,65 +20,10 @@ test.describe('app home', () => {
     expect(counts).toEqual({ 'On its way': 3, Overdue: 1, Paid: 2, Draft: 1 });
   });
 
-  test('the new-invoice form rejects a missing or zero amount and keeps the dialog open', async ({ page }) => {
+  test('New bill opens the four-step New bill flow', async ({ page }) => {
     await page.click('#btn-new');
-    for (const bad of ['', '0', '0.00', '$']) {
-      await page.fill('#f-amt', bad);
-      await page.click('#f-send');
-      await expect(page.locator('#f-err'), `amount "${bad}"`).toHaveText(bad === '$' ? 'Enter an amount greater than $0.' : 'Enter an amount greater than $0.');
-      await expect(page.locator('#dlg')).toHaveJSProperty('open', true);
-    }
-  });
-
-  // Regression: the amount used to be "cleaned" by deleting unknown characters, so a typo quietly became a
-  // different invoice (-5 became $5.00, 12abc became $12.00, 1.2.3 became $1.20).
-  for (const bad of ['-5', '1e3', '12abc', '1.2.3', 'abc', '1,2,3x']) {
-    test(`a malformed amount (${bad}) is rejected, not reinterpreted`, async ({ page }) => {
-      const before = await rows(page);
-      await page.click('#btn-new');
-      await page.fill('#f-amt', bad);
-      await page.click('#f-send');
-      await expect(page.locator('#f-err')).toHaveText('Enter an amount like 1,250 or 1,250.50.');
-      await expect(page.locator('#dlg')).toHaveJSProperty('open', true);
-      expect(await rows(page)).toBe(before);
-    });
-  }
-
-  for (const [typed, shown] of [['1234', '$1,234.00'], ['1,234.50', '$1,234.50'], ['$2,200', '$2,200.00'], ['.5', '$0.50']]) {
-    test(`a normal amount (${typed}) is accepted as ${shown}`, async ({ page }) => {
-      await page.click('#btn-new');
-      await page.fill('#f-amt', typed);
-      await page.click('#f-send');
-      await expect(page.locator('#dlg')).toHaveJSProperty('open', false);
-      expect(await text(page, '#rows > *:first-child')).toContain(shown);
-    });
-  }
-
-  test('sending an invoice adds it to the list and confirms', async ({ page }) => {
-    const before = await rows(page);
-    await page.click('#btn-new');
-    await page.selectOption('#f-client', 'Lumen Press');
-    await page.fill('#f-amt', '1234');
-    await page.fill('#f-desc', 'Landing page');
-    await page.locator('#dlg button[data-d="14"]').click();
-    await page.click('#f-send');
-    await expect(page.locator('#dlg')).toHaveJSProperty('open', false);
-    expect(await rows(page)).toBe(before + 1);
-    await expect(page.locator('#toast')).toContainText('Invoice sent to Lumen Press.');
-    const first = await text(page, '#rows > *:first-child');
-    expect(first).toContain('Lumen Press');
-    expect(first).toContain('$1,234.00');
-    expect(first).toContain('In 14 days');
-  });
-
-  test('saving a draft puts it under Draft and does not send it', async ({ page }) => {
-    await page.click('#btn-new');
-    await page.selectOption('#f-client', 'Fernhill Bakery');
-    await page.fill('#f-amt', '500');
-    await page.click('#f-draft');
-    await expect(page.locator('#toast')).toContainText('Draft saved for Fernhill Bakery.');
-    await filter(page, 'Draft');
-    expect(await rows(page)).toBe(2);
+    await expect(page).toHaveURL(/\/amberline\/app\/new\/$/);
+    await expect(page.locator('#bar-step')).toHaveText('Step 1 of 4');
   });
 
   test('marking an invoice paid moves exactly 25% of it into the tax pot', async ({ page }) => {
@@ -112,4 +57,69 @@ test('the html2canvas library is served from this site, not a CDN', async ({ pag
   const srcs = await page.$$eval('script[src]', (s) => s.map((x) => x.getAttribute('src')));
   expect(srcs).toContain('../../vendor/html2canvas.min.js');
   expect(srcs.filter((s) => /cdnjs|unpkg|jsdelivr/.test(s))).toEqual([]);
+});
+
+// The New bill flow replaced the old pop-up form. The same money rules apply to its price boxes.
+test.describe('new bill', () => {
+  const price = (page) => page.locator('.line-item .amt-wrap input').first();
+  async function toWhatYouDid(page) {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/amberline/app/new/');
+    await page.locator('#clients .client').first().click();
+    await page.click('#next');
+    await expect(page.locator('#bar-step')).toHaveText('Step 2 of 4');
+    await page.locator('.line-item input[id^="d"]').first().fill('Landing page');
+  }
+
+  test('a missing or zero price is rejected and the step stays open', async ({ page }) => {
+    await toWhatYouDid(page);
+    for (const bad of ['', '0', '0.00', '$']) {
+      await price(page).fill(bad);
+      await page.click('#next');
+      await expect(page.locator('.line-item .err[id^="a"]').first(), `price "${bad}"`).toHaveText('Add a price.');
+      await expect(page.locator('#bar-step')).toHaveText('Step 2 of 4');
+    }
+  });
+
+  // Regression: the price box used to strip unknown characters as you typed, so a typo quietly became a
+  // different bill (-5 became $5.00, 12abc became $12.00, 1.2.3 became $1.23).
+  for (const bad of ['-5', '1e3', '12abc', '1.2.3', 'abc', '1,2,3x']) {
+    test(`a malformed price (${bad}) is kept as typed and rejected, not reinterpreted`, async ({ page }) => {
+      await toWhatYouDid(page);
+      await price(page).fill(bad);
+      await expect(price(page)).toHaveValue(bad);
+      await page.click('#next');
+      await expect(page.locator('.line-item .err[id^="a"]').first()).toHaveText('Enter an amount like 1,250 or 1,250.50.');
+      await expect(page.locator('#bar-step')).toHaveText('Step 2 of 4');
+    });
+  }
+
+  for (const [typed, shown] of [['1234', '$1,234.00'], ['1,234.50', '$1,234.50'], ['$2,200', '$2,200.00'], ['.5', '$0.50']]) {
+    test(`a normal price (${typed}) is accepted as ${shown}`, async ({ page }) => {
+      await toWhatYouDid(page);
+      await price(page).fill(typed);
+      await expect(page.locator('#total')).toContainText(shown);
+      await page.click('#next');
+      await expect(page.locator('#bar-step')).toHaveText('Step 3 of 4');
+    });
+  }
+
+  test('sending a bill puts it on the dashboard and raises "Coming to you"', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/amberline/app/');
+    const before = money(await text(page, '#s-coming'));
+    await page.goto('/amberline/app/new/');
+    await page.locator('#clients .client').first().click();
+    await page.click('#next');
+    await page.locator('.line-item input[id^="d"]').first().fill('Landing page');
+    await price(page).fill('1234');
+    await page.click('#next');
+    await page.click('#next');
+    await expect(page.locator('#bar-step')).toHaveText('Step 4 of 4');
+    await page.click('#next');
+    await expect(page.locator('#bar-step')).toHaveText('Sent');
+    await page.goto('/amberline/app/');
+    expect(money(await text(page, '#s-coming'))).toBeCloseTo(before + 1234, 2);
+    expect(await text(page, '#rows')).toContain('$1,234.00');
+  });
 });

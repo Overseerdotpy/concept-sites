@@ -304,7 +304,8 @@ test.describe('the light beam footer (re-created from the 21st.dev "Light Beam F
     // the lit copy of the wordmark paints the footer's own gradients, lined up with the footer
     const lit = await page.evaluate(() => { const c = getComputedStyle(document.querySelector('.lb-word span'), '::after'); return { clip: c.webkitBackgroundClip || c.backgroundClip, size: c.backgroundSize, x: c.backgroundPositionX, y: c.backgroundPositionY }; });
     const g = await geometry(page);
-    expect(lit.clip.split(',').map((v) => v.trim()), 'both light layers (glow and beam) are clipped to the letters').toEqual(['text', 'text']);
+    // newer Chrome reports a repeated value once ('text' rather than 'text, text'); either way every layer is clipped to the letters
+    expect(new Set(lit.clip.split(',').map((v) => v.trim())), 'both light layers (glow and beam) are clipped to the letters').toEqual(new Set(['text']));
     expect(parseFloat(lit.size)).toBeCloseTo(g.fw, 0);
     expect(parseFloat(lit.size.split(' ')[1])).toBeCloseTo(g.fh, 0);
     expect(parseFloat(lit.x)).toBeCloseTo(g.left, 0);

@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#EEF0EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14201A" media="(prefers-color-scheme: dark)">
+<title>Bill from Studio Ash · $1,240.00 · Amberline</title>
+<script src="../shared/theme.js"></script>
+<meta name="description" content="Concept: the page a client sees when they open an Amberline bill. Designed and built by Ash.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23173A2B'/%3E%3Crect x='13' y='6' width='6' height='20' rx='1.5' fill='%23E9A23B'/%3E%3C/svg%3E">
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("motion")</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&display=swap">
+<style>
+
+:root{
+  --stone-50:#F6F8F6;--stone-100:#EEF0EC;--stone-200:#DBDFDB;--stone-300:#C0C6C0;--stone-400:#9AA09A;--stone-500:#757D75;--stone-600:#586058;--stone-700:#3F483F;--stone-800:#2A332A;--stone-900:#14201A;--stone-950:#0A120B;
+  --forest-100:#D2F1DF;--forest-200:#ADDFC3;--forest-300:#80C6A1;--forest-600:#286648;--forest-700:#215039;--forest-800:#173A2B;--forest-950:#091A11;
+  --amber-100:#FFE9CF;--amber-300:#FBB961;--amber-400:#E9A23B;--amber-700:#7A4E08;
+  --clay-100:#FFE2DD;--clay-300:#F69C8D;--clay-500:#CA5747;--clay-700:#883327;
+
+  --bg:var(--stone-100);--surface:#FFFFFF;--sunken:var(--stone-50);
+  --border:var(--stone-200);--border-strong:var(--stone-300);
+  --fg:var(--stone-900);--fg-2:var(--stone-700);--fg-muted:var(--stone-600);
+  --primary:var(--forest-800);--primary-hover:var(--forest-700);--on-primary:#FFFFFF;
+  --accent:var(--amber-400);--accent-text:var(--amber-700);
+  --paid:var(--forest-700);--paid-bg:var(--forest-100);
+  --incoming:var(--amber-700);--incoming-bg:var(--amber-100);
+  --overdue:var(--clay-700);--overdue-bg:var(--clay-100);
+  --track:var(--stone-200);--logo-ink:var(--stone-900);
+  --ring:var(--forest-600);
+  --glow-bg:var(--forest-600);--glow-1:rgba(55,130,94,.55);--glow-2:rgba(55,130,94,.32);--glow-3:rgba(128,198,161,.22);
+  --glow-text:0 0 5px rgba(255,255,255,.9),0 0 10px rgba(255,255,255,.55),0 0 20px rgba(255,255,255,.35);
+  --font:"Familjen Grotesk",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:var(--stone-950);--surface:var(--stone-900);--sunken:var(--stone-950);
+    --border:var(--stone-800);--border-strong:var(--stone-700);
+    --fg:var(--stone-100);--fg-2:var(--stone-300);--fg-muted:var(--stone-400);
+    --primary:var(--forest-300);--primary-hover:var(--forest-200);--on-primary:var(--forest-950);
+    --accent-text:var(--amber-300);
+    --paid:var(--forest-300);--paid-bg:rgba(128,198,161,.14);
+    --incoming:var(--amber-300);--incoming-bg:rgba(251,185,97,.14);
+    --overdue:var(--clay-300);--overdue-bg:rgba(246,156,141,.14);
+    --track:var(--stone-800);--logo-ink:var(--stone-100);
+    --ring:var(--forest-300);
+    --glow-bg:var(--forest-200);--glow-1:rgba(128,198,161,.6);--glow-2:rgba(128,198,161,.35);--glow-3:rgba(128,198,161,.18);--glow-text:none;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:var(--stone-950);--surface:var(--stone-900);--sunken:var(--stone-950);
+  --border:var(--stone-800);--border-strong:var(--stone-700);
+  --fg:var(--stone-100);--fg-2:var(--stone-300);--fg-muted:var(--stone-400);
+  --primary:var(--forest-300);--primary-hover:var(--forest-200);--on-primary:var(--forest-950);
+  --accent-text:var(--amber-300);
+  --paid:var(--forest-300);--paid-bg:rgba(128,198,161,.14);
+  --incoming:var(--amber-300);--incoming-bg:rgba(251,185,97,.14);
+  --overdue:var(--clay-300);--overdue-bg:rgba(246,156,141,.14);
+  --track:var(--stone-800);--logo-ink:var(--stone-100);
+  --ring:var(--forest-300);
+  --glow-bg:var(--forest-200);--glow-1:rgba(128,198,161,.6);--glow-2:rgba(128,198,161,.35);--glow-3:rgba(128,198,161,.18);--glow-text:none;
+  color-scheme:dark;
+}
+
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);font-size:16px;line-height:1.6;font-variant-numeric:tabular-nums lining-nums;-webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--ring);outline-offset:2px;border-radius:6px}
+h1,h2,h3{margin:0;font-weight:600;text-wrap:balance}
+p{margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding-left:24px;padding-right:24px}
+.money{font-weight:600;letter-spacing:-.02em;white-space:nowrap}
+.cents{font-size:.6em;font-weight:500;color:var(--fg-muted);letter-spacing:0}
+.ref{font-feature-settings:"zero" 1}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:10px;font:inherit;font-size:16px;font-weight:600;border:1px solid transparent;cursor:pointer;transition:background-color .15s,border-color .15s}
+/* Primary buttons: "tidy-sloth-40" by zjssun on Uiverse.io (MIT), retuned to Amberline green.
+   On hover the button brightens and gets a layered glow plus a soft glow on its label. */
+.btn-primary{background:var(--primary);color:var(--on-primary);border:1px solid var(--primary);transition:background-color .5s ease,border-color .5s ease,box-shadow .5s ease,text-shadow .5s ease}
+.btn-primary:hover,.btn-primary:focus-visible{background:var(--glow-bg);border-color:var(--glow-bg);text-shadow:var(--glow-text);
+  box-shadow:0 0 5px var(--glow-1),0 0 20px var(--glow-1),0 0 50px var(--glow-2),0 0 100px var(--glow-3)}
+.btn-primary:focus-visible{outline-offset:4px}
+.btn-ghost{background:transparent;color:var(--fg);border-color:var(--border-strong)}
+.btn-ghost:hover{background:var(--surface)}
+[hidden]{display:none!important}
+.skip{position:absolute;left:-999px;top:8px;z-index:20;background:var(--surface);padding:8px 12px;border-radius:8px}
+.skip:focus{left:8px}
+.nav-mark{height:18px;width:auto;display:block;overflow:visible}
+.nav-ink{fill:var(--logo-ink)}
+.nav-l{transform-box:fill-box;transform-origin:50% 0%}
+.nav-l.bounce{animation:lbounce 1.1s linear}
+@keyframes lbounce{0%{transform:none}12%{transform:scale(1.1,.88)}34%{transform:translateY(21%) scale(.94,1.08)}52%{transform:scale(1.08,.9)}66%{transform:translateY(6%) scale(.98,1.03)}80%{transform:scale(1.03,.97)}100%{transform:none}}
+.btn-link{background:none;border:0;color:var(--fg-2);text-decoration:underline;text-underline-offset:3px}
+.pill{display:inline-flex;align-items:center;font-size:13px;font-weight:600;padding:4px 11px;border-radius:999px;white-space:nowrap;transition:background-color .4s,color .4s}
+.p-in{background:var(--incoming-bg);color:var(--incoming)}
+.p-paid{background:var(--paid-bg);color:var(--paid)}
+
+.demo-bar{font-size:12px;font-weight:500;text-align:center;padding:7px 16px;background:var(--fg);color:var(--bg)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:18px;padding-bottom:18px}
+.from{display:flex;align-items:center;gap:12px}
+.from>span:last-child{display:flex;flex-direction:column;line-height:1.3}
+.from b{font-weight:600}
+.from span span{font-size:14px;color:var(--fg-muted)}
+.av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--forest-800);color:#EEF0EC;font-weight:600;font-size:15px;flex:none}
+
+.layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:start;padding-bottom:48px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:28px;box-shadow:0 10px 24px -18px rgba(20,32,26,.28)}
+.lbl{font-size:14px;color:var(--fg-muted)}
+.bill-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.amount{font-size:clamp(46px,7vw,60px);line-height:1.05;margin-top:4px}
+.due{margin-top:6px;color:var(--fg-2)}
+.due b{font-weight:600;color:var(--fg)}
+.inv{font-size:13px;color:var(--fg-muted);border:1px solid var(--border);border-radius:8px;padding:3px 8px;white-space:nowrap}
+
+/* where the bill is: the amber line */
+.track{position:relative;margin:28px 0 8px}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);position:relative;z-index:1}
+.steps li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;font-size:14px}
+.steps li:first-child{align-items:flex-start;text-align:left}
+.steps li:last-child{align-items:flex-end;text-align:right}
+.steps i{width:20px;height:20px;border-radius:50%;background:var(--surface);border:2px solid var(--border-strong);margin-bottom:8px;transition:border-color .4s,background-color .4s,transform .4s cubic-bezier(.34,1.5,.64,1)}
+.steps li.done i{border-color:var(--accent)}
+.steps span{font-weight:600}
+.steps small{font-size:12px;color:var(--fg-muted)}
+.steps li.now small{color:var(--incoming);font-weight:600}
+.bar{position:absolute;left:10px;right:10px;top:8px;height:4px;border-radius:2px;background:var(--track)}
+.bar span{display:block;height:100%;width:50%;border-radius:2px;background:var(--accent);transition:width 1.2s cubic-bezier(.65,0,.35,1),background-color .5s}
+.is-paid .bar span{width:100%;background:var(--paid)}
+.is-paid .steps li i{border-color:var(--paid)}
+.is-paid #st-paid i{background:var(--paid);transform:scale(1.2)}
+.is-paid #st-paid small{color:var(--paid);font-weight:600}
+
+.sub-h{font-size:15px;color:var(--fg-muted);font-weight:500;margin-top:28px}
+.items{list-style:none;margin:10px 0 0;padding:0}
+.items li{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:14px 0;border-top:1px solid var(--border)}
+.items li>span{display:flex;flex-direction:column}
+.items small{font-size:14px;color:var(--fg-muted)}
+.items .total{font-weight:600;font-size:18px}
+.items .total b{font-size:20px}
+.note{margin:22px 0 0;background:var(--sunken);border:1px solid var(--border);border-radius:16px;padding:16px 18px}
+.note blockquote{margin:0;color:var(--fg-2)}
+.note figcaption{margin-top:8px;font-size:14px;color:var(--fg-muted)}
+
+/* payment */
+.pay{position:sticky;top:20px}
+.pay h2{font-size:22px;letter-spacing:-.01em}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;margin-top:16px;border-radius:14px;background:var(--sunken);border:1px solid var(--border)}
+.seg button{font:inherit;font-size:15px;font-weight:500;min-height:46px;border:0;border-radius:10px;background:transparent;color:var(--fg-muted);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.seg button[aria-checked="true"]{background:var(--surface);color:var(--fg);font-weight:600;box-shadow:0 1px 3px rgba(20,32,26,.12)}
+.seg svg,.bank-ic svg,.secure svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.method{margin-top:18px}
+.demo-card{position:relative;display:flex;flex-direction:column;gap:14px;aspect-ratio:1.586;max-width:360px;border-radius:18px;padding:20px;color:#EEF0EC;
+  background:radial-gradient(120% 140% at 100% 0%,var(--forest-600),var(--forest-800) 55%,var(--forest-950));overflow:hidden}
+.demo-card::after{content:"";position:absolute;right:-40px;top:58px;width:170px;height:10px;border-radius:5px;background:var(--amber-400);transform:rotate(-18deg);opacity:.9}
+.dc-chip{width:38px;height:28px;border-radius:6px;background:linear-gradient(135deg,#F6D59A,#C9963F)}
+.dc-num{margin-top:auto;font-size:19px;letter-spacing:.08em;font-weight:500}
+.dc-row{display:flex;justify-content:space-between;font-size:14px;opacity:.85}
+.dc-tag{position:absolute;top:16px;right:16px;font-size:11px;font-weight:600;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.16)}
+.hint{margin-top:12px;font-size:14px;color:var(--fg-muted)}
+.bank-row{display:flex;align-items:center;gap:12px;padding:14px 16px;border:1px solid var(--border);border-radius:16px;background:var(--sunken)}
+.bank-row>span:nth-child(2){display:flex;flex-direction:column;flex:1}
+.bank-row small{font-size:13px;color:var(--fg-muted)}
+.bank-ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--surface);border:1px solid var(--border)}
+.pay-cta{margin-top:22px}
+.pay-btn{width:100%;min-height:56px;border-radius:14px;font-size:18px;position:relative}
+.pay-btn .spin{display:none;width:20px;height:20px;border-radius:50%;border:2.5px solid currentColor;border-right-color:transparent;animation:spin .8s linear infinite}
+.pay-btn.busy .spin{display:inline-block}
+.pay-btn.busy{pointer-events:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.secure{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;font-size:13px;color:var(--fg-muted)}
+.secure svg{width:16px;height:16px}
+
+/* paid */
+.done-view{text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;outline:none}
+.check svg{width:76px;height:76px;fill:none;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.check circle{stroke:var(--paid);stroke-dasharray:151;stroke-dashoffset:151;animation:draw .7s cubic-bezier(.65,0,.35,1) forwards}
+.check path{stroke:var(--paid);stroke-dasharray:40;stroke-dashoffset:40;animation:draw .45s cubic-bezier(.65,0,.35,1) .55s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.done-view h2{font-size:26px;margin-top:6px}
+.done-sub{color:var(--fg-2);max-width:26em}
+.done-sub b{font-weight:600;color:var(--fg)}
+.receipt{width:100%;margin:14px 0 0;border-top:1px solid var(--border)}
+.receipt div{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--border);font-size:15px}
+.receipt dt{color:var(--fg-muted)}
+.receipt dd{margin:0;font-weight:600}
+.done-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:10px;width:100%}
+.done-actions .btn-ghost{flex:1 1 200px}
+.motion .done-view>*{animation:rise .6s cubic-bezier(.2,.8,.2,1) both}
+.motion .done-view>*:nth-child(2){animation-delay:.35s}.motion .done-view>*:nth-child(3){animation-delay:.45s}.motion .done-view>*:nth-child(4){animation-delay:.55s}.motion .done-view>*:nth-child(5){animation-delay:.65s}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+.foot{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding-top:8px;padding-bottom:40px;font-size:13px;color:var(--fg-muted)}
+.pw{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--fg-muted)}
+.foot p{max-width:34em}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--fg);color:var(--bg);font-size:14px;padding:11px 16px;border-radius:12px;opacity:0;pointer-events:none;transition:opacity .3s,transform .35s cubic-bezier(.2,.8,.2,1);z-index:30;max-width:calc(100% - 32px)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* entrance */
+.motion .bill-card,.motion .pay-card{animation:rise .7s cubic-bezier(.2,.8,.2,1) both}
+.motion .pay-card{animation-delay:.1s}
+
+/* phones */
+@media (max-width:760px){
+  .wrap{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+  .layout{grid-template-columns:1fr;gap:16px;padding-bottom:120px}
+  .card{padding:20px;border-radius:22px}
+  .pay{position:static}
+  /* a transform animation would trap the fixed Pay bar inside the card, so phones fade in only */
+  .motion .pay-card{animation:fadeIn .7s ease .1s both}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  .amount{font-size:clamp(44px,14vw,56px)}
+  .demo-card{max-width:none}
+  /* the Pay button docks to the bottom of the screen */
+  .pay-cta{position:fixed;left:0;right:0;bottom:0;z-index:15;margin:0;padding:12px max(16px,env(safe-area-inset-left)) calc(12px + env(safe-area-inset-bottom));
+    background:color-mix(in srgb,var(--bg) 97%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--border)}
+  .secure{margin-top:8px}
+  .is-paid .pay-cta{display:none}
+  .is-paid .layout{padding-bottom:40px}
+  .top .pill{font-size:12px}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#pay">Skip to payment</a>
+<aside class="demo-bar" aria-label="Demo notice">Concept demo by Ash · no real payment is taken</aside>
+
+<header class="top wrap">
+  <div class="from">
+    <span class="av" aria-hidden="true" id="from-av">SA</span>
+    <span><b id="from-name">Studio Ash</b><span>sent you a bill</span></span>
+  </div>
+  <span class="pill p-in" id="top-pill">Due in 14 days</span>
+</header>
+
+<main class="wrap layout" id="main">
+  <section class="bill" aria-labelledby="bill-h">
+    <div class="card bill-card">
+      <div class="bill-head">
+        <div>
+          <p class="lbl" id="bill-for">Bill for Juniper Dental</p>
+          <h1 id="bill-h" class="amount money" data-amt>$1,240<span class="cents">.00</span></h1>
+          <p class="due">Due <b id="due-b">Wed, 4 Nov</b></p>
+        </div>
+        <span class="ref inv">INV-0151</span>
+      </div>
+
+      <div class="track" aria-label="Where this bill is">
+        <ol class="steps" id="steps">
+          <li class="done"><i></i><span>Sent</span><small>Tue, 21 Oct</small></li>
+          <li class="done now"><i></i><span>Opened</span><small>Just now</small></li>
+          <li id="st-paid"><i></i><span>Paid</span><small id="paid-when">Waiting</small></li>
+        </ol>
+        <div class="bar" aria-hidden="true"><span id="bar-fill"></span></div>
+      </div>
+
+      <h2 class="sub-h">What it's for</h2>
+      <ul class="items" id="items">
+        <li><span>Logo design<small>Three concepts and two rounds of changes</small></span><b class="money">$900<span class="cents">.00</span></b></li>
+        <li><span>Final files and brand sheet<small>Logo files for print and web, colors, fonts</small></span><b class="money">$340<span class="cents">.00</span></b></li>
+        <li class="total"><span>Total</span><b class="money">$1,240<span class="cents">.00</span></b></li>
+      </ul>
+
+      <figure class="note">
+        <blockquote>Hi Dana, thanks again for trusting me with the new look. It was a fun one. Shout if anything in the files needs a tweak.</blockquote>
+        <figcaption id="note-by">Ash, Studio Ash</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="pay" id="pay" aria-labelledby="pay-h">
+    <div class="card pay-card" id="pay-card">
+      <div class="pay-form" id="pay-form">
+        <h2 id="pay-h">How would you like to pay?</h2>
+        <div class="seg" role="radiogroup" aria-label="Payment method">
+          <button type="button" role="radio" aria-checked="true" data-m="card"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/></svg>Card</button>
+          <button type="button" role="radio" aria-checked="false" data-m="bank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M4 10h16M5 6.5 12 3l7 3.5M5.5 10v10M18.5 10v10M9.5 13v4M14.5 13v4"/></svg>Bank transfer</button>
+        </div>
+
+        <div class="method" data-for="card">
+          <div class="demo-card" aria-label="Demo card ending 4242">
+            <span class="dc-chip" aria-hidden="true"></span>
+            <span class="dc-num">•••• •••• •••• 4242</span>
+            <span class="dc-row"><span>Dana Reyes</span><span>12 / 29</span></span>
+            <span class="dc-tag">Demo card</span>
+          </div>
+          <p class="hint">In a live product you'd type your card here. This concept uses a demo card, so nothing is charged.</p>
+        </div>
+        <div class="method" data-for="bank" hidden>
+          <div class="bank-row"><span class="bank-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 20h18M4 10h16M5 6.5 12 3l7 3.5M5.5 10v10M18.5 10v10M9.5 13v4M14.5 13v4"/></svg></span><span><b>Demo bank</b><small>Checking •••• 6789</small></span><span class="pill p-paid">No fee</span></span></div>
+          <p class="hint">Bank transfers are free for you and usually take 2 to 3 business days to reach Ash.</p>
+        </div>
+
+        <div class="pay-cta">
+          <button class="btn btn-primary pay-btn" id="pay-btn" type="button"><span class="pb-label" id="pb-label">Pay $1,240.00</span><span class="spin" aria-hidden="true"></span></button>
+          <p class="secure"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg><span>Secure payment. <span id="nosee">Ash never sees</span> your card details.</span></p>
+        </div>
+      </div>
+
+      <div class="done-view" id="done" hidden tabindex="-1" aria-labelledby="done-h">
+        <div class="check" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg></div>
+        <h2 id="done-h">Paid. Thank you, <span id="who-1">Dana</span>.</h2>
+        <p class="done-sub"><span id="told">Ash has</span> been told, and your receipt is on its way to <b id="email-1">dana@juniperdental.com</b>.</p>
+        <dl class="receipt">
+          <div><dt>Amount</dt><dd class="money" data-amt>$1,240<span class="cents">.00</span></dd></div>
+          <div><dt>Paid with</dt><dd id="paid-with">Card ending 4242</dd></div>
+          <div><dt>Date</dt><dd id="paid-date">Today</dd></div>
+          <div><dt>Bill</dt><dd class="ref">INV-0151</dd></div>
+        </dl>
+        <div class="done-actions">
+          <button class="btn btn-ghost" type="button" id="dl-btn">Download receipt</button>
+          <button class="btn btn-link" type="button" id="again-btn">Replay demo</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot wrap">
+  <a href="../" class="pw" aria-label="Bills sent with Amberline, go to Amberline home"><span>Bills sent with</span><svg class="nav-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 5402 926" aria-hidden="true" xmlns:c2pa="http://c2pa.org/manifest">
+  <g transform="translate(6.0 871.0) scale(1 -1)">
+    <path class="nav-ink" d="M274.0 -12.0Q341.0 -12.0 381.0 14.0Q421.0 40.0 442.0 78.0H466.0V0.0H616.0V612.0H454.0V534.0H430.0Q408.0 570.0 370.5 591.0Q333.0 612.0 274.0 612.0Q194.0 612.0 140.5 573.0Q87.0 534.0 60.5 464.0Q34.0 394.0 34.0 301.0Q34.0 211.0 60.0 140.0Q86.0 69.0 139.0 28.5Q192.0 -12.0 274.0 -12.0ZM320.0 102.0Q265.0 102.0 233.5 151.5Q202.0 201.0 202.0 300.0Q202.0 399.0 233.5 448.5Q265.0 498.0 320.0 498.0Q381.0 498.0 417.5 445.0Q454.0 392.0 454.0 300.0Q454.0 209.0 417.5 155.5Q381.0 102.0 320.0 102.0Z M758.0 0V600H908.0V510H932.0Q949.0 553 986.0 584.0Q1023.0 615 1093.0 615Q1155.0 615 1196.5 587.5Q1238.0 560 1260.0 510H1284.0Q1302.0 555 1340.0 585.0Q1378.0 615 1445.0 615Q1542.0 615 1590.0 552.0Q1638.0 489 1638.0 381V0H1476.0V354Q1476.0 415 1456.0 449.0Q1436.0 483 1391.0 483Q1336.0 483 1307.5 437.0Q1279.0 391 1279.0 324V0H1117.0V354Q1117.0 415 1097.0 449.0Q1077.0 483 1032.0 483Q978.0 483 949.0 437.0Q920.0 391 920.0 324V0Z M2114.0 -12Q2047.0 -12 2007.0 14.0Q1967.0 40 1946.0 78H1922.0V0H1772.0V800H1934.0V534H1958.0Q1980.0 570 2018.0 591.0Q2056.0 612 2114.0 612Q2194.0 612 2247.5 573.0Q2301.0 534 2327.5 464.0Q2354.0 394 2354.0 301Q2354.0 211 2328.0 140.0Q2302.0 69 2249.0 28.5Q2196.0 -12 2114.0 -12ZM2068.0 102Q2123.0 102 2154.5 151.5Q2186.0 201 2186.0 300Q2186.0 399 2154.5 448.5Q2123.0 498 2068.0 498Q2007.0 498 1970.5 445.0Q1934.0 392 1934.0 300Q1934.0 209 1970.5 155.5Q2007.0 102 2068.0 102Z M2707.0 -15Q2565.0 -15 2490.5 70.0Q2416.0 155 2416.0 301Q2416.0 399 2449.5 469.0Q2483.0 539 2547.5 577.0Q2612.0 615 2705.0 615Q2839.0 615 2910.5 534.0Q2982.0 453 2982.0 296V262H2574.0Q2579.0 186 2613.5 142.5Q2648.0 99 2707.0 99Q2754.0 99 2782.5 127.0Q2811.0 155 2820.0 192H2974.0Q2965.0 137 2934.0 90.0Q2903.0 43 2847.0 14.0Q2791.0 -15 2707.0 -15ZM2574.0 364H2824.0Q2820.0 432 2790.0 469.5Q2760.0 507 2704.0 507Q2649.0 507 2615.5 471.5Q2582.0 436 2574.0 364Z M3078.0 0V600H3226.0V490H3250.0Q3256.0 520 3272.5 546.5Q3289.0 573 3323.0 589.5Q3357.0 606 3414.0 606H3446.0V460H3402.0Q3317.0 460 3278.5 417.0Q3240.0 374 3240.0 288V0Z M3852.0 0V600H4014.0V0ZM3933.0 669Q3890.0 669 3868.0 691.5Q3846.0 714 3846.0 750Q3846.0 786 3868.0 808.5Q3890.0 831 3933.0 831Q3976.0 831 3998.0 808.5Q4020.0 786 4020.0 750Q4020.0 714 3998.0 691.5Q3976.0 669 3933.0 669Z M4156.0 0V600H4306.0V510H4330.0Q4348.0 555 4385.5 585.0Q4423.0 615 4496.0 615Q4596.0 615 4646.0 552.0Q4696.0 489 4696.0 381V0H4534.0V354Q4534.0 416 4512.0 449.5Q4490.0 483 4440.0 483Q4382.0 483 4350.0 437.5Q4318.0 392 4318.0 324V0Z M5081.0 -15Q4939.0 -15 4864.5 70.0Q4790.0 155 4790.0 301Q4790.0 399 4823.5 469.0Q4857.0 539 4921.5 577.0Q4986.0 615 5079.0 615Q5213.0 615 5284.5 534.0Q5356.0 453 5356.0 296V262H4948.0Q4953.0 186 4987.5 142.5Q5022.0 99 5081.0 99Q5128.0 99 5156.5 127.0Q5185.0 155 5194.0 192H5348.0Q5339.0 137 5308.0 90.0Q5277.0 43 5221.0 14.0Q5165.0 -15 5081.0 -15ZM4948.0 364H5198.0Q5194.0 432 5164.0 469.5Q5134.0 507 5078.0 507Q5023.0 507 4989.5 471.5Q4956.0 436 4948.0 364Z"/>
+    <rect id="pw-l" class="nav-l" fill="#E9A23B" x="3542.0" y="0.0" width="163.0" height="800.0" rx="16.3"/>
+  </g>
+</svg></a>
+  <p>Questions about this bill? Reply to Ash's email. Amberline is a concept product designed and built by Ash.</p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="../shared/store.js"></script>
+<script>
+var PAY_LABEL = "Pay $1,240.00", DUE_PILL = "Due in 14 days";
+/* A bill made in "New bill" arrives here in the link; without one, the sample bill shows */
+(function () {
+  var qs = location.search;
+  if (!qs && location.hash === "#yours") { try { qs = localStorage.getItem("amberline:last-bill") || ""; } catch (e) {} }
+  var q = new URLSearchParams(qs), raw = q.get("items");
+  window.BILL_ID = parseInt(q.get("id"), 10) || 0;
+  if (window.BILL_ID && window.AL && AL.get(window.BILL_ID) && AL.get(window.BILL_ID).state !== "paid") AL.open(window.BILL_ID);
+  if (!raw) return;
+  var items; try { items = JSON.parse(raw); } catch (e) { return; }
+  if (!Array.isArray(items) || !items.length) return;
+  items = items.filter(function (x) { return Array.isArray(x) && typeof x[0] === "string" && isFinite(x[1]); }).slice(0, 20);
+  if (!items.length) return;
+  var $ = function (id) { return document.getElementById(id); };
+  function money(n) { return "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function moneyEl(el, n) { var s = money(n), i = s.indexOf("."); el.textContent = s.slice(0, i); var c = document.createElement("span"); c.className = "cents"; c.textContent = s.slice(i); el.appendChild(c); }
+  var to = (q.get("to") || "your business").slice(0, 80), who = (q.get("who") || "").slice(0, 40), email = (q.get("email") || "").slice(0, 120);
+  var days = Math.max(1, Math.min(90, parseInt(q.get("due"), 10) || 14));
+  var total = items.reduce(function (a, x) { return a + Number(x[1]); }, 0);
+  var due = new Date(2026, 9, 15); due.setDate(due.getDate() + days);
+  $("bill-for").textContent = "Bill for " + to;
+  document.querySelectorAll("[data-amt]").forEach(function (el) { moneyEl(el, total); });
+  function fmtD(d) { return ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][d.getDay()] + ", " + d.getDate() + " " + ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][d.getMonth()]; }
+  $("due-b").textContent = fmtD(due);
+  DUE_PILL = "Due in " + days + " days"; $("top-pill").textContent = DUE_PILL;
+  PAY_LABEL = "Pay " + money(total); $("pb-label").textContent = PAY_LABEL;
+  var ul = $("items"); ul.innerHTML = "";
+  items.forEach(function (x) {
+    var li = document.createElement("li"), s = document.createElement("span"), b = document.createElement("b");
+    s.textContent = x[0].slice(0, 120); b.className = "money"; moneyEl(b, Number(x[1])); li.appendChild(s); li.appendChild(b); ul.appendChild(li);
+  });
+  var tl = document.createElement("li"), ts = document.createElement("span"), tb = document.createElement("b");
+  tl.className = "total"; ts.textContent = "Total"; tb.className = "money"; moneyEl(tb, total); tl.appendChild(ts); tl.appendChild(tb); ul.appendChild(tl);
+  var steps = document.querySelectorAll(".steps li small"); steps[0].textContent = "Just now";
+  $("who-1").textContent = who || "you";
+  if (email) $("email-1").textContent = email;
+  var note = document.querySelector(".note blockquote");
+  note.textContent = "Hi " + (who || "there") + ", thanks for the work together. Here's the bill. Shout if anything looks off.";
+  var from = (q.get("from") || "Studio Ash").slice(0, 60);
+  $("from-name").textContent = from;
+  var w = from.replace(/&/g, "").trim().split(/\s+/).filter(Boolean); $("from-av").textContent = (w.length > 1 ? w[0][0] + w[1][0] : (w[0] || "?").slice(0, 2)).toUpperCase();
+  $("note-by").textContent = from;
+  $("told").textContent = from + " has"; $("nosee").textContent = from + " never sees";
+  document.title = "Bill from " + from + " · " + money(total) + " · Amberline";
+})();
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var method = "card";
+  document.querySelectorAll(".seg button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      method = b.getAttribute("data-m");
+      document.querySelectorAll(".seg button").forEach(function (o) { o.setAttribute("aria-checked", o === b); });
+      document.querySelectorAll(".method").forEach(function (m) { m.hidden = m.getAttribute("data-for") !== method; });
+    });
+  });
+  // arrow keys move between the two options, like a native radio group
+  document.querySelector(".seg").addEventListener("keydown", function (e) {
+    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+    var bs = this.querySelectorAll("button"), i = method === "card" ? 1 : 0;
+    bs[i].click(); bs[i].focus(); e.preventDefault();
+  });
+
+  function toast(t) { var el = $("toast"); el.textContent = t; el.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(function () { el.classList.remove("show"); }, 2600); }
+  function today() { return "Thu, 15 Oct"; }   // the concept's "today"
+
+  $("pay-btn").addEventListener("click", function () {
+    var btn = this; btn.classList.add("busy"); btn.querySelector(".pb-label").textContent = "Paying…";
+    setTimeout(function () {
+      document.body.classList.add("is-paid");
+      if (window.BILL_ID && window.AL && AL.get(window.BILL_ID)) {
+        var sb = AL.get(window.BILL_ID);
+        AL.markPaid(window.BILL_ID, sb.who + (method === "card" ? " paid by card" : " paid by bank transfer"));
+      }
+      $("pay-form").hidden = true; $("done").hidden = false;
+      $("paid-with").textContent = method === "card" ? "Card ending 4242" : "Bank transfer, checking •••• 6789";
+      $("paid-date").textContent = today();
+      $("paid-when").textContent = "Just now";
+      $("top-pill").className = "pill p-paid"; $("top-pill").textContent = "Paid";
+      document.querySelectorAll(".steps li").forEach(function (li) { li.classList.add("done"); li.classList.remove("now"); });
+      var l = $("pw-l"); if (l) { l.classList.remove("bounce"); void l.getBoundingClientRect(); l.classList.add("bounce"); }
+      $("done").focus({ preventScroll: true });
+      var card = $("pay-card"), r = card.getBoundingClientRect();
+      if (r.top < 0 || r.top > window.innerHeight * 0.5) card.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 1500);
+  });
+  if (window.BILL_ID && window.AL && AL.get(window.BILL_ID) && AL.get(window.BILL_ID).state === "paid") {
+    document.body.classList.add("is-paid"); $("pay-form").hidden = true; $("done").hidden = false;
+    $("done-h").firstChild.textContent = "Already paid. Thank you, ";
+    $("paid-when").textContent = "Paid"; $("top-pill").className = "pill p-paid"; $("top-pill").textContent = "Paid";
+    document.querySelectorAll(".steps li").forEach(function (li) { li.classList.add("done"); li.classList.remove("now"); });
+    $("again-btn").hidden = true;
+  }
+  $("dl-btn").addEventListener("click", function () { toast("Concept demo: in the live product this saves a PDF receipt."); });
+  $("again-btn").addEventListener("click", function () {
+    document.body.classList.remove("is-paid");
+    $("pay-form").hidden = false; $("done").hidden = true;
+    var btn = $("pay-btn"); btn.classList.remove("busy"); btn.querySelector(".pb-label").textContent = PAY_LABEL;
+    $("paid-when").textContent = "Waiting";
+    $("top-pill").className = "pill p-in"; $("top-pill").textContent = DUE_PILL;
+    var steps = document.querySelectorAll(".steps li"); steps[2].classList.remove("done"); steps[1].classList.add("now");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+})();
+</script>
+</body>
+</html>
