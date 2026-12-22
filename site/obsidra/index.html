@@ -390,6 +390,8 @@ footer{border-top:1px solid var(--border);overflow:hidden}
 
 /* ================= Phone: sticky header with a menu button, full-screen menu ================= */
 .nav-toggle,.m-menu{display:none}
+@media (min-width:761px) and (max-width:1080px){.nav .row a[href="signup/"],.nav-links a[href="#status"]{display:none}}
+@media (min-width:761px) and (max-width:900px){.nav .nav-links{display:none}}
 .nav-tt{margin-left:-12px}
 .m-who{display:flex;align-items:center;gap:10px;margin:0 0 4px;font-size:15px;color:var(--fg-2)}
 .m-who b{color:var(--fg)}
@@ -576,6 +578,7 @@ html.ob-loading .ob-loader.out{opacity:0;visibility:hidden}
     </div>
     <div class="row" style="gap:8px">
       <a href="signin/" class="btn" style="padding:0 14px" data-auth="out">Sign in</a>
+      <a href="signup/" class="btn btn-ghost" data-auth="out">Create account</a>
       <a href="dashboard/" class="btn" style="padding:0 14px 0 8px;gap:8px" data-auth="in"><span class="u-av" data-user-initials aria-hidden="true"></span>Dashboard</a>
       <a href="deploy/" class="btn btn-primary">Deploy a cluster</a>
     </div>
