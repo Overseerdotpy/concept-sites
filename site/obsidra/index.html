@@ -376,6 +376,44 @@ html.ob-loading .ob-loader.out{opacity:0;visibility:hidden}
 .ob-dot{width:7px;height:7px;border-radius:50%;background:#9D7BFF;box-shadow:0 0 0 3px rgba(157,123,255,.18)}
 .ob-loader.done .ob-dot{background:#4BE3A4;box-shadow:0 0 0 3px rgba(75,227,164,.2)}
 .ob-loader.done #ob-ready-t{color:#4BE3A4}
+
+/* ================= Phone hero: what it is, the promise, the proof, one action ================= */
+.m-kicker,.m-sub,.m-alt{display:none}
+@media (max-width:760px){
+  .hero{display:flex;flex-direction:column;align-items:stretch;gap:0;padding-top:20px;padding-bottom:40px}
+  .hero-copy{display:contents}
+  .m-kicker{display:block;order:1;margin:0 0 12px;font-family:var(--font-mono);font-size:12px;letter-spacing:.02em;color:var(--primary-text)}
+  .hero h1{order:2;font-size:clamp(42px,12.4vw,52px);line-height:1.02;margin:0}
+  .m-sub{display:block;order:3;margin:14px 0 0;font-size:18px;line-height:1.45;color:var(--fg-2);max-width:22em}
+  .hero .lead,.hero-copy>.muted,.hero .gen-wrap{display:none}
+  .hero .visual{order:4;margin-top:22px}
+  .hero .visual .shard{display:none}
+  .hero .term{max-width:none;margin:0;border-radius:14px}
+  .hero .term-bar{display:none}
+  .hero .term-body{min-height:0;padding:14px 14px 12px;font-size:12.5px;line-height:1.75}
+  .hero .term dl div{padding:10px 12px}
+  .hero .term dt{font-size:11px}
+  .hero .term dd{font-size:16px}
+  .hero-copy>.row{order:5;margin-top:22px;display:grid;gap:0}
+  .hero-copy>.row .btn-primary{justify-content:center;min-height:54px;font-size:17px;border-radius:12px}
+  .m-alt{display:block;order:6;align-self:center;margin-top:6px;padding:12px 8px;font-size:15px;font-weight:600;color:var(--primary-text)}
+}
+@media (max-width:760px){
+  .hero .term-body{min-height:calc(4 * 1.75em + 26px)}          /* room for all four lines from the start: nothing jumps */
+  .hero .term-body>div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+@media (max-width:760px) and (max-height:620px){
+  .hero{padding-top:12px}
+  .m-kicker{margin-bottom:8px}
+  .hero h1{font-size:38px}
+  .m-sub{margin-top:10px;font-size:16px}
+  .hero .visual{margin-top:16px}
+  .hero .term-body{font-size:11.5px}
+  .hero .term dl div{padding:8px 10px}
+  .hero .term dd{font-size:15px}
+  .hero-copy>.row{margin-top:16px}
+  .hero-copy>.row .btn-primary{min-height:50px}
+}
 </style>
 </head>
 <body>
@@ -425,13 +463,16 @@ html.ob-loading .ob-loader.out{opacity:0;visibility:hidden}
   <!-- HERO -->
   <section id="top" class="wrap hero">
     <div class="hero-copy">
+      <p class="m-kicker" aria-hidden="true">GPU cloud · billed per second</p>
       <h1>Rent H100s by the second.</h1>
+      <p class="m-sub">Launch in under a minute. Pay only while it runs.</p>
       <p class="lead">Spin up a GPU cluster in under a minute, pay only while it runs, and shut it down from the same terminal you deployed from. No waitlist, no sales call, no minimum term.</p>
       <div class="row">
         <a href="#start" class="btn btn-primary btn-shine"><span class="shine-text">Deploy a cluster</span><span class="shine-border" aria-hidden="true"></span></a>
         <span class="gen-wrap"><a href="#docs" class="gen-btn" data-label="Read the quickstart" data-busy="Opening docs…" aria-label="Read the quickstart"><svg class="gen-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2v.5"/><path d="M4 19.5A1.5 1.5 0 0 0 5.5 21H19"/><path d="M9 7h6"/></svg></a></span>
       </div>
       <p class="muted" style="font-size:14px">Billed per second after the first minute. Stop anytime.</p>
+      <a class="m-alt" href="dashboard/">Or open the live dashboard <span aria-hidden="true">→</span></a>
     </div>
 
     <div class="visual">
