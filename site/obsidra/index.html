@@ -266,6 +266,7 @@ header{border-bottom:1px solid var(--border)}
 .tr:last-child{border-bottom:0}
 .tr.th{padding:16px 24px;font-size:13px;color:var(--fg-muted);background:var(--surface)}
 .tr .name{font-size:17px;font-weight:600}
+.tr a.name:hover{color:var(--primary-text);text-decoration:underline;text-underline-offset:3px}
 .tr .price{text-align:right;font-size:20px}
 .note{font-size:14px;margin-top:16px}
 
@@ -495,7 +496,7 @@ html.ob-loading .ob-loader.out{opacity:0;visibility:hidden}
     </div>
     <div class="row" style="gap:8px">
       <a href="dashboard/" class="btn" style="padding:0 14px">Sign in</a>
-      <a href="#start" class="btn btn-primary">Deploy a cluster</a>
+      <a href="deploy/" class="btn btn-primary">Deploy a cluster</a>
     </div>
     <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="m-menu" aria-label="Open menu"><span></span><span></span></button>
   </nav>
@@ -515,7 +516,7 @@ html.ob-loading .ob-loader.out{opacity:0;visibility:hidden}
   </nav>
   <div class="m-actions">
     <a href="dashboard/" class="btn btn-ghost">Sign in</a>
-    <a href="#start" class="btn btn-primary">Deploy a cluster</a>
+    <a href="deploy/" class="btn btn-primary">Deploy a cluster</a>
   </div>
 </div>
 
@@ -528,7 +529,7 @@ html.ob-loading .ob-loader.out{opacity:0;visibility:hidden}
       <p class="m-sub">Launch in under a minute. Pay only while it runs.</p>
       <p class="lead">Spin up a GPU cluster in under a minute, pay only while it runs, and shut it down from the same terminal you deployed from. No waitlist, no sales call, no minimum term.</p>
       <div class="row">
-        <a href="#start" class="btn btn-primary btn-shine"><span class="shine-text">Deploy a cluster</span><span class="shine-border" aria-hidden="true"></span></a>
+        <a href="deploy/" class="btn btn-primary btn-shine"><span class="shine-text">Deploy a cluster</span><span class="shine-border" aria-hidden="true"></span></a>
         <span class="gen-wrap"><a href="case-study/" class="gen-btn" data-label="Read the case study" data-busy="Opening…" aria-label="Read the case study"><svg class="gen-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2v.5"/><path d="M4 19.5A1.5 1.5 0 0 0 5.5 21H19"/><path d="M9 7h6"/></svg></a></span>
       </div>
       <p class="muted" style="font-size:14px">Billed per second after the first minute. Stop anytime.</p>
@@ -667,10 +668,10 @@ html.ob-loading .ob-loader.out{opacity:0;visibility:hidden}
     <div class="table">
       <div class="table-inner">
         <div class="tr th"><span>GPU</span><span>Memory</span><span>Best for</span><span style="text-align:right" id="price-label">Per hour</span></div>
-        <div class="tr"><span class="name">H100 SXM</span><span class="mono sec" style="font-size:14px">80 GB HBM3</span><span class="sec" style="font-size:15px">Training and large-model inference</span><span class="mono price" data-od="2.19" data-rs="1.79">$2.19</span></div>
-        <div class="tr"><span class="name">A100</span><span class="mono sec" style="font-size:14px">80 GB HBM2e</span><span class="sec" style="font-size:15px">Fine-tuning and batch jobs</span><span class="mono price" data-od="1.29" data-rs="0.99">$1.29</span></div>
-        <div class="tr"><span class="name">L40S</span><span class="mono sec" style="font-size:14px">48 GB GDDR6</span><span class="sec" style="font-size:15px">Inference and image generation</span><span class="mono price" data-od="0.89" data-rs="0.69">$0.89</span></div>
-        <div class="tr"><span class="name">RTX 6000 Ada</span><span class="mono sec" style="font-size:14px">48 GB GDDR6</span><span class="sec" style="font-size:15px">Prototyping and rendering</span><span class="mono price" data-od="0.74" data-rs="0.57">$0.74</span></div>
+        <div class="tr"><a class="name" href="deploy/?gpu=h100">H100 SXM</a><span class="mono sec" style="font-size:14px">80 GB HBM3</span><span class="sec" style="font-size:15px">Training and large-model inference</span><span class="mono price" data-od="2.19" data-rs="1.79">$2.19</span></div>
+        <div class="tr"><a class="name" href="deploy/?gpu=a100">A100</a><span class="mono sec" style="font-size:14px">80 GB HBM2e</span><span class="sec" style="font-size:15px">Fine-tuning and batch jobs</span><span class="mono price" data-od="1.29" data-rs="0.99">$1.29</span></div>
+        <div class="tr"><a class="name" href="deploy/?gpu=l40s">L40S</a><span class="mono sec" style="font-size:14px">48 GB GDDR6</span><span class="sec" style="font-size:15px">Inference and image generation</span><span class="mono price" data-od="0.89" data-rs="0.69">$0.89</span></div>
+        <div class="tr"><a class="name" href="deploy/?gpu=rtx6000">RTX 6000 Ada</a><span class="mono sec" style="font-size:14px">48 GB GDDR6</span><span class="sec" style="font-size:15px">Prototyping and rendering</span><span class="mono price" data-od="0.74" data-rs="0.57">$0.74</span></div>
       </div>
     </div>
     <p class="muted note">Storage and egress billed separately. Volume pricing for 64+ GPUs on request.</p>
