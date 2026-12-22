@@ -270,12 +270,74 @@ header{border-bottom:1px solid var(--border)}
 .tr .price{text-align:right;font-size:20px}
 .note{font-size:14px;margin-top:16px}
 
-/* Quote */
-.quote{background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
-.quote figure{max-width:960px;margin:0 auto;padding:112px 24px;display:flex;flex-direction:column;gap:32px}
-.quote blockquote{margin:0;font-family:var(--font-display);font-optical-sizing:auto;font-size:clamp(28px,3vw,44px);line-height:1.2;letter-spacing:-.01em}
-.who{display:flex;align-items:center;gap:14px}
-.avatar{width:44px;height:44px;border-radius:50%;background:var(--primary-subtle);color:var(--primary-text);display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:15px}
+
+/* Reviews: always dark, like the loader. One quote at a time. */
+.rv{--rv-fg:#ECEBF3;--rv-2:#B0AFBC;--rv-mute:#8C8A98;--rv-line:#35343F;--rv-hi:#B6A5FF;position:relative;overflow:hidden;background:#0B0B10;color:var(--rv-fg);isolation:isolate}
+.rv-bg{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.rv-bg img{position:absolute;width:44%;max-width:640px;aspect-ratio:4/3;object-fit:cover;border-radius:24px;opacity:.3;filter:saturate(.75);-webkit-mask-image:radial-gradient(closest-side,#000 55%,transparent);mask-image:radial-gradient(closest-side,#000 55%,transparent)}
+.rv-b1{left:-6%;top:4%;transform:rotate(-8deg)}
+.rv-b2{left:30%;top:-4%;width:46%!important;opacity:.34!important}
+.rv-b3{right:-6%;top:10%;transform:rotate(7deg)}
+.rv-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,16,.2) 0%,rgba(11,11,16,.55) 45%,#0B0B10 82%)}
+.rv-in{max-width:1080px;margin:0 auto;padding:96px 24px 88px}
+.rv-head{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:6px 12px;margin:0 0 40px;font-size:14px;color:var(--rv-mute)}
+.rv-head b{color:var(--rv-fg);font-weight:600}
+.rv-stars{color:var(--rv-hi);letter-spacing:2px;font-size:16px}
+.rv-stage{position:relative;display:grid;padding-top:24px}
+.rv-mark{position:absolute;left:-8px;top:-64px;font:400 220px/1 var(--font-display);color:var(--rv-hi);opacity:.22;pointer-events:none;user-select:none}
+.rv-slide{grid-area:1/1;visibility:hidden;opacity:0;transition:opacity .35s ease,visibility 0s linear .35s}
+.rv-slide.on{visibility:visible;opacity:1;transition:opacity .35s ease}
+.rv-q{margin:0;font-family:var(--font-display);font-optical-sizing:auto;font-weight:500;font-size:clamp(30px,4.4vw,60px);line-height:1.1;letter-spacing:-.015em;text-wrap:pretty}
+.rv-q .w{display:inline-block;opacity:0;transform:translateY(.25em);filter:blur(6px)}
+.rv-slide.on .rv-q .w{animation:rvWord .55s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i) * 28ms)}
+@keyframes rvWord{to{opacity:1;transform:none;filter:none}}
+.rv-q mark{background:none;color:var(--rv-hi);background-image:linear-gradient(currentColor,currentColor);background-repeat:no-repeat;background-position:0 94%;background-size:0 3px;transition:background-size .8s cubic-bezier(.2,.8,.2,1) .5s;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.rv-slide.on .rv-q mark{background-size:100% 3px}
+.rv-meta{display:flex;align-items:center;gap:12px;margin-top:28px;flex-wrap:wrap}
+.rv-av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(182,165,255,.14);color:var(--rv-hi);font-weight:600;font-size:14px}
+.rv-meta b{display:block;font-weight:600;font-size:15px}
+.rv-meta small{display:block;font-size:13px;color:var(--rv-mute)}
+.rv-meta .rv-when{margin-left:auto;font-family:var(--font-mono);font-size:13px;color:var(--rv-mute)}
+.rv-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 20px;margin-top:64px}
+.rv-tab{position:relative;text-align:left;padding:20px 0 16px;border:0;border-top:2px solid var(--rv-line);background:none;color:var(--rv-mute);font:inherit;cursor:pointer;transition:color .2s}
+.rv-tab::before{content:"";position:absolute;left:0;top:-2px;height:2px;width:0;background:var(--rv-hi)}
+.rv-tab b{display:block;font-size:16px;font-weight:600}
+.rv-tab small{display:block;margin-top:2px;font-family:var(--font-mono);font-size:12px}
+.rv-tab:hover{color:var(--rv-2)}
+.rv-tab[aria-selected="true"]{color:var(--rv-fg)}
+.rv-tab[aria-selected="true"]::before{width:100%}
+.rv-tab:focus-visible{outline:2px solid var(--rv-hi);outline-offset:4px;border-radius:2px}
+.rv.auto .rv-tab[aria-selected="true"]::before{animation:rvFill var(--rv-t,6s) linear both}
+.rv.auto.hold .rv-tab[aria-selected="true"]::before{animation:none;width:100%}
+@keyframes rvFill{from{width:0}to{width:100%}}
+.rv-foot{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:40px}
+.rv-cta{display:inline-flex;align-items:center;min-height:52px;padding:0 28px;border-radius:12px;border:1.5px solid var(--rv-hi);color:var(--rv-fg);font-weight:600;font-size:17px;transition:background-color .2s}
+.rv-cta:hover{background:rgba(182,165,255,.12)}
+.rv-cta:focus-visible{outline:2px solid var(--rv-hi);outline-offset:3px}
+.rv-note{margin:0;font-size:13px;color:var(--rv-mute)}
+.rv-nojs{max-width:960px;margin:0 auto;padding:0 24px 64px;font-family:var(--font-display);font-size:28px}
+@media (max-width:760px){
+  .rv-in{padding:64px 20px 56px}
+  .rv-head{margin-bottom:24px;font-size:13px}
+  .rv-mark{font-size:150px;top:-40px;left:-6px}
+  .rv-q{font-size:clamp(28px,8.2vw,36px);line-height:1.14}
+  .rv-meta{margin-top:22px}
+  .rv-meta .rv-when{margin-left:0;width:100%;padding-left:52px;margin-top:-6px}
+  .rv-bg img{width:80%;opacity:.24}
+  .rv-b1{left:-30%;top:2%}.rv-b2{left:20%!important;top:-2%;width:80%!important}.rv-b3{right:-34%;top:30%}
+  /* tabs become story-style segments; the quote is swipeable */
+  .rv-tabs{grid-template-columns:repeat(6,1fr);gap:6px;margin-top:36px}
+  .rv-tab{padding:0;height:44px;border-top:0;background:linear-gradient(var(--rv-line),var(--rv-line)) 0 50%/100% 3px no-repeat;border-radius:2px}
+  .rv-tab::before{top:calc(50% - 1.5px);height:3px;border-radius:2px}
+  .rv-tab b,.rv-tab small{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .rv-stage{touch-action:pan-y}
+  .rv-cta{width:100%;justify-content:center}
+}
+@media (prefers-reduced-motion: reduce){
+  .rv-q .w{opacity:1;transform:none;filter:none}
+  .rv-slide.on .rv-q .w{animation:none}
+  .rv-q mark{transition:none}
+}
 
 /* CTA */
 .cta{padding-top:128px;padding-bottom:128px;display:flex;flex-direction:column;align-items:flex-start;gap:28px}
@@ -677,15 +739,26 @@ html.ob-loading .ob-loader.out{opacity:0;visibility:hidden}
     <p class="muted note">Storage and egress billed separately. Volume pricing for 64+ GPUs on request.</p>
   </section>
 
-  <!-- QUOTE -->
-  <section class="quote">
-    <figure>
-      <blockquote>“We moved our fine-tuning off a reserved contract and onto Obsidra. Same H100s, and we stopped paying for the nights and weekends nobody was training.”</blockquote>
-      <figcaption class="who">
-        <span class="avatar" aria-hidden="true">PR</span>
-        <span><span style="display:block;font-weight:600">Priya Raman</span><span class="muted" style="display:block;font-size:14px">ML lead, Fernwave</span></span>
-      </figcaption>
-    </figure>
+  <!-- REVIEWS: one big quote at a time, tabs that advance on their own -->
+  <section class="rv" id="reviews" aria-labelledby="rv-title">
+    <div class="rv-bg" aria-hidden="true">
+      <img src="img/gpu-l40s-640.jpg" alt="" loading="lazy" decoding="async" class="rv-b1">
+      <img src="img/gpu-h100-1200.jpg" alt="" loading="lazy" decoding="async" class="rv-b2">
+      <img src="img/gpu-rtx6000-640.jpg" alt="" loading="lazy" decoding="async" class="rv-b3">
+    </div>
+    <div class="rv-in">
+      <h2 class="sr-only" id="rv-title">What teams say about Obsidra</h2>
+      <p class="rv-head mono"><span class="rv-stars" aria-hidden="true">★★★★★</span> <b>4.9 average</b> <span>1,200+ teams</span></p>
+      <div class="rv-stage" aria-live="polite">
+        <span class="rv-mark" aria-hidden="true">“</span>
+      </div>
+      <div class="rv-tabs" role="tablist" aria-label="Choose a review"></div>
+      <div class="rv-foot">
+        <a href="deploy/" class="rv-cta">Deploy a cluster</a>
+        <p class="rv-note">Sample reviews for a concept product.</p>
+      </div>
+    </div>
+    <noscript><blockquote class="rv-nojs">“We moved our fine-tuning off a reserved contract and onto Obsidra. Same H100s, and we stopped paying for the nights and weekends nobody was training.” Priya Raman, ML lead, Fernwave</blockquote></noscript>
   </section>
 
   <!-- CTA -->
@@ -1167,6 +1240,101 @@ html.ob-loading .ob-loader.out{opacity:0;visibility:hidden}
   foot.addEventListener("touchstart", steer, { passive: true });
   foot.addEventListener("touchmove", steer, { passive: true });
   foot.addEventListener("touchend", function () { setTimeout(function () { bleed.classList.remove("steer"); }, 1200); }, { passive: true });
+})();
+</script>
+<script>
+/* Reviews: build the slides and tabs, advance every 6 s, pause on hover, focus, off screen or a hidden tab */
+(function () {
+  var sec = document.getElementById("reviews"); if (!sec) return;
+  var R = [
+    { tag: "No more idle nights", who: "Priya Raman", role: "ML lead, Fernwave", when: "Dec 2026",
+      text: "We moved our fine-tuning off a reserved contract and onto Obsidra. Same H100s, and we stopped paying for the nights and weekends nobody was training.", hi: "stopped paying for the nights and weekends" },
+    { tag: "Up before the coffee", who: "Diego Alvarez", role: "Founder, Lumen Labs", when: "Nov 2026",
+      text: "One command and I had eight H100s ready before my coffee finished. Our old provider took a day and a support ticket.", hi: "eight H100s ready before my coffee finished" },
+    { tag: "The bill added up", who: "Hana Okafor", role: "Finance, Tessellate", when: "Nov 2026",
+      text: "Per-second billing sounded like marketing until our invoice matched our usage logs to the cent.", hi: "matched our usage logs to the cent" },
+    { tag: "A human at 2 a.m.", who: "Sam Whitfield", role: "Platform engineer, Northbeam", when: "Oct 2026",
+      text: "A driver issue at 2 a.m. was answered by an engineer in six minutes. Not a chatbot, not a queue.", hi: "by an engineer in six minutes" },
+    { tag: "Serving for less", who: "Ines Duarte", role: "CTO, Quillframe", when: "Oct 2026",
+      text: "Moving inference to L40S cards cut our serving bill by 40 percent, and latency didn't move.", hi: "cut our serving bill by 40 percent" },
+    { tag: "Launch week, no contract", who: "Kofi Mensah", role: "Head of ML, Ridgeline", when: "Sep 2026",
+      text: "We went from 4 GPUs to 64 for launch week and back down again. Nobody had to sign anything.", hi: "Nobody had to sign anything" }
+  ];
+  var stage = sec.querySelector(".rv-stage"), list = sec.querySelector(".rv-tabs");
+  var reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function esc(t) { return t.replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function words(d) {
+    // split once, mark the run of words that make up the highlight, keep punctuation on its word
+    var toks = d.text.split(/\s+/), hs = d.hi.split(/\s+/), at = -1;
+    function bare(w) { return w.replace(/[,.;:!?)\u201d]+$/, ""); }
+    for (var i = 0; at < 0 && i + hs.length <= toks.length; i++) {
+      var ok = true;
+      for (var j = 0; j < hs.length; j++) { if (bare(toks[i + j]) !== bare(hs[j])) { ok = false; break; } }
+      if (ok) at = i;
+    }
+    return toks.map(function (w, n) {
+      var h = '<span class="w" style="--i:' + n + '">' + esc(w) + "</span>";
+      if (n === at) h = "<mark>" + h;
+      if (at >= 0 && n === at + hs.length - 1) h += "</mark>";
+      return h;
+    }).join(" ");
+  }
+  function initials(n) { return n.split(" ").map(function (p) { return p[0]; }).join("").slice(0, 2); }
+  R.forEach(function (d, i) {
+    var s = document.createElement("figure");
+    s.className = "rv-slide"; s.id = "rv-p" + i; s.setAttribute("role", "tabpanel"); s.setAttribute("aria-labelledby", "rv-t" + i); s.style.margin = "0";
+    s.innerHTML = '<blockquote class="rv-q">' + words(d) + '</blockquote><figcaption class="rv-meta"><span class="rv-av" aria-hidden="true">' + initials(d.who) +
+      '</span><span><b>' + esc(d.who) + "</b><small>" + esc(d.role) + '</small></span><span class="rv-when"><span class="rv-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span> ' + d.when + "</span></figcaption>";
+    stage.appendChild(s);
+    var t = document.createElement("button");
+    t.type = "button"; t.className = "rv-tab"; t.id = "rv-t" + i; t.setAttribute("role", "tab"); t.setAttribute("aria-controls", "rv-p" + i);
+    t.innerHTML = "<b>" + esc(d.tag) + "</b><small>" + esc(d.who.split(" ")[0]) + " · " + esc(d.role.split(", ")[1] || d.role) + "</small>";
+    list.appendChild(t);
+  });
+  var slides = stage.querySelectorAll(".rv-slide"), tabs = list.querySelectorAll(".rv-tab"), cur = -1, timer = null;
+  var MS = 6000, why = { hover: false, focus: false, off: true, hidden: document.hidden };
+  function show(i, focusTab) {
+    i = (i + R.length) % R.length;
+    if (i === cur) return; cur = i;
+    slides.forEach(function (s, k) { s.classList.toggle("on", k === i); s.hidden = false; s.setAttribute("aria-hidden", k === i ? "false" : "true"); });
+    tabs.forEach(function (t, k) { var on = k === i; t.setAttribute("aria-selected", on ? "true" : "false"); t.tabIndex = on ? 0 : -1; });
+    if (focusTab) tabs[i].focus();
+    // restart the progress line
+    var t = tabs[i]; t.style.animation = "none"; void t.offsetWidth; t.style.animation = "";
+    arm();
+  }
+  function held() { return reduced || why.hover || why.focus || why.off || why.hidden; }
+  function arm() {
+    clearTimeout(timer); sec.classList.toggle("hold", held());
+    if (!held()) timer = setTimeout(function () { show(cur + 1); }, MS);
+  }
+  if (!reduced) sec.classList.add("auto");
+  sec.style.setProperty("--rv-t", MS + "ms");
+  tabs.forEach(function (t, k) { t.addEventListener("click", function () { show(k); }); });
+  list.addEventListener("keydown", function (e) {
+    var k = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+    if (k) { e.preventDefault(); show(cur + k, true); }
+    else if (e.key === "Home") { e.preventDefault(); show(0, true); }
+    else if (e.key === "End") { e.preventDefault(); show(R.length - 1, true); }
+  });
+  // pausing: a paused bar keeps its place; timing restarts the remaining time roughly
+  var inner = sec.querySelector(".rv-in");
+  inner.addEventListener("mouseenter", function () { why.hover = true; arm(); });
+  inner.addEventListener("mouseleave", function () { why.hover = false; restart(); });
+  sec.addEventListener("focusin", function () { why.focus = true; arm(); });
+  sec.addEventListener("focusout", function (e) { if (!sec.contains(e.relatedTarget)) { why.focus = false; restart(); } });
+  document.addEventListener("visibilitychange", function () { why.hidden = document.hidden; restart(); });
+  if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { why.off = !es[0].isIntersecting; restart(); }, { threshold: .35 }).observe(sec);
+  else why.off = false;
+  function restart() { var t = tabs[cur]; if (t && !held()) { t.style.animation = "none"; void t.offsetWidth; t.style.animation = ""; } arm(); }
+  // swipe on phones
+  var x0 = null, y0 = null;
+  stage.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  stage.addEventListener("touchend", function (e) {
+    if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) show(cur + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+  show(0);
 })();
 </script>
 </body>
