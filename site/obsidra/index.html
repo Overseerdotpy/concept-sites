@@ -321,6 +321,42 @@ footer{border-top:1px solid var(--border);overflow:hidden}
   .gen-btn[data-busy-on] .gen-t1{opacity:1}
 }
 .term .dim,.term dt{color:#B0AFBC}
+
+/* ================= Phone: sticky header with a menu button, full-screen menu ================= */
+.nav-toggle,.m-menu{display:none}
+@media (max-width:760px){
+  body{overflow-x:clip}
+  header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px)}
+  .nav{flex-wrap:nowrap;padding-top:10px;padding-bottom:10px}
+  .nav .nav-links,.nav .row{display:none}
+  .nav-toggle{display:grid;align-content:center;justify-items:center;gap:6px;width:44px;height:44px;margin-right:-10px;border:0;border-radius:10px;background:none;color:var(--fg);cursor:pointer}
+  .nav-toggle span{display:block;width:22px;height:2px;border-radius:1px;background:currentColor;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+  .nav-toggle[aria-expanded="true"] span:first-child{transform:translateY(4px) rotate(45deg)}
+  .nav-toggle[aria-expanded="true"] span:last-child{transform:translateY(-4px) rotate(-45deg)}
+  .nav-toggle:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+  html.menu-open,html.menu-open body{overflow:hidden}
+  html.menu-open header{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}
+  .m-menu{display:flex;flex-direction:column;position:fixed;left:0;right:0;bottom:0;top:var(--hdr,65px);z-index:49;background:var(--bg);
+    padding:8px 24px calc(20px + env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain}
+  .m-menu[hidden]{display:none}
+  .m-list{list-style:none;margin:0;padding:0}
+  .m-list li{border-bottom:1px solid var(--border)}
+  .m-list a{display:flex;align-items:baseline;gap:14px;padding:16px 0;font-family:var(--font-display);font-size:clamp(32px,10vw,42px);font-weight:600;line-height:1.1;letter-spacing:-.01em;color:var(--fg)}
+  .m-n{font-family:var(--font-mono);font-size:13px;font-weight:500;letter-spacing:0;color:var(--primary-text);flex:none;width:22px}
+  .m-k{margin:28px 0 10px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--fg-muted)}
+  .m-demo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .m-demo a{display:flex;flex-direction:column;gap:4px;padding:14px;border:1px solid var(--border);border-radius:12px;background:var(--surface);min-height:44px}
+  .m-demo b{font-size:16px;color:var(--fg)}
+  .m-demo span{font-size:13px;line-height:1.4;color:var(--fg-muted)}
+  .m-actions{margin-top:auto;padding-top:24px;display:grid;gap:10px}
+  .m-actions .btn{justify-content:center;min-height:52px}
+  .motion .m-menu:not([hidden]) .m-list li,.motion .m-menu:not([hidden]) .m-k,.motion .m-menu:not([hidden]) .m-demo,.motion .m-menu:not([hidden]) .m-actions{animation:mIn .5s cubic-bezier(.2,.8,.2,1) both}
+  .motion .m-menu:not([hidden]) .m-list li:nth-child(2){animation-delay:.05s}
+  .motion .m-menu:not([hidden]) .m-list li:nth-child(3){animation-delay:.1s}
+  .motion .m-menu:not([hidden]) .m-k,.motion .m-menu:not([hidden]) .m-demo{animation-delay:.15s}
+  .motion .m-menu:not([hidden]) .m-actions{animation-delay:.2s}
+  @keyframes mIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+}
 </style>
 </head>
 <body>
@@ -338,8 +374,27 @@ footer{border-top:1px solid var(--border);overflow:hidden}
       <a href="#signin" class="btn" style="padding:0 14px">Sign in</a>
       <a href="#start" class="btn btn-primary">Deploy a cluster</a>
     </div>
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="m-menu" aria-label="Open menu"><span></span><span></span></button>
   </nav>
 </header>
+<div class="m-menu" id="m-menu" hidden>
+  <nav aria-label="Menu">
+    <ol class="m-list">
+      <li><a href="#gpus"><span class="m-n">01</span>GPUs and pricing</a></li>
+      <li><a href="#how"><span class="m-n">02</span>How it works</a></li>
+      <li><a href="#status"><span class="m-n">03</span>Status</a></li>
+    </ol>
+    <p class="m-k">Try the product</p>
+    <div class="m-demo">
+      <a href="dashboard/"><b>Dashboard</b><span>A live cluster, billed by the second</span></a>
+      <a href="case-study/"><b>Case study</b><span>How Obsidra was designed</span></a>
+    </div>
+  </nav>
+  <div class="m-actions">
+    <a href="dashboard/" class="btn btn-ghost">Sign in</a>
+    <a href="#start" class="btn btn-primary">Deploy a cluster</a>
+  </div>
+</div>
 
 <main>
   <!-- HERO -->
@@ -863,6 +918,34 @@ footer{border-top:1px solid var(--border);overflow:hidden}
       label.textContent = mode === "od" ? "Per hour" : "Per hour, reserved";
     });
   });
+})();
+</script>
+
+<script>
+/* Phone menu: open and close, Escape, keep focus inside, close on any link */
+(function () {
+  var btn = document.getElementById("nav-toggle"), menu = document.getElementById("m-menu"), root = document.documentElement, header = document.querySelector("header");
+  if (!btn || !menu) return;
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) root.classList.add("motion");
+  function setHdr() { root.style.setProperty("--hdr", header.offsetHeight + "px"); }
+  function open(on) {
+    setHdr();
+    menu.hidden = !on; btn.setAttribute("aria-expanded", on ? "true" : "false"); btn.setAttribute("aria-label", on ? "Close menu" : "Open menu");
+    root.classList.toggle("menu-open", on);
+    if (on) { var first = menu.querySelector("a"); if (first) first.focus({ preventScroll: true }); } else btn.focus({ preventScroll: true });
+  }
+  btn.addEventListener("click", function () { open(menu.hidden); });
+  menu.addEventListener("click", function (e) { if (e.target.closest("a")) { menu.hidden = true; btn.setAttribute("aria-expanded", "false"); btn.setAttribute("aria-label", "Open menu"); root.classList.remove("menu-open"); } });
+  document.addEventListener("keydown", function (e) {
+    if (menu.hidden) return;
+    if (e.key === "Escape") open(false);
+    if (e.key === "Tab") {
+      var f = [btn].concat([].slice.call(menu.querySelectorAll("a"))), i = f.indexOf(document.activeElement);
+      if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+    }
+  });
+  window.addEventListener("resize", function () { if (!window.matchMedia("(max-width:760px)").matches && !menu.hidden) open(false); });
 })();
 </script>
 </body>
