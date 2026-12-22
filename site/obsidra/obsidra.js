@@ -62,7 +62,7 @@
     if (!n) return fallback;
     try {
       var u = new URL(n, location.href);
-      if (u.origin === location.origin && /^https?:$/.test(u.protocol)) return u.href;
+      if (u.origin === location.origin && u.protocol === location.protocol) return u.href;
     } catch (e) {}
     return fallback;
   }
