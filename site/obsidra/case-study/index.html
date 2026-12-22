@@ -149,6 +149,22 @@ section.block{padding-top:104px}
 .craft b{color:var(--fg);font-weight:600}
 
 /* Next */
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:32px;align-items:start}
+.shot{margin:0;max-width:320px}
+.shot img{display:block;width:100%;height:auto;border-radius:28px;border:1px solid var(--border);box-shadow:0 24px 48px -28px rgba(11,11,16,.45);background:var(--surface)}
+.shot figcaption,.wide figcaption{margin-top:12px;font-size:14px;color:var(--fg-muted)}
+.wide{margin:0}
+.wide img{display:block;width:100%;height:auto;border-radius:16px;border:1px solid var(--border)}
+.notes{display:grid;gap:24px;align-content:start}
+.note h3,.decision h3{font-size:18px;font-weight:600;margin:0 0 6px}
+.note p,.decision p{color:var(--fg-2);font-size:16px;margin:0}
+.decision{align-self:start;padding:24px;border-radius:16px;border:1px solid var(--primary);background:var(--primary-subtle)}
+.decision p+p{margin-top:10px}
+.aside{margin-top:28px;font-size:14px;color:var(--fg-muted);max-width:44em}
+.h3-lg{font-family:var(--font-display);font-optical-sizing:auto;font-weight:500;font-size:clamp(28px,2.6vw,34px);line-height:1.15;letter-spacing:-.01em;margin:0}
+.nm-link{text-decoration:none}
+.nm-link:hover{color:var(--primary-text)}
+@media (max-width:700px){.shot{max-width:none}}
 .next{margin-top:120px;border-top:1px solid var(--border)}
 .next .wrap{padding-top:56px;padding-bottom:72px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px}
 .next .nm{font-family:var(--font-display);font-size:clamp(40px,6vw,72px);line-height:1;color:var(--fg)}
@@ -212,12 +228,13 @@ section.block{padding-top:104px}
     <p class="lede">Brand identity, design system and product UI for a GPU cloud that bills by the second, built to make an invisible pricing model something you can watch happen.</p>
     <dl class="meta">
       <div><dt>Role</dt><dd>Brand, UI/UX design and front-end build</dd></div>
-      <div><dt>Deliverables</dt><dd>Identity, color and type system, landing page, product dashboard</dd></div>
+      <div><dt>Deliverables</dt><dd>Identity, color and type system, landing page, deploy flow, accounts, dashboard, phone layouts</dd></div>
       <div><dt>Built with</dt><dd>HTML, CSS, JavaScript, Tailwind v4 tokens for Next.js</dd></div>
       <div><dt>Year</dt><dd>2026</dd></div>
     </dl>
     <div class="links">
       <a class="btn primary" href="../">View the landing page</a>
+      <a class="btn" href="../deploy/">Try the deploy flow</a>
       <a class="btn" href="../dashboard/">Open the dashboard</a>
     </div>
   </section>
@@ -354,6 +371,85 @@ section.block{padding-top:104px}
     </div>
   </section>
 
+
+  <!-- PHONES -->
+  <section class="wrap block">
+    <div class="block-head">
+      <div><p class="kicker">Phones</p><h2>One screen to get the point.</h2></div>
+      <div class="prose">
+        <p>The first phone version stacked everything from desktop: the 3D shard, a long paragraph, two buttons, then the terminal. The proof, the live meter, sat three screens down. Looking at it the way a busy visitor would, my first critique was simple: by the time it says anything interesting, they've left.</p>
+        <p>So the phone hero keeps only what earns its place: a one-line label, the headline, one short sentence, the running terminal as proof, one full-width Deploy button and a quiet link to the live dashboard. It all fits on one screen, even on an iPhone SE.</p>
+      </div>
+    </div>
+    <div class="shots">
+      <figure class="shot"><img src="img/cs-hero.jpg" width="600" height="1021" loading="lazy" decoding="async" alt="Obsidra on a phone: label, headline, one sentence, the live terminal showing 8 of 8 GPUs online and $4.132 so far, and a full-width Deploy a cluster button."><figcaption>The phone hero. The terminal is the proof, so it moved up.</figcaption></figure>
+      <div class="notes">
+        <div class="note"><h3>A loader that says something</h3><p>On the first visit, the obsidian shard assembles facet by facet while the text changes from "Provisioning" to "Ready in 1.4 s". It plays once per visit, a tap skips it, and it never plays for people who ask for reduced motion.</p></div>
+        <div class="note"><h3>A menu, not a tiny nav</h3><p>A full-screen menu with numbered sections, two cards for the live demos, and the account and Deploy buttons pinned to the bottom, within thumb reach.</p></div>
+        <div class="note"><h3>Pricing as cards</h3><p>The desktop price table becomes one card per GPU, with the hourly price large on the right. Each card opens the deploy flow with that GPU already picked.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEPLOY FLOW -->
+  <section class="wrap block">
+    <div class="block-head">
+      <div><p class="kicker">Deploy flow</p><h2>Four steps, and the price never leaves the screen.</h2></div>
+      <div class="prose">
+        <p>Deploying is the moment the brand's promise gets tested: no sales call, no waitlist, prices you can see. So the flow is short and the cost is always visible. A bar pinned to the bottom shows the hourly and per-second price, and it updates the moment you change the GPU, the count or the billing type.</p>
+        <p>The last step shows exactly what you'll pay, per hour, per minute and per second, next to the terminal command that does the same thing, for engineers who'd rather script it.</p>
+      </div>
+    </div>
+    <div class="flow" aria-label="Deploy a cluster flow">
+      <div class="fstep"><span class="n">1</span><h3>Pick your GPU</h3><p>Cards with a render, memory, what it's best for and the price.</p></div>
+      <div class="fstep"><span class="n">2</span><h3>How many, and where</h3><p>1 to 16 GPUs, four regions with their latency.</p></div>
+      <div class="fstep"><span class="n">3</span><h3>Check the price</h3><p>The exact cost, plus the matching CLI command.</p></div>
+      <div class="fstep"><span class="n">4</span><h3>Launch</h3><p>A short boot log, then straight to the dashboard.</p></div>
+    </div>
+    <div class="shots" style="margin-top:40px">
+      <figure class="shot"><img src="img/cs-deploy-pick.jpg" width="600" height="1021" loading="lazy" decoding="async" alt="Step 1 of the deploy flow on a phone: the H100 SXM card selected with its render, an On demand and Reserved switch, and a bottom bar showing $17.52 an hour with a Continue button."><figcaption>Step 1. The price bar follows you through every step.</figcaption></figure>
+      <figure class="shot"><img src="img/cs-deploy-review.jpg" width="600" height="1021" loading="lazy" decoding="async" alt="Step 3 in dark mode: a summary of 16 L40S GPUs in Dallas, on demand, $0.89 per GPU-hour, with a Sign up to launch button."><figcaption>Step 3. The button says what happens next: sign up, then launch.</figcaption></figure>
+      <div class="decision">
+        <p class="kicker" style="margin-bottom:8px">Decision</p>
+        <h3>Why the account comes last</h3>
+        <p>Asking for an account before someone has seen what they'd pay is the "Contact sales" wall in a different outfit. So browsing, choosing and pricing are open to everyone. Only the final button changes, to "Sign up to launch".</p>
+        <p>After the 30-second sign-up you land back on the same cluster, already launching. Nothing you picked is lost.</p>
+      </div>
+    </div>
+    <p class="aside">The GPU images are AI renders I art-directed. They're deliberately unbranded: a fictional company shouldn't wear a real manufacturer's logo.</p>
+  </section>
+
+  <!-- ACCOUNTS -->
+  <section class="wrap block">
+    <div class="block-head">
+      <div><p class="kicker">Accounts</p><h2>A sign-up that respects the 30 seconds it asks for.</h2></div>
+      <div class="prose">
+        <p>Sign-up is two steps: name, work email and password, then a six-digit code from your email. Sign-in has single sign-on for teams and a reset flow that tells you exactly where the link went.</p>
+        <p>The details are where forms usually fail, so most of the work went there.</p>
+      </div>
+    </div>
+    <div class="shots">
+      <figure class="shot"><img src="img/cs-signup.jpg" width="600" height="1021" loading="lazy" decoding="async" alt="The email code step on a phone: six boxes with four digits entered, the cursor in the fifth box, a Verify email button and a resend timer."><figcaption>Six boxes, one real input, so pasting or autofilling the code works.</figcaption></figure>
+      <div class="notes">
+        <div class="note"><h3>Rules before mistakes</h3><p>Password requirements are listed under the field and tick green as you type, so nobody finds out the rules by failing them.</p></div>
+        <div class="note"><h3>Errors where you're looking</h3><p>Each error sits under its own field, in plain words ("Enter an email like you@company.com"), and the cursor jumps to the first problem.</p></div>
+        <div class="note"><h3>Honest about being a demo</h3><p>Any details work, and the page says so. The demo keeps only a name and email on the device. Passwords are never saved, and an automated test checks that.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="wrap block">
+    <div class="block-head">
+      <div><p class="kicker">Reviews</p><h2>Social proof that reads in two seconds.</h2></div>
+      <div class="prose">
+        <p>One quote at a time, large, with the phrase that matters highlighted, so a visitor skimming past still gets the point: same GPUs, no paying for idle nights. Six short tabs underneath advance on their own and pause the moment you hover, focus or scroll away. On phones they become story-style bars, and you can swipe.</p>
+        <p>Obsidra is fictional, so these are labelled as sample reviews right under the section. Fake social proof passed off as real would undercut a brand built on being upfront about price.</p>
+      </div>
+    </div>
+    <figure class="wide"><img src="img/cs-reviews.jpg" width="1200" height="865" loading="lazy" decoding="async" alt="The reviews section on desktop: a large serif quote with the words stopped paying for the nights and weekends highlighted in violet, six review tabs below it, and a Deploy a cluster button, over faded GPU renders."><figcaption>The reviews section, with the GPU renders faded in behind.</figcaption></figure>
+  </section>
+
   <!-- PRODUCT -->
   <section class="wrap block">
     <div class="block-head">
@@ -375,6 +471,17 @@ section.block{padding-top:104px}
       <div class="fstep"><span class="n">3</span><h3>Meter freezes</h3><p>GPUs drop to idle, the status flips, and the clock stops on that second.</p></div>
       <div class="fstep"><span class="n">4</span><h3>Receipt in the logs</h3><p>A log line records when billing ended and the final amount.</p></div>
     </div>
+    <div class="block-head" style="margin-top:72px">
+      <div><h3 class="h3-lg">On a phone, the cluster comes first.</h3></div>
+      <div class="prose">
+        <p>A sidebar doesn't survive a 390-pixel screen. On phones it becomes a bottom tab bar, within thumb reach: Clusters, Volumes, Billing, Keys and Settings. The cluster opens first, with Scale and Stop as full-width buttons and the stats in a two-by-two grid.</p>
+        <p>The other sections are real, not placeholders. Billing counts the running cluster up live. A new API key is shown exactly once, with a Copy button, the way production consoles do it. Revoking one asks first, because it can't be undone.</p>
+      </div>
+    </div>
+    <div class="shots">
+      <figure class="shot"><img src="img/cs-dash.jpg" width="600" height="1021" loading="lazy" decoding="async" alt="The dashboard on a phone in dark mode: cluster h100-07 running, Scale and Stop cluster buttons, four stats, a warning that GPU 5 is running hot, and a bottom tab bar."><figcaption>The cluster view, with the tab bar at the bottom.</figcaption></figure>
+      <figure class="shot"><img src="img/cs-keys.jpg" width="600" height="1021" loading="lazy" decoding="async" alt="The API keys section on a phone: a newly created key shown once with a Copy button, the list of keys with Revoke buttons, and the Keys tab selected."><figcaption>A new key, shown once. Revoke asks before it acts.</figcaption></figure>
+    </div>
   </section>
 
   <!-- CRAFT -->
@@ -384,11 +491,13 @@ section.block{padding-top:104px}
     </div>
     <div class="craft">
       <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p><b>AA contrast throughout.</b> Every text token checked against every surface it sits on, in both themes.</p></div>
-      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p><b>Light and dark themes.</b> Pages follow the visitor's system setting. The terminal stays dark in both, because terminals are.</p></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p><b>A theme switch that remembers.</b> Pages follow the system setting until you pick light or dark, then keep your choice on every page. The terminal stays dark in both, because terminals are.</p></div>
       <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p><b>Reduced motion respected.</b> Animations become finished snapshots for people who ask their OS for less movement.</p></div>
       <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p><b>No layout shift.</b> Animated areas reserve their final height, so nothing on the page jumps.</p></div>
       <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p><b>Real controls.</b> Native buttons and dialogs, so keyboard and screen reader users get the same flows.</p></div>
       <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p><b>Production tokens.</b> The whole system ships as Tailwind v4 CSS variables, ready to drop into a Next.js app.</p></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p><b>Checked by machine, too.</b> Automated browser tests click through deploying, signing up, signing in, scaling, stopping and API keys, and an accessibility scan runs on every page against WCAG 2.2 AA in both themes.</p></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><p><b>Works where it's opened.</b> A single-file version runs inside locked-down app previews too, where forms and page changes are blocked, so a recruiter can tap through it anywhere.</p></div>
     </div>
   </section>
 
@@ -397,8 +506,8 @@ section.block{padding-top:104px}
     <div class="block-head">
       <div><p class="kicker">Reflection</p><h2>What I'd do next.</h2></div>
       <div class="prose">
-        <p>This is a concept project, so nothing here has met real users yet. My next step would be testing the stop and scale flows with a few engineers who rent GPUs today, especially whether showing the final cost before confirming builds trust or causes hesitation.</p>
-        <p>I'd also rebuild the hero visual with a WebGL glass effect, design the docs and usage-and-billing pages, and port everything into Next.js components on the existing token system.</p>
+        <p>This is a concept project, so nothing here has met real users yet. The two decisions I'd test first with engineers who rent GPUs today: whether asking for the account only at launch actually gets more people to a running cluster, and whether the always-visible price bar builds trust or makes people hesitate.</p>
+        <p>After that, I'd design the docs, rebuild the hero visual with a WebGL glass effect, and port everything into Next.js components on the existing token system.</p>
       </div>
     </div>
   </section>
@@ -406,8 +515,8 @@ section.block{padding-top:104px}
 
 <footer class="next">
   <div class="wrap">
-    <div><p class="muted" style="font-size:14px;margin-bottom:8px">Next project</p><span class="nm">Amberline</span></div>
-    <span class="muted">Treasury and invoicing for freelancers · coming soon</span>
+    <div><p class="muted" style="font-size:14px;margin-bottom:8px">Next project</p><a class="nm nm-link" href="../../amberline/case-study/">Amberline</a></div>
+    <span class="muted">Invoicing and cash flow for freelancers</span>
   </div>
 </footer>
 

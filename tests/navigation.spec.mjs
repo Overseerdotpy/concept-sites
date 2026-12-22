@@ -25,7 +25,7 @@ test('the hub links out to TRAVL, its case study, story and source', async ({ pa
 
 test('each case study links to its project pages, and home returns to the hub', async ({ page }) => {
   const cases = {
-    '/obsidra/case-study/': ['/obsidra/', '/obsidra/dashboard/'],
+    '/obsidra/case-study/': ['/obsidra/', '/obsidra/dashboard/', '/obsidra/deploy/', '/amberline/case-study/'],
     '/amberline/case-study/': ['/amberline/', '/amberline/app/', '/amberline/logo/'],
     '/northvale/case-study/': ['/northvale/site/', '/northvale/book/', '/northvale/trip/', '/northvale/brand/logo/'],
   };
