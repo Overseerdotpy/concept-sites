@@ -1,7 +1,7 @@
 {
   "name": "concept-sites",
   "version": "1.0.0",
-  "description": "Concept brand sites by Ash: Obsidra and Amberline, each with a landing page, a product screen and a case study, plus a hub page. Static HTML with Playwright tests and CI.",
+  "description": "Concept brand sites by Ash: Velluma, Obsidra, Amberline and Northvale, each with a landing page, a product screen and a case study, plus a hub page. Static HTML with Playwright tests and CI.",
   "type": "module",
   "private": true,
   "license": "MIT",

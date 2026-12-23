@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout | Velluma</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231F2C56'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Georgia,serif' font-size='20' fill='%23E6E8EB'%3EV%3C/text%3E%3C/svg%3E">
+<meta name="description" content="A calm, four-step checkout for the Velluma concept store: bag, shipping, payment and review. Nothing is charged or sent anywhere.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ash · Concept sites">
+<meta property="og:title" content="Checkout | Velluma">
+<meta property="og:description" content="A calm, four-step checkout for the Velluma concept store: bag, shipping, payment and review. Nothing is charged or sent anywhere.">
+<meta property="og:url" content="https://overseerdotpy.github.io/concept-sites/velluma/checkout.html">
+<meta property="og:image" content="https://overseerdotpy.github.io/concept-sites/assets/og/velluma.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Velluma landing page: "Wear the weather." above five numbered perfume bottles on a wet slate ledge at dusk.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/minimal.css">
+</head>
+<body class="ck">
+<header class="ck-head">
+  <div class="wrap bar">
+    <a class="ck-back" href="index.html#collection"><span aria-hidden="true">←</span><span class="bk-l">Back to shop</span><span class="bk-s">Shop</span></a>
+    <a class="mark" href="index.html" aria-label="Velluma home">VELLUMA</a>
+    <span class="ck-sec"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Secure checkout</span></span>
+  </div>
+</header>
+<div class="ck-note" role="region" aria-label="Concept notice"><b>Concept checkout.</b> Nothing is charged, stored or sent.</div>
+
+<main class="wrap ck-wrap" id="flow">
+  <h1 class="sr-only">Checkout</h1>
+  <button class="m-sum" id="m-sum" type="button" aria-expanded="false" aria-controls="aside"><span id="m-sum-l">Show order summary</span><span><small id="m-count" style="font-weight:400;opacity:.7;margin-right:8px"></small><b id="m-total">$0</b></span></button>
+  <div class="ck-main">
+    <ol class="ck-steps" aria-label="Checkout steps">
+      <li data-s="bag"><button type="button"><span class="n">1</span>Bag</button></li>
+      <li data-s="ship"><button type="button"><span class="n">2</span>Shipping</button></li>
+      <li data-s="pay"><button type="button"><span class="n">3</span>Payment</button></li>
+      <li data-s="review"><button type="button"><span class="n">4</span>Review</button></li>
+    </ol>
+    <div class="ck">
+      <section class="ck-st" id="st-bag" aria-labelledby="h-bag">
+      <h2 id="h-bag"><span class="sn">1</span>Your bag</h2>
+      <div class="recap" id="recap-bag" hidden><p></p><button type="button" data-edit="bag" aria-label="Edit bag">Edit</button></div>
+      <div class="st-body" id="body-bag" hidden>
+  <div id="bag-empty" class="empty-st" hidden><p><b>Your bag is empty.</b></p><p>Start with the Discovery Set to smell all five, or pick your number.</p><div class="cta-row"><a class="btn btn-dark" href="index.html#discovery">Try the Discovery Set · $24</a><a class="link" href="index.html#collection">Shop all scents</a></div></div>
+  <div id="bag-full">
+    <ul class="bag-lines" id="bag-lines"></ul>
+    <div class="upsell" id="upsell" hidden><div><b id="upsell-t">Make it last all day</b><small>Swap a mist for the Pair: add the matching oil for $36 more.</small></div><button class="btn btn-dark" type="button" id="upsell-btn">Upgrade to the Pair</button></div>
+    <div class="st-actions"><small>Shipping and taxes are calculated in the next steps.</small><button class="btn btn-dark" type="button" id="to-ship">Continue to shipping</button></div>
+  </div></div>
+    </section>
+      <section class="ck-st" id="st-ship" aria-labelledby="h-ship">
+      <h2 id="h-ship"><span class="sn">2</span>Shipping</h2>
+      <div class="recap" id="recap-ship" hidden><p></p><button type="button" data-edit="ship" aria-label="Edit shipping details">Edit</button></div>
+      <div class="st-body" id="body-ship" hidden>
+  <form id="ship-form" novalidate>
+    <div class="errbox" id="ship-errs" tabindex="-1" role="alert" hidden></div>
+    <div class="fgrid">
+      <div class="fld "><label for="email">Email <small>for your receipt</small></label><input id="email" name="email" type="email" autocomplete="email" aria-describedby="email-err"><span class="ferr" id="email-err" aria-live="polite"></span></div>
+      <div class="fsub">Shipping address</div>
+      <div class="fld h"><label for="fname">First name</label><input id="fname" name="fname" type="text" autocomplete="given-name" aria-describedby="fname-err"><span class="ferr" id="fname-err" aria-live="polite"></span></div>
+      <div class="fld h"><label for="lname">Last name</label><input id="lname" name="lname" type="text" autocomplete="family-name" aria-describedby="lname-err"><span class="ferr" id="lname-err" aria-live="polite"></span></div>
+      <div class="fld "><label for="addr">Street address</label><input id="addr" name="addr" type="text" autocomplete="address-line1" aria-describedby="addr-err"><span class="ferr" id="addr-err" aria-live="polite"></span></div>
+      <div class="fld "><label for="addr2">Apartment, suite <small>optional</small></label><input id="addr2" name="addr2" type="text" autocomplete="address-line2" aria-describedby="addr2-err"><span class="ferr" id="addr2-err" aria-live="polite"></span></div>
+      <div class="fld t"><label for="city">City</label><input id="city" name="city" type="text" autocomplete="address-level2" aria-describedby="city-err"><span class="ferr" id="city-err" aria-live="polite"></span></div>
+      <div class="fld t"><label for="state">State</label><select id="state" name="state" autocomplete="address-level1" aria-describedby="state-err"><option value="">Choose…</option><option>AL</option><option>AK</option><option>AZ</option><option>AR</option><option>CA</option><option>CO</option><option>CT</option><option>DE</option><option>DC</option><option>FL</option><option>GA</option><option>HI</option><option>ID</option><option>IL</option><option>IN</option><option>IA</option><option>KS</option><option>KY</option><option>LA</option><option>ME</option><option>MD</option><option>MA</option><option>MI</option><option>MN</option><option>MS</option><option>MO</option><option>MT</option><option>NE</option><option>NV</option><option>NH</option><option>NJ</option><option>NM</option><option>NY</option><option>NC</option><option>ND</option><option>OH</option><option>OK</option><option>OR</option><option>PA</option><option>RI</option><option>SC</option><option>SD</option><option>TN</option><option selected>TX</option><option>UT</option><option>VT</option><option>VA</option><option>WA</option><option>WV</option><option>WI</option><option>WY</option></select><span class="ferr" id="state-err" aria-live="polite"></span></div>
+      <div class="fld t"><label for="zip">ZIP code</label><input id="zip" name="zip" type="text" autocomplete="postal-code" aria-describedby="zip-err" inputmode="numeric" maxlength="10"><span class="ferr" id="zip-err" aria-live="polite"></span></div>
+      <div class="fld "><label for="phone">Phone <small>optional, for delivery updates</small></label><input id="phone" name="phone" type="tel" autocomplete="tel" aria-describedby="phone-err"><span class="ferr" id="phone-err" aria-live="polite"></span></div>
+      <fieldset class="methods"><legend>Shipping method</legend>
+        <input type="radio" name="method" id="m-std" value="standard" checked><label for="m-std"><span class="dot"></span><span>Standard</span><small>3 to 5 business days</small><span class="mp" id="std-price">$6</span></label>
+        <input type="radio" name="method" id="m-exp" value="express"><label for="m-exp"><span class="dot"></span><span>Express</span><small>1 to 2 business days</small><span class="mp">$12</span></label>
+      </fieldset>
+    </div>
+    <div class="st-actions"><small>We only use your details to deliver this order.</small><button class="btn btn-dark" type="submit">Continue to payment</button></div>
+  </form></div>
+    </section>
+      <section class="ck-st" id="st-pay" aria-labelledby="h-pay">
+      <h2 id="h-pay"><span class="sn">3</span>Payment</h2>
+      <div class="recap" id="recap-pay" hidden><p></p><button type="button" data-edit="pay" aria-label="Edit payment">Edit</button></div>
+      <div class="st-body" id="body-pay" hidden>
+  <form id="pay-form" novalidate autocomplete="off">
+    <div class="errbox" id="pay-errs" tabindex="-1" role="alert" hidden></div>
+    <div class="fgrid">
+      <div class="demo"><span><b>Concept demo.</b> Don't enter a real card. Nothing is charged, stored or sent.</span><button type="button" id="test-card">Use test card</button></div>
+      <div class="fld "><label for="cname">Name on card</label><input id="cname" name="cname" type="text" autocomplete="off" aria-describedby="cname-err"><span class="ferr" id="cname-err" aria-live="polite"></span></div>
+      <div class="fld"><label for="cnum">Card number</label><div class="cnum-w"><input id="cnum" name="cnum" type="text" inputmode="numeric" autocomplete="off" placeholder="4242 4242 4242 4242" aria-describedby="cnum-err cnum-hint"><span class="cbrand" id="cbrand" aria-live="polite"></span></div><span class="ferr" id="cnum-err" aria-live="polite"></span><small id="cnum-hint" style="font-size:12px;color:#4F586A">Test cards: 4242 4242 4242 4242 succeeds, 4000 0000 0000 0002 is declined.</small></div>
+      <div class="fld t ex"><label for="cexp">Expiry</label><input id="cexp" name="cexp" type="text" autocomplete="off" aria-describedby="cexp-err" inputmode="numeric" placeholder="MM/YY" maxlength="5"><span class="ferr" id="cexp-err" aria-live="polite"></span></div>
+      <div class="fld t cv"><label for="ccvc">Security code</label><input id="ccvc" name="ccvc" type="text" autocomplete="off" aria-describedby="ccvc-err" inputmode="numeric" placeholder="123" maxlength="4"><span class="ferr" id="ccvc-err" aria-live="polite"></span></div>
+    </div>
+    <div class="st-actions"><small>Billing address is the same as shipping.</small><button class="btn btn-dark" type="submit">Review order</button></div>
+  </form></div>
+    </section>
+      <section class="ck-st" id="st-review" aria-labelledby="h-review">
+      <h2 id="h-review"><span class="sn">4</span>Review and place order</h2>
+      <div class="recap" id="recap-review" hidden><p></p><button type="button" data-edit="review" aria-label="Edit review">Edit</button></div>
+      <div class="st-body" id="body-review" hidden>
+  <ul class="rv-items" id="rv-items"></ul>
+  <div class="rv-grid"><div class="rv-box"><h3>Ship to</h3><div id="rv-ship"></div></div><div class="rv-box"><h3>Pay with</h3><div id="rv-pay"></div></div></div>
+  <div class="pay-fail" id="pay-fail" tabindex="-1" role="alert" hidden><b>Your card was declined.</b>Nothing was charged. Try a different card, or check the number and expiry.<br><button type="button" id="fail-edit">Change payment method</button></div>
+  <button class="btn btn-brass place" type="button" id="place">Place order</button>
+  <p class="legal-s">By placing this order you agree to the terms. This is a concept: no order is created.</p></div>
+    </section>
+    </div>
+  </div>
+
+  <aside class="ck-aside" id="aside" aria-label="Order summary">
+    <h2>Order summary</h2>
+    <ul class="sum-items" id="sum-items"></ul>
+    <form class="promo" id="promo-form" novalidate><label for="promo" class="sr">Promo code</label><input id="promo" placeholder="Promo code" autocomplete="off" aria-describedby="promo-msg"><button type="submit">Apply</button></form>
+    <div class="fmsg" id="promo-msg" aria-live="polite"></div>
+    <button type="button" class="promo-rm" id="promo-rm" hidden>Remove code</button>
+    <dl class="sum-rows">
+      <div><dt>Subtotal</dt><dd id="sum-sub">$0</dd></div>
+      <div class="disc" id="sum-disc-row" hidden><dt id="sum-disc-l">Discount</dt><dd id="sum-disc">−$0</dd></div>
+      <div><dt>Shipping</dt><dd id="sum-ship">—</dd></div>
+      <div><dt>Estimated tax</dt><dd id="sum-tax">$0</dd></div>
+    </dl>
+    <div class="sum-total"><span>Total</span><b id="sum-total">$0</b></div>
+    <div class="free-note" id="free-note" aria-live="polite"></div>
+    <ul class="ck-trust"><li>30-day returns, one free swap</li><li>Ships in 2 business days</li><li>Codes to try: WEATHER10, SET24</li></ul>
+  </aside>
+</main>
+
+<main class="wrap confirm" id="confirm" hidden>
+  <div class="cf-card">
+    <div class="cf-check" aria-hidden="true">✓</div>
+    <h2 class="cf-h">Thank you. Your weather is on its way.</h2>
+    <p class="lead2">Order <b id="cf-no"></b> is confirmed. A receipt would go to <b id="cf-email"></b> (concept only, nothing was sent).</p>
+    <div class="cf-meta"><div><small>Arriving</small><b id="cf-eta"></b></div><div><small>Total</small><b id="cf-total"></b></div><div><small>Ship to</small><b id="cf-ship" style="font-weight:500;font-size:13px;line-height:1.5"></b></div></div>
+    <ul class="rv-items" id="cf-items" style="margin-top:22px"></ul>
+    <div class="cf-next"><h2>What happens next</h2><ol><li>We mix and fill your order in the studio within 2 business days.</li><li>You get a tracking link as soon as it ships.</li><li>When it arrives: one drop of oil, two mists on top.</li></ol></div>
+    <div class="cta-row"><a class="btn btn-dark" href="index.html">Back to Velluma</a><a class="btn btn-ghost" href="index.html#formats">How to layer</a></div>
+  </div>
+</main>
+
+<div class="toast" id="toast" role="status"></div>
+<script src="assets/core.js"></script>
+<script src="assets/checkout.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

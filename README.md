@@ -1,6 +1,6 @@
 # Concept sites
 
-**Websites and product UI, designed, built and tested.** Four concept brands, each with a landing page, a product screen and a case study. Static HTML, CSS and JavaScript, with automated tests on every page and a deploy that only runs when they pass.
+**Websites and product UI, designed, built and tested.** Five concept brands, each with a landing page, a product screen and a case study. Static HTML, CSS and JavaScript, with automated tests on every page and a deploy that only runs when they pass.
 
 **Live:** https://overseerdotpy.github.io/concept-sites/
 
@@ -12,6 +12,7 @@
 
 | Project | Industry | What it is | Pages |
 | --- | --- | --- | --- |
+| **Velluma** | Beauty and fragrance | A perfume store that helps you choose a scent you can't smell: a letter-zoom intro, five numbered "weather" scents, a scent finder, a $24 discovery set, a reviews coverflow and checkout, tailored for phone and desktop. | [Website](site/velluma/index.html), [product page](site/velluma/product.html), [scent finder](site/velluma/finder.html), [checkout](site/velluma/checkout.html), [case study](site/velluma/case-study.html) |
 | **Northvale Expeditions** | Travel and outdoor | A guiding company: brand, website, booking flow and traveler's trip page, with a case study. All five parts open in [one tabbed page](site/northvale/index.html). | [Website](site/northvale/site/index.html), [booking](site/northvale/book/index.html), [trip page](site/northvale/trip/index.html), [case study](site/northvale/case-study/index.html), [brand](site/northvale/brand/system/index.html), [single file](site/northvale/standalone/index.html) |
 | **Obsidra** | Cloud infrastructure | A GPU cloud that bills by the second. Brand identity, design system, product UI. | [Landing page](site/obsidra/index.html), [dashboard](site/obsidra/dashboard/index.html), [case study](site/obsidra/case-study/index.html) |
 | **Amberline** | Fintech | Invoicing and cash flow for freelancers. Brand, logo, motion, landing page and app UI, designed for phone and desktop, with a 12-page clickable demo that shares one set of data. | [Landing page](site/amberline/index.html), [app home](site/amberline/app/index.html), [send a bill](site/amberline/app/new/index.html), [client pay page](site/amberline/pay/index.html), [sign up](site/amberline/start/index.html), [logo guidelines](site/amberline/logo/index.html), [case study](site/amberline/case-study/index.html) |
@@ -21,6 +22,20 @@
 | --- | --- |
 | ![Northvale: choosing a departure on the website opens the booking with that trip and date](docs/screenshots/10-northvale-booking.jpg) | ![Northvale's light beam footer](docs/screenshots/11-northvale-footer.jpg) |
 | ![Obsidra dashboard, scaling to 16 GPUs](docs/screenshots/04-obsidra-dashboard.jpg) | ![Amberline app, filtered to overdue invoices](docs/screenshots/06-amberline-app.jpg) |
+
+### Velluma
+
+![Velluma: "Wear the weather." above five numbered bottles on a wet slate ledge at dusk](docs/screenshots/12-velluma.jpg)
+
+![Velluma on a phone: hero, collection, scent cards and product page](docs/screenshots/13-velluma-mobile.jpg)
+
+| | |
+| --- | --- |
+| ![Velluma product page for No. 3 Black Tea Rain](docs/screenshots/14-velluma-product.jpg) | ![Velluma reviews as a 3D coverflow](docs/screenshots/15-velluma-reviews.jpg) |
+
+- **Intro:** the VELLUMA wordmark fills with navy while the page loads; pick any letter and scroll through it into the hero. It skips itself on repeat visits and for reduced motion.
+- **Phone and desktop:** on phones each section takes one screen and centres on a single line, and the shop's promises glide past as a marquee.
+- **Choosing without smelling:** every scent names a weather, three notes and a wear time; a four-question finder and a $24 set of all five (credited to the first bottle) lower the risk.
 
 The product screens are working prototypes, not pictures.
 
@@ -119,6 +134,7 @@ Northvale has no server, and neither does the rest of this site: it is static fi
 site/                  everything that gets deployed
   index.html           the hub page
   assets/              thumbnails and link-preview images
+  velluma/             landing page, product, finder, checkout and case study
   northvale/           combined page, plus site/, book/, trip/, case-study/, brand/
     standalone/        the whole project as one HTML file
   obsidra/             landing page, dashboard/, case-study/

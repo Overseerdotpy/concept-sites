@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Velluma · Wear the weather</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231F2C56'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Georgia,serif' font-size='20' fill='%23E6E8EB'%3EV%3C/text%3E%3C/svg%3E">
+<meta name="claude:search" content="Minimal landing page for Velluma, a concept water-based fragrance brand in soft grey and navy. The navy wordmark fills like liquid while the page loads; the visitor picks a letter and scrolls through it into a rainy dusk hero of five bottles, then five scent cards, the oil-plus-mist ritual, a Discovery Set, three sample reviews and a newsletter. Also known as a perfume e-commerce portfolio piece with a glyph portal intro.">
+<meta name="description" content="Velluma is a concept fragrance house: five scents, each as a perfume oil and an alcohol-free water parfum. Pick a letter and scroll into the store.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ash · Concept sites">
+<meta property="og:title" content="Velluma · Wear the weather">
+<meta property="og:description" content="Velluma is a concept fragrance house: five scents, each as a perfume oil and an alcohol-free water parfum. Pick a letter and scroll into the store.">
+<meta property="og:url" content="https://overseerdotpy.github.io/concept-sites/velluma/">
+<meta property="og:image" content="https://overseerdotpy.github.io/concept-sites/assets/og/velluma.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Velluma landing page: "Wear the weather." above five numbered perfume bottles on a wet slate ledge at dusk.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add("js");if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("pt-hold")</script>
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/portal.css">
+<link rel="stylesheet" href="assets/minimal.css">
+</head>
+<body>
+<main id="main">
+<div class="portal" id="portal">
+<div class="pt loading" id="pt" data-loader="fill">
+  <div class="pt-stage">
+    <div class="pt-tint" id="pt-tint" aria-hidden="true"></div>
+    <canvas class="pt-empty" id="pt-empty" aria-hidden="true"></canvas>
+    <div class="pt-zoom" id="pt-zoom">
+      <div class="pt-mark" id="pt-mark" role="group" aria-label="Velluma. Pick a letter to enter through">
+        <svg id="pt-svg" aria-hidden="true" focusable="false"><defs><radialGradient id="pt-shade" gradientUnits="userSpaceOnUse"></radialGradient></defs><path class="pt-cover" id="pt-cover" fill-rule="evenodd"></path><g id="pt-hls"></g></svg>
+        <div id="pt-picks"></div>
+      </div>
+      <p class="pt-top" id="pt-top">Pure perfume oil · Water parfum</p>
+      <div class="pt-hint" id="pt-hint">
+        <p>Pick a letter · then scroll</p>
+        <p class="pt-now" id="pt-now" aria-live="polite">Entering through the V</p>
+        <span class="pt-line" aria-hidden="true"></span>
+      </div>
+    </div>
+    <button class="pt-skip" id="pt-skip" type="button">Skip intro</button>
+  </div>
+</div>
+<section class="hero" id="top">
+  <div class="bg">
+    <img src="assets/hero.webp" alt="Five Velluma parfum bottles, numbered 1 to 5, standing on a wet slate ledge in the distance under a rainy dusk sky with misty hills and a warm glow on the horizon." width="3000" height="1286">
+  </div>
+  <div class="shade"></div>
+  <header class="site">
+    <div class="wrap bar">
+      <button class="menu-btn" type="button" aria-label="Open menu" aria-controls="menu" aria-expanded="false" data-open="menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <nav class="nav nl" aria-label="Primary"><a href="#shop">Shop</a><a href="#formats">Oil + Mist</a><a href="#discovery">Discovery Set</a></nav>
+      <a class="mark" href="#top" aria-label="Velluma home">VELLUMA</a>
+      <nav class="nav nr" aria-label="Secondary"><a class="nl" href="finder.html">Scent Finder</a><a class="nl" href="case-study.html">About</a><a class="cart" href="#bag" data-open="bag" aria-label="Bag, 0 items"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span class="n">0</span></a></nav>
+    </div>
+  </header>
+  <div class="copy">
+    <h1>Wear the <em>weather.</em></h1>
+    <p class="sub">Five scents, each as a perfume oil and an alcohol-free water parfum that sits close to the skin. Wear one, or layer both.</p>
+    <div class="cta">
+      <button class="btn btn-brass" type="button" data-add="Discovery Set|Five 5 ml minis|24">Try the Discovery Set · $24</button>
+      <a class="btn btn-ghost" href="#shop">Shop all</a>
+    </div>
+    <a class="hero-finder" href="finder.html">Not sure which? Take the 4-question finder →</a>
+  </div>
+</section>
+
+</div>
+<section class="col-hdr" id="shop" aria-labelledby="col-h">
+  <img src="assets/collection-header-grey.webp" alt="A hand with deep brown skin sprays the Velluma No. 2 Salt Chapel bottle, releasing a fine cloud of mist across a soft grey background." width="2400" height="1340">
+  <span class="mist-tag" aria-hidden="true">Ultra-fine water mist</span>
+  <div class="wrap col-copy">
+    <div class="eyebrow">The collection</div>
+    <h2 class="t" id="col-h">Five scents. Five moods.</h2>
+    <p>Water-based parfum, 50 ml. A cool, fine mist that sits close to the skin. Each one named for a number and a feeling.</p>
+    <div class="cta-row"><a class="btn btn-dark" href="#collection">Shop all five</a><a class="link" href="#discovery">Or try them all · $24</a></div>
+    <small class="shown">Shown: No. 2 Salt Chapel</small>
+  </div>
+</section>
+
+<section class="pad" id="collection" style="padding-top:clamp(36px,4vw,56px)" aria-label="The five scents">
+  <div class="wrap">
+    <div class="shop-scroll"><div class="shop-grid"><article class="card" id="shop-1" data-mist="1"><figure class="shot" style="--tint:#6f7d3c"><img src="assets/w1.webp" alt="Velluma No. 1 Slow Fig 50 ml parfum bottle with a brass cap and round cream label, on wet slate in front of a soft green backdrop with fig leaves backdrop." width="1920" height="1072"></figure><div class="meta"><div class="no">No. 1</div><div class="nm"><a class="pl" href="product.html#no-1">SLOW FIG</a></div><div class="nt">Fig leaf, cardamom, cedar</div><ul class="facts" aria-label="At a glance"><li>Lasts 4–6 hrs</li></ul><p class="best"><span>Best for</span> Lazy weekends, warm evenings</p><div class="buy"><span class="price">$68 · 50 ml</span><button class="btn btn-dark" type="button" data-add="No. 1 Slow Fig|Water parfum · 50 ml|68">Add to bag</button></div><a class="link sm" href="product.html#no-1">View details</a></div></article><article class="card" id="shop-2" data-mist="2"><figure class="shot" style="--tint:#7f96ad"><img src="assets/w2.webp" alt="Velluma No. 2 Salt Chapel 50 ml parfum bottle with a brass cap and round cream label, on wet slate in front of a misty blue-grey backdrop with driftwood, sea salt and lemon peel backdrop." width="1920" height="1072"></figure><div class="meta"><div class="no">No. 2</div><div class="nm"><a class="pl" href="product.html#no-2">SALT CHAPEL</a></div><div class="nt">Sea salt, white musk, driftwood</div><ul class="facts" aria-label="At a glance"><li>Lasts 4–6 hrs</li></ul><p class="best"><span>Best for</span> Grey mornings, the office</p><div class="buy"><span class="price">$68 · 50 ml</span><button class="btn btn-dark" type="button" data-add="No. 2 Salt Chapel|Water parfum · 50 ml|68">Add to bag</button></div><a class="link sm" href="product.html#no-2">View details</a></div></article><article class="card" id="shop-3" data-mist="3"><figure class="shot" style="--tint:#5b4a42"><img src="assets/w3.webp" alt="Velluma No. 3 Black Tea Rain 50 ml parfum bottle with a brass cap and round cream label, on wet slate in front of a rainy dark-blue backdrop with a tea bowl, loose black tea, a river stone and a bergamot slice backdrop." width="1920" height="1072"></figure><div class="meta"><div class="no">No. 3</div><div class="nm"><a class="pl" href="product.html#no-3">BLACK TEA RAIN</a></div><div class="nt">Black tea, vetiver, wet stone</div><ul class="facts" aria-label="At a glance"><li>Lasts 5–7 hrs</li></ul><p class="best"><span>Best for</span> Rainy days, staying in</p><div class="buy"><span class="price">$68 · 50 ml</span><button class="btn btn-dark" type="button" data-add="No. 3 Black Tea Rain|Water parfum · 50 ml|68">Add to bag</button></div><a class="link sm" href="product.html#no-3">View details</a></div></article><article class="card" id="shop-4" data-mist="4"><figure class="shot" style="--tint:#c27726"><img src="assets/w4.webp" alt="Velluma No. 4 Amber Hour 50 ml parfum bottle with a brass cap and round cream label, on wet slate in front of a warm amber-brown backdrop with amber resin, a mandarin, vanilla pods, tonka beans and saffron backdrop." width="1920" height="1072"></figure><div class="meta"><div class="no">No. 4</div><div class="nm"><a class="pl" href="product.html#no-4">AMBER HOUR</a></div><div class="nt">Amber, labdanum, tonka</div><ul class="facts" aria-label="At a glance"><li>Lasts 6–8 hrs</li></ul><p class="best"><span>Best for</span> Cold nights, dinners out</p><div class="buy"><span class="price">$68 · 50 ml</span><button class="btn btn-dark" type="button" data-add="No. 4 Amber Hour|Water parfum · 50 ml|68">Add to bag</button></div><a class="link sm" href="product.html#no-4">View details</a></div></article><article class="card" id="shop-5" data-mist="5"><figure class="shot" style="--tint:#c4899a"><img src="assets/w5.webp" alt="Velluma No. 5 Paper Rose 50 ml parfum bottle with a brass cap and round cream label, on wet slate in front of a dusty rose backdrop with a pink rose, petals, birch bark, pink peppercorns and handmade paper backdrop." width="1920" height="1072"></figure><div class="meta"><div class="no">No. 5</div><div class="nm"><a class="pl" href="product.html#no-5">PAPER ROSE</a></div><div class="nt">Pink pepper, rose, birch</div><ul class="facts" aria-label="At a glance"><li>Lasts 4–6 hrs</li></ul><p class="best"><span>Best for</span> Spring days, daytime plans</p><div class="buy"><span class="price">$68 · 50 ml</span><button class="btn btn-dark" type="button" data-add="No. 5 Paper Rose|Water parfum · 50 ml|68">Add to bag</button></div><a class="link sm" href="product.html#no-5">View details</a></div></article></div></div>
+  </div>
+</section>
+
+<section class="trust" aria-label="Shopping with Velluma">
+  <ul>
+    <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><span><b>Free shipping over $60</b>Ships in 2 business days</span></li>
+    <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg><span><b>30-day returns</b>One free swap if it's not you</span></li>
+    <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/></svg><span><b>Pair and save $12</b>Oil + mist of any number</span></li>
+    <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M8 8V5h8v3"/></svg><span><b>$24 set, credited</b>Comes off your first bottle</span></li>
+  </ul>
+</section>
+
+<section class="pad dk" id="discovery">
+  <div class="wrap split">
+    <div>
+      <div class="eyebrow">The Discovery Set</div>
+      <h2 class="t">Not sure? Smell all five first.</h2>
+      <p class="lead">Five mini bottles in one box. The $24 credits toward your first full bottle.</p>
+      <ul class="checks">
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C3CEE2" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Five 5 ml water parfum minis, about 50 sprays each</li>
+        
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C3CEE2" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Free shipping over $60</li>
+      </ul>
+      <ol class="credit-steps" aria-label="How the $24 credit works">
+        <li><span>1</span>Try all five at home</li>
+        <li><span>2</span>Pick your number</li>
+        <li><span>3</span>Use your emailed code within 60 days: $24 off your first 50 ml bottle</li>
+      </ol>
+      <div class="cta-row"><button class="btn btn-brass" type="button" data-add="Discovery Set|Five 5 ml minis|24">Get the Discovery Set · $24</button><a class="link" href="product.html#faq" style="color:var(--bone)">More questions</a></div>
+    </div>
+    <figure class="disc-img"><img src="assets/discovery.webp" alt="The Velluma Discovery Set: a dark navy box with VELLUMA on the lid, open to show five slim 5 ml spray vials with brass caps and cream labels numbered No. 1 to No. 5, filled with green, clear, smoky brown, amber and pink scents." width="1800" height="1005"></figure>
+  </div>
+</section>
+<section class="ritual-pin" id="formats" aria-labelledby="rit-h">
+  <div class="rp-stage">
+    <div class="wrap rp-grid">
+      <div class="rp-copy">
+        <div class="eyebrow">The ritual</div>
+        <h2 class="t" id="rit-h">Oil first. Mist on top.</h2>
+        <p class="rp-lead"><b>You don't need both.</b> Every number comes two ways, and each works on its own. Layer them when you want a scent to last all day.</p>
+        <div class="rp-meter" role="img" aria-label="Oil alone lasts about 5 to 7 hours. Layered with the mist, about 7 to 9 hours.">
+          <div class="rp-read" id="rp-read" aria-hidden="true">Oil alone · 5–7 hrs</div>
+          <div class="rp-track" aria-hidden="true"><i class="rp-oil" id="rp-oil"></i><i class="rp-mist" id="rp-mist"></i></div>
+          <div class="rp-axis" aria-hidden="true"><span>0 h</span><span>3 h</span><span>6 h</span><span>9 h</span><span>12 h</span></div>
+          <small class="rp-note">Typical wear; varies a little by scent.</small>
+        </div>
+        <div class="ritual-qa">
+      <p><b>Just want one?</b> The oil wears warm and close, the mist light and fresh.</p>
+      <p><b>Can I mix numbers?</b> Yes. Use the same number on both, or pair two to make your own. <a class="link" href="product.html#numbers">Choose your number</a></p>
+    </div>
+      </div>
+      <ol class="steps rp-steps">
+      <li><span class="sn">1</span><div><div class="eyebrow">The base</div><h3>Perfume oil</h3><p>One drop on each wrist and the neck. The oil holds the scent close to the skin and gives the mist something to cling to.</p><span class="price">$48 · 15 ml</span></div></li>
+      <li><span class="sn">2</span><div><div class="eyebrow">The booster</div><h3>Water parfum</h3><p>Two mists over the same spots. It lifts the scent and adds a fresh, cool opening that the oil alone doesn't have.</p><span class="price">$68 · 50 ml</span></div></li>
+      <li class="both"><span class="sn">=</span><div><div class="eyebrow">Together</div><h3>The full day</h3><p>Layered, a scent lasts around three hours longer than the mist alone. Use the same number on both, or mix numbers to make your own.</p><span class="price">The Pair · $104 <s>$116</s></span></div></li>
+    </ol>
+    </div>
+  </div>
+</section>
+<section class="pad" id="reviews" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-h"><div><div class="eyebrow">Reviews</div><h2 class="t">What people say.</h2></div>
+      <div class="score"><span class="big">4.8</span><div><span class="stars" aria-label="4.8 out of 5 stars">★★★★★</span><small>Average from 1,214 reviews</small></div></div></div>
+    <div class="cflow" id="cflow" aria-roledescription="carousel" aria-label="Customer reviews" data-start="1">
+      <div class="cf-stage" tabindex="0" role="group" aria-label="Reviews. Use the left and right arrow keys, or drag sideways.">
+        <ul class="cf-list">
+        <li class="rv-card" aria-roledescription="slide" aria-label="Review 1 of 5"><figure>
+          <span class="cf-glow" aria-hidden="true"></span>
+          <div class="cf-top"><svg class="cf-q" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/><path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/></svg><span class="stars" aria-label="5 out of 5 stars">★★★★★</span></div>
+          <blockquote>“Smells like the first minute of rain. I reach for it every day.”</blockquote>
+          <figcaption><span class="cf-av" aria-hidden="true">MR</span><span class="cf-who"><b>Maya R.</b><span>Wears No. 3 · Oil + mist</span></span><span class="cf-no" aria-hidden="true">No. 3</span></figcaption>
+        </figure></li>
+        <li class="rv-card" aria-roledescription="slide" aria-label="Review 2 of 5"><figure>
+          <span class="cf-glow" aria-hidden="true"></span>
+          <div class="cf-top"><svg class="cf-q" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/><path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/></svg><span class="stars" aria-label="5 out of 5 stars">★★★★★</span></div>
+          <blockquote>“The Discovery Set made it easy. I knew my number by the second spray.”</blockquote>
+          <figcaption><span class="cf-av" aria-hidden="true">DK</span><span class="cf-who"><b>Daniel K.</b><span>Started with the Discovery Set</span></span><span class="cf-no" aria-hidden="true">No. 4</span></figcaption>
+        </figure></li>
+        <li class="rv-card" aria-roledescription="slide" aria-label="Review 3 of 5"><figure>
+          <span class="cf-glow" aria-hidden="true"></span>
+          <div class="cf-top"><svg class="cf-q" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/><path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/></svg><span class="stars" aria-label="4 out of 5 stars">★★★★☆</span></div>
+          <blockquote>“Light enough for work, and the oil is lovely layered on top. Wish it lasted a bit longer.”</blockquote>
+          <figcaption><span class="cf-av" aria-hidden="true">PS</span><span class="cf-who"><b>Priya S.</b><span>Wears No. 5 · Water parfum</span></span><span class="cf-no" aria-hidden="true">No. 5</span></figcaption>
+        </figure></li>
+        <li class="rv-card" aria-roledescription="slide" aria-label="Review 4 of 5"><figure>
+          <span class="cf-glow" aria-hidden="true"></span>
+          <div class="cf-top"><svg class="cf-q" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/><path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/></svg><span class="stars" aria-label="5 out of 5 stars">★★★★★</span></div>
+          <blockquote>“Alcohol-free is why I tried it. No headache, and it still makes it through my workday.”</blockquote>
+          <figcaption><span class="cf-av" aria-hidden="true">EM</span><span class="cf-who"><b>Elena M.</b><span>Wears No. 2 · Water parfum</span></span><span class="cf-no" aria-hidden="true">No. 2</span></figcaption>
+        </figure></li>
+        <li class="rv-card" aria-roledescription="slide" aria-label="Review 5 of 5"><figure>
+          <span class="cf-glow" aria-hidden="true"></span>
+          <div class="cf-top"><svg class="cf-q" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/><path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/></svg><span class="stars" aria-label="5 out of 5 stars">★★★★★</span></div>
+          <blockquote>“No. 1 smells like a slow Sunday. The oil under the mist is my whole weekend.”</blockquote>
+          <figcaption><span class="cf-av" aria-hidden="true">JT</span><span class="cf-who"><b>Jordan T.</b><span>Wears No. 1 · Oil + mist</span></span><span class="cf-no" aria-hidden="true">No. 1</span></figcaption>
+        </figure></li>
+        </ul>
+      </div>
+      <div class="cf-ctrl">
+        <div class="cf-prog" aria-hidden="true"><span></span></div>
+        <div class="cf-nav">
+          <button type="button" class="cf-arrow" data-dir="-1" aria-label="Previous review"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+          <div class="cf-dots"><button type="button" aria-label="Show review 1 of 5"><span></span></button><button type="button" aria-label="Show review 2 of 5"><span></span></button><button type="button" aria-label="Show review 3 of 5"><span></span></button><button type="button" aria-label="Show review 4 of 5"><span></span></button><button type="button" aria-label="Show review 5 of 5"><span></span></button></div>
+          <button type="button" class="cf-arrow" data-dir="1" aria-label="Next review"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+        </div>
+      </div>
+      <p class="sr-only" aria-live="polite" id="cf-status"></p>
+    </div>
+    <p class="note">Sample reviews and rating for this concept mockup.</p>
+  </div>
+</section>
+<section class="news alt" id="newsletter">
+  <div class="wrap row">
+    <h2 class="t" style="max-width:480px">Get 10% off your first bottle.</h2>
+    <form id="nl" novalidate>
+      <label for="email">Email address</label>
+      <input id="email" type="email" placeholder="Your email" autocomplete="email" required>
+      <button class="btn btn-dark" type="submit">Subscribe</button>
+      <p class="err" id="nl-err" hidden>Please enter a valid email address.</p>
+    </form>
+  </div>
+</section>
+
+</main>
+<footer class="site">
+  <div class="mega" aria-hidden="true"><canvas></canvas><div class="mega-word">VELLUMA</div></div>
+  <div class="wrap">
+    <div class="cols">
+      <div class="ft-tag"><p style="margin:0;max-width:260px">Perfume oils and water parfums, made to layer. Small batches.</p></div>
+      <div class="col"><h2 class="fh">SHOP</h2><ul><li><a href="#shop">All scents</a></li><li><a href="#discovery">Discovery Set</a></li><li><a href="#formats">Oils &amp; Pairs</a></li><li><a href="finder.html">Scent Finder</a></li></ul></div>
+      <div class="col"><h2 class="fh">HELP</h2><ul><li><a href="product.html#faq">Shipping</a></li><li><a href="product.html#faq">Returns</a></li><li><a href="product.html#faq">Contact us</a></li></ul></div>
+    </div>
+    <div class="legal"><span>© Velluma. All rights reserved.</span><span class="ft-meta">Concept project. Not a real brand.</span><span class="ft-links"><a href="case-study.html">About this project</a><a href="../">More work by Ash</a></span></div>
+  </div>
+</footer>
+
+<a class="cart float-cart" href="#bag" data-open="bag" aria-label="Bag, 0 items"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span class="n">0</span></a>
+<div class="drawer-bg" id="scrim"></div>
+<aside class="drawer left" id="menu" aria-label="Menu" aria-hidden="true">
+  <div class="dh"><span class="mark" style="font-size:20px">VELLUMA</span><button class="x" type="button" data-close aria-label="Close menu">×</button></div>
+  <nav class="mnav"><a href="#shop">Shop</a><a href="#formats">Oil + Mist</a><a href="#discovery">Discovery Set</a><a href="finder.html">Scent Finder</a><a href="product.html#faq">FAQ</a><a href="case-study.html">About this project</a></nav>
+</aside>
+<aside class="drawer right" id="bag" aria-label="Your bag" aria-hidden="true">
+  <div class="dh"><h2>Your bag</h2><button class="x" type="button" data-close aria-label="Close bag">×</button></div>
+  <ul class="bag" id="bag-list"></ul>
+  <div class="df">
+    <div class="ship" id="ship"></div>
+    <div class="meter"><i id="ship-m"></i></div>
+    <div class="sub-row"><span>Subtotal</span><span id="subtotal">$0</span></div>
+    <button class="btn btn-dark" type="button" id="checkout">Checkout</button>
+    <p class="bag-note">Ships in 2 business days · Not for you? One free swap within 30 days.</p>
+  </div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="assets/core.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+$('nl').addEventListener('submit',e=>{e.preventDefault();const v=$('email').value.trim();
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){$('nl-err').hidden=false;$('email').focus();return;}
+  const f=$('nl');const p=document.createElement('p');p.className='ok';p.setAttribute('role','status');
+  p.textContent='You are on the list. Your 10% code is WEATHER10 (concept only, nothing was sent).';f.replaceWith(p);});
+}
+</script>
+<script src="assets/site.js"></script>
+<script src="assets/portal.js"></script>
+<script src="assets/motion.js"></script>
+<script src="assets/coverflow.js"></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+/* Velluma intro: pick a letter of the wordmark, scroll through it into the hero */
+.portal{position:relative;height:340vh;overflow-x:clip}
+.portal>.hero{position:sticky;top:0}
+.pt{position:absolute;inset:0;z-index:30;pointer-events:none}
+.pt-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.pt-tint{position:absolute;inset:0;background:#1F2C56}
+.pt-zoom{position:absolute;inset:0;transform-origin:0 0;display:flex;align-items:center;justify-content:center}
+.pt-mark{position:relative;width:min(86vw,1320px);pointer-events:auto}
+.pt-mark svg{display:block;width:100%;height:auto;overflow:visible}
+.pt-cover{fill:url(#pt-shade)}
+.pt-hl{fill:#fff;opacity:0;transition:opacity .2s;pointer-events:none}
+.pt-hl.on{opacity:.16}
+.pt-pick{position:absolute;padding:0;border:0;background:transparent;cursor:pointer;border-radius:4px}
+.pt-pick:focus-visible{outline:2px solid #2E4373;outline-offset:6px}
+.pt-pick::after{content:"";position:absolute;left:50%;bottom:-14%;width:0;height:3px;background:#1F2C56;transform:translateX(-50%);transition:width .25s}
+.pt-pick[aria-pressed="true"]::after{width:46%}
+.pt-top{position:absolute;left:0;right:0;top:18vh;margin:0;text-align:center;font:500 12.5px/1.4 Inter,system-ui,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#454E5E;pointer-events:none}
+.pt-hint{position:absolute;left:0;right:0;bottom:clamp(28px,7vh,64px);display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;pointer-events:none}
+.pt-hint p{margin:0;font:500 12px/1.4 Inter,system-ui,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#2E3747}
+.pt-hint .pt-now{font:italic 500 22px/1.3 'Cormorant Garamond',serif;letter-spacing:0;text-transform:none;color:#1F2C56}
+.pt-hint .pt-line{width:1px;height:40px;background:linear-gradient(#1F2C56,rgba(31,44,86,0))}
+.pt-skip{position:absolute;top:22px;right:clamp(16px,4vw,56px);min-height:44px;padding:0 18px;border:1px solid rgba(31,44,86,.35);border-radius:999px;background:rgba(236,238,241,.7);color:#1F2C56;font:500 12px/1 Inter,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;pointer-events:auto}
+.pt-skip:hover{background:#ECEEF1;border-color:#1F2C56}
+.pt-skip:focus-visible{outline:2px solid #2E4373;outline-offset:3px}
+
+/* hold the hero headline back until the visitor is through the letter */
+html.js.pt-hold .hero h1 .wi{transform:translateY(110%)!important}
+html.js.pt-hold .hero .copy .sub,html.js.pt-hold .hero .copy .cta{opacity:0!important;transform:translateY(14px)!important}
+
+@media (max-width:760px){
+  .portal{height:290vh}
+  .portal>.hero{min-height:100vh;min-height:100svh}
+  .portal>.hero .bg{margin-top:auto}
+  .pt-top{top:22vh;font-size:11px}
+  .pt-skip{top:12px}
+}
+@media (prefers-reduced-motion:reduce){
+  .portal{height:auto}
+  .portal>.hero{position:relative}
+  .pt{display:none}
+}
+
+/* the wordmark doubles as the loading screen (data-loader="line" | "fill") */
+.pt-empty{position:absolute;inset:0;width:100%;height:100%;display:none;transition:opacity .6s;pointer-events:none}
+.pt[data-loader="fill"] .pt-empty{display:block}
+.pt.loaded .pt-empty{opacity:0}
+.pt-load{display:none;position:absolute;left:50%;top:calc(100% + 36px);transform:translateX(-50%);width:min(260px,46%);align-items:center;gap:14px;transition:opacity .6s;pointer-events:none}
+.pt[data-loader="line"] .pt-load{display:flex}
+.pt-track{flex:1;height:2px;background:rgba(31,44,86,.16);overflow:hidden}
+.pt-bar{height:100%;background:#1F2C56;transform-origin:0 50%;transform:scaleX(0)}
+.pt-pct{width:2.2em;text-align:right;font:500 11px/1 Inter,system-ui,sans-serif;letter-spacing:.08em;font-variant-numeric:tabular-nums;color:#2E3747}
+.pt.loaded .pt-load{opacity:0}
+.pt-hint>*,.pt-top{transition:opacity .8s ease .15s}
+.pt.loading .pt-hint>*{opacity:0}
+.pt.loading .pt-skip,.pt.loading #pt-picks{visibility:hidden!important}
+.pt-rain{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.pt-hl.cue{opacity:.22}
