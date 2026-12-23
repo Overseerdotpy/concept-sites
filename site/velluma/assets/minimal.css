@@ -1,0 +1,311 @@
+/* Minimal pass: grey + navy everywhere, one wordmark, no decorative effects */
+
+/* focus rings: navy on light grounds, pale steel on navy grounds */
+:focus-visible{outline-color:var(--smoke)}
+.dk :focus-visible,.hero :focus-visible,footer :focus-visible,.float-cart:focus-visible{outline-color:var(--brass)}
+
+/* content is visible straight away (the old reveal-on-scroll layer is gone) */
+html.js .rv{opacity:1;transform:none}
+html.js .hero .copy .sub,html.js .hero .copy .cta{opacity:1;transform:none}
+html.js .wi{transform:none}
+
+/* accent text that sits on light grounds needs the deeper navy */
+.free-note,.ck-trust li::before,.chip:hover,.cap:hover .nm{color:#34497A}
+.chip:hover{border-color:#34497A}
+.promo input:focus{border-color:var(--brass)}
+.promo input:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+
+/* one wordmark everywhere: the traced Velluma logotype, coloured by the text colour around it */
+.mark{display:inline-block;width:136px;aspect-ratio:6.6;padding:0;background:currentColor;
+  -webkit-mask:url(wordmark.svg) center/contain no-repeat;mask:url(wordmark.svg) center/contain no-repeat;
+  font-size:0!important;line-height:0;letter-spacing:0;color:inherit;overflow:hidden;vertical-align:middle}
+footer .mark{width:150px;color:var(--bone)}
+.drawer .mark{width:120px}
+@media (max-width:760px){.mark{width:112px}}
+.mega canvas{display:none}
+.mega-word{width:min(88%,1180px);aspect-ratio:6.6;margin:0 auto;padding:0;background:var(--bone);
+  -webkit-mask:url(wordmark.svg) center/contain no-repeat;mask:url(wordmark.svg) center/contain no-repeat;
+  font-size:0;line-height:0;color:transparent}
+
+/* the floating bag stays clear of text on phones */
+@media (max-width:760px){.float-cart{top:auto;bottom:16px;right:16px}}
+
+/* small "about this project" line in every footer */
+.legal a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+
+/* product photos show plainly: no blur, tint or "reveal" veil */
+.shot img,.card:hover .shot img,.card.on .shot img{filter:none;transform:none}
+.shot::after,.shot .veil{display:none}
+.card:hover .shot img{transform:scale(1.02);transition:transform .5s ease}
+
+/* the spray photo's background is now the site grey */
+.col-hdr{background:var(--bone)}
+
+/* ritual step cards inside navy sections keep dark text on their light card */
+.dk .steps li:not(.both){color:var(--smoke)}
+.dk .steps li:not(.both) .eyebrow{color:#34497A}
+.dk .steps li:not(.both) p,.dk .steps li:not(.both) .price{color:#3E4656}
+
+/* ---- answers placed where the questions come up ---- */
+.hero-note{margin:10px auto 0;max-width:46ch;font-size:14.5px;color:rgba(230,232,235,.86)}
+.hero-finder{display:inline-block;margin-top:18px;font-size:14.5px;font-weight:600;color:var(--bone);text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(230,232,235,.5)}
+.hero-finder:hover{text-decoration-color:var(--bone)}
+.card .facts{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:12px 0 0;padding:0}
+.card .facts li{font-size:12.5px;font-weight:500;padding:4px 10px;border-radius:999px;background:#F3F4F6;border:1px solid rgba(20,28,45,.1);color:#2B3758}
+.card .best{margin:10px 0 0;font-size:13.5px;color:#3E4656}
+.card .best span{display:block;font-size:11.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#34497A;margin-bottom:2px}
+.bag-note{margin:10px 0 0;font-size:13px;color:#4F586A;text-align:center}
+.p-ship + .bag-note{text-align:left}
+.ritual-qa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 28px;margin-top:22px}
+.ritual-qa p{margin:0;font-size:15.5px;color:#3E4656}
+.ritual-qa b{color:var(--smoke)}
+.credit-steps{list-style:none;margin:22px 0 26px;padding:0;display:grid;gap:10px;max-width:520px}
+.credit-steps li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;align-items:center;font-size:15px;color:var(--bone)}
+.credit-steps span{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1px solid rgba(230,232,235,.45);font-size:13px;font-weight:600}
+@media (max-width:760px){.ritual-qa{grid-template-columns:minmax(0,1fr)}.hero-finder{font-size:14px}}
+/* keep price + button lined up across cards whatever the chip count */
+.shop-grid .card{display:flex;flex-direction:column}
+.shop-grid .card .meta{flex:1;display:flex;flex-direction:column}
+.shop-grid .card .buy{margin-top:auto;padding-top:14px}
+.shop-grid .card .meta > .link{margin-top:12px}
+
+/* scent finder result: give the number room above the scent name */
+.fx-res .fx-no{line-height:1.05;margin:10px 0 0}
+.fx-res .fx-no + h1{margin-top:clamp(16px,1.8vw,24px)}
+.w-trail{margin:0 0 18px;font-size:15px;color:#3E4656}
+.w-trail b{color:var(--smoke)}
+.shop-grid .card .buy{flex:0 0 auto;margin-top:auto;padding-top:16px}
+.card .buy{padding-bottom:0}
+
+/* ===== scroll moments (see motion.js); only active with html.motion ===== */
+/* 1. cards pour in from the bottom (replays after the cards fully leave the screen), with a bright surface line rising */
+.motion #collection .shop-grid .card .shot{clip-path:inset(100% 0 0 0 round 14px);transition:clip-path 1.1s cubic-bezier(.65,0,.25,1) var(--d,0s)}
+.motion #collection .shop-grid .card.poured .shot{clip-path:inset(0 0 0 0 round 14px)}
+.motion #collection .shop-grid .card .shot img{transform:scale(1.08);transition:transform 1.5s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+.motion #collection .shop-grid .card.poured .shot img{transform:none}
+.motion #collection .shop-grid .card .shot::before{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;z-index:2;background:rgba(255,255,255,.8);opacity:0;pointer-events:none}
+.motion #collection .shop-grid .card.poured .shot::before{animation:pourLine 1.1s cubic-bezier(.65,0,.25,1) var(--d,0s) both}
+@keyframes pourLine{0%{bottom:0;opacity:1}88%{opacity:1}100%{bottom:100%;opacity:0}}
+
+/* 2. ritual: copy + wear bar on the left, the three steps on the right */
+.ritual-pin{position:relative;background:var(--bone)}
+.rp-stage{padding:clamp(64px,8vw,110px) 0}
+.rp-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center}
+.rp-copy .t{margin:8px 0 14px}
+.rp-lead{margin:0;max-width:46ch;font-size:16.5px;color:#3E4656}
+.rp-lead b{color:var(--smoke)}
+.rp-meter{margin:28px 0 24px;max-width:480px}
+.rp-read{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:24px;line-height:1.2;min-height:1.2em;margin-bottom:10px}
+.rp-track{position:relative;height:12px;border-radius:999px;background:#D9DDE3;overflow:hidden;display:flex}
+.rp-track i{display:block;height:100%;width:0;transition:width .25s ease-out}
+.rp-oil{background:var(--smoke)}
+.rp-mist{background:#7D90B8}
+.rp-axis{display:flex;justify-content:space-between;margin-top:6px;font-size:12px;color:#4F586A}
+.rp-note{display:block;margin-top:8px;font-size:12.5px;color:#4F586A}
+.rp-copy .ritual-qa{grid-template-columns:minmax(0,1fr);gap:10px;margin-top:0}
+.rp-steps{margin:0;grid-template-columns:minmax(0,1fr);gap:14px}
+.rp-steps li{padding:22px 24px;transition:opacity .45s ease,transform .45s cubic-bezier(.2,.7,.2,1)}
+.rp-steps li p{margin:6px 0 8px}
+/* pinned version (large screens only, set by motion.js) */
+.ritual-pin.is-pinned{height:260vh}
+.ritual-pin.is-pinned .rp-stage{position:sticky;top:0;height:100vh;display:flex;align-items:center;padding:0}
+.ritual-pin.is-pinned .rp-grid{width:100%}
+.motion .rp-steps li{opacity:.32;transform:translateX(14px)}
+.motion .rp-steps li.on{opacity:1;transform:none}
+@media (max-width:899px){.rp-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* 3. footer wordmark fills from the bottom (bookends the loader) */
+.motion .mega-word{background:linear-gradient(to top,var(--bone) var(--fill,0%),rgba(230,232,235,.16) calc(var(--fill,0%) + .6%))}
+.motion #collection .shop-grid .card.reset .shot,.motion #collection .shop-grid .card.reset .shot img{transition:none}
+
+/* ===== accessibility pass ===== */
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+footer h2.fh{margin:0 0 14px;font-family:inherit;font-size:12px;line-height:1.4;letter-spacing:.18em;color:var(--brass);font-weight:600}
+/* ritual steps waiting their turn stay fully readable; only the card itself recedes */
+.motion .rp-steps li{opacity:1;transform:translateX(14px);background:rgba(243,244,246,.5);box-shadow:none}
+.motion .rp-steps li.both{background:#3A4870}
+.motion .rp-steps li.on{transform:none;background:#F3F4F6;box-shadow:0 10px 30px rgba(20,28,45,.08)}
+.motion .rp-steps li.both.on{background:var(--smoke)}
+.motion .rp-steps li .sn{transition:background .4s ease,color .4s ease}
+.motion .rp-steps li.on:not(.both) .sn{background:var(--smoke);color:var(--bone);border-color:var(--smoke)}
+.steps li.both s{color:#D3D8E2;opacity:1}
+
+/* hero photo: keep breathing room either side of the five bottles on narrow and upright screens */
+/* phones: the bottle row sits right under the text (so it never collides); the ledge's slate (hero-stone.webp, built from the photo) carries on to the bottom */
+@media (max-width:760px){
+  .portal>.hero .bg,.hero .bg{position:relative;inset:auto;order:3;flex:1 1 auto;height:auto;min-height:56vw;margin:6px 0 0;overflow:hidden;
+    background:url(hero-stone.webp) center 44.6vw/210vw auto no-repeat,linear-gradient(to bottom,transparent 0,transparent 44.6vw,#0D1017 44.6vw);
+    -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 10vw);mask-image:linear-gradient(to bottom,transparent 0,#000 10vw)}
+  .hero .bg img{position:absolute;left:50%;top:-45vw;bottom:auto;width:210vw;max-width:none;height:auto;transform:translateX(-50%);-webkit-mask-image:none;mask-image:none}
+}
+@media (min-width:761px) and (max-aspect-ratio:1/1){
+  .hero .bg{background:#30445F}
+  .hero .bg img{position:absolute;left:50%;bottom:0;width:185vw;max-width:none;height:auto;transform:translateX(-50%);
+    -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 22%);mask-image:linear-gradient(to bottom,transparent 0,#000 22%)}
+}
+
+/* phones: "Five scents. Five moods." on one line, buttons centred with the link under the main button */
+@media (max-width:760px){
+  #col-h{white-space:nowrap;font-size:7.4vw;letter-spacing:-.01em}
+  .col-copy .cta-row{flex-direction:column;align-items:center;gap:16px;text-align:center}
+}
+
+/* phones: the collection block shares one centre line; the photo caption sits right under the photo */
+@media (max-width:760px){
+  .col-hdr>img{aspect-ratio:6/5;object-position:100% center}
+  .col-copy{display:flex;flex-direction:column;align-items:center;text-align:center}
+  .col-copy>*{margin-left:auto;margin-right:auto}
+  .col-copy .shown{order:-1;margin:0 0 18px;font-size:12.5px}
+}
+
+/* phones: the collection intro owns the whole screen, so the cards start on the next swipe instead of peeking in */
+@media (max-width:760px){
+  .col-hdr{min-height:100svh;display:flex;flex-direction:column;box-sizing:border-box}
+  .col-hdr>img{flex:1 1 0;min-height:52vw;height:0;aspect-ratio:auto;object-fit:cover;object-position:72% 40%}
+  .col-copy{flex:0 0 auto;padding-bottom:92px} /* clears the floating bag button */
+}
+
+/* phones: the scent cards own the whole screen too, centred vertically, so the next section never peeks in */
+@media (max-width:760px){
+  #collection{min-height:100svh;display:flex;flex-direction:column;justify-content:center;box-sizing:border-box;padding-top:24px!important;padding-bottom:24px}
+  #collection>*{width:100%}
+}
+
+/* phones: every section opens on one centre line — eyebrow, headline, the lead line under it and its buttons.
+   Lists, steps, forms and long reading stay left-aligned so they're easy to scan. */
+@media (max-width:760px){
+  main h2, main h1:not(.sr-only), main .eyebrow:has(+ h1, + h2), main .eyebrow:has(+ .eyebrow + h2){text-align:center}
+  main h2 + p, main h1 + p, .rp-lead, #discovery .lead, .cs-hero .lead, .p-desc{text-align:center;margin-left:auto;margin-right:auto}
+  main h2 ~ .cta-row, main h2 + .cta-row, .info .p-rating, .rsum{justify-content:center}
+  .info .p-rating{display:flex}
+  .info{text-align:center}
+  .info form, .info fieldset, .info .p-opts, .info dl, .info ul, .info ol{text-align:left}
+  #newsletter .row{flex-direction:column;align-items:center;text-align:center}
+  #newsletter form{width:100%;justify-content:center}
+  .ck-st h2{text-align:left}               /* checkout steps read as a form, keep them left */
+  .cs-hero .facts{justify-content:center}
+}
+@media (max-width:760px){
+  .sec-h{display:flex;flex-direction:column;align-items:center;text-align:center}
+  .sec-h>*{margin-left:auto;margin-right:auto}
+  .sec-h .score{justify-content:center;text-align:left}
+  .rsum>div:first-child{text-align:center}
+  .rsum .dist{text-align:left}
+  #newsletter form{flex:0 0 auto;max-width:420px}
+  #newsletter .ok{flex:0 0 auto}
+}
+@media (max-width:760px){
+  #rp-read, .rp-meter .note, .w-trail{text-align:center}
+  #water h3, #water h3 + p{text-align:center}
+}
+@media (max-width:760px){ main .k:has(+ h2){text-align:center} }
+
+/* ---------- review coverflow ---------- */
+.cflow{position:relative;margin:0 -20px;padding:8px 20px 0}
+.cflow::before{content:"";position:absolute;inset:-40px 0 0;pointer-events:none;z-index:0;
+  background:radial-gradient(55% 60% at var(--gx,50%) 42%,rgba(52,73,122,.13),transparent 70%)}
+.cf-list{list-style:none;margin:0;padding:0;display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory}   /* no-JS fallback */
+.rv-card{flex:0 0 min(86%,400px);scroll-snap-align:center}
+.rv-card figure{position:relative;margin:0;overflow:hidden;height:100%;box-sizing:border-box;display:flex;flex-direction:column;
+  background:#F3F4F6;border:1px solid rgba(20,28,45,.09);border-radius:24px;padding:28px 28px 24px;
+  box-shadow:0 30px 60px -30px rgba(31,44,86,.55)}
+.cf-glow{position:absolute;right:-48px;top:-56px;width:180px;height:180px;border-radius:50%;background:rgba(195,206,226,.75);filter:blur(40px);pointer-events:none}
+.cf-top{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.cf-q{width:30px;height:30px;fill:none;stroke:#34497A;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.cf-top .stars{color:#34497A;letter-spacing:.2em;font-size:13px}
+.rv-card blockquote{position:relative;margin:16px 0 0;font-family:'DM Serif Display',Georgia,serif;font-size:23px;line-height:1.3;color:#1F2C56}
+.rv-card figcaption{position:relative;margin-top:auto;padding-top:22px;display:flex;align-items:center;gap:12px;font-size:14px}
+.cf-av{flex:0 0 44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:600;font-size:14px;letter-spacing:.04em;
+  background:linear-gradient(125deg,#1F2C56,#5B74A8)}
+.cf-who{min-width:0;display:flex;flex-direction:column}
+.cf-who b{font-weight:600;color:#1F2C56}
+.cf-who span{color:#4F586A}
+.cf-no{margin-left:auto;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:24px;color:#34497A;white-space:nowrap}
+.cf-ctrl{display:none}
+/* live 3D mode */
+.cflow.cf-live .cf-stage{position:relative;perspective:1000px;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;border-radius:24px;outline:none;
+  overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+.cflow.cf-live.grab .cf-stage{cursor:grabbing}
+.cflow.cf-live .cf-stage:focus-visible{outline:2px solid #1F2C56;outline-offset:4px;-webkit-mask-image:none;mask-image:none}
+.cflow.cf-live .cf-list{display:block;position:relative;height:100%;overflow:visible;transform-style:preserve-3d}
+.cflow.cf-live .rv-card{position:absolute;left:50%;top:12px;transform-style:preserve-3d;will-change:transform}
+.cflow.cf-live .cf-ctrl{position:relative;display:flex;align-items:center;gap:20px;margin-top:22px}
+.cf-prog{flex:1;height:4px;border-radius:99px;background:#D3D8E2;overflow:hidden}
+.cf-prog span{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#1F2C56,#5B74A8)}
+.cf-nav{display:flex;align-items:center;gap:10px}
+.cf-dots{display:flex}
+.cf-dots button{width:28px;height:28px;display:grid;place-items:center;border:0;background:none;padding:0;cursor:pointer;border-radius:50%}
+.cf-dots button span{display:block;width:6px;height:6px;border-radius:99px;background:#B8C0CF;transition:width .35s cubic-bezier(.3,1.5,.5,1),background .2s}
+.cf-dots button[aria-current="true"] span{width:18px;background:#1F2C56}
+.cf-arrow{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(20,28,45,.14);background:#F3F4F6;color:#1F2C56;cursor:pointer;transition:transform .2s,background .2s}
+.cf-arrow svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cf-arrow:hover:not(:disabled){background:#fff;transform:scale(1.08)}
+.cf-arrow:active:not(:disabled){transform:scale(.88)}
+.cf-arrow:disabled{opacity:.35;cursor:default}
+.cf-dots button:focus-visible,.cf-arrow:focus-visible{outline:2px solid #1F2C56;outline-offset:2px}
+@media (min-width:761px){ .cflow{margin:0;padding:8px 0 0} .cf-ctrl{max-width:760px;margin-left:auto!important;margin-right:auto!important} }
+@media (max-width:760px){
+  .rv-card figure{padding:24px 22px 20px}
+  .rv-card blockquote{font-size:20px;text-align:center}
+  .cf-top{justify-content:center;flex-direction:column;gap:10px}
+  .cflow.cf-live .cf-ctrl{flex-direction:column;gap:14px;padding:0 4px}
+  .cf-prog{width:100%;flex:none}
+  .cf-no{font-size:20px}
+}
+@media (prefers-reduced-motion:reduce){ .cf-dots button span{transition:none} }
+@media (max-width:760px){
+  .rv-card figcaption{flex-direction:column;gap:8px;text-align:center;padding-top:18px}
+  .rv-card .cf-no{margin:0;font-size:19px;order:3}
+  .cf-who{align-items:center}
+}
+.cf-av{flex:none;width:44px;height:44px}
+@media (max-width:760px){ #reviews .note{text-align:center} }
+
+/* ---------- trust marquee ---------- */
+.trust.marquee{overflow:hidden;padding:0}
+.trust.marquee .tq-view{overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.trust.marquee .tq-track{display:flex;width:max-content;animation:tq var(--tq-dur,32s) linear infinite}
+.trust.marquee ul{display:flex;flex:none;gap:0;max-width:none;margin:0;padding:20px 0;grid-template-columns:none}
+.trust.marquee li{flex:none;white-space:nowrap;gap:12px;padding:0 28px;position:relative}
+.trust.marquee li::after{content:"";position:absolute;right:-3px;top:50%;width:5px;height:5px;margin-top:-2.5px;border-radius:50%;background:#8C9AB8}
+.trust.marquee b{display:inline;font-size:15px;margin-right:8px}
+.trust.marquee:hover .tq-track,.trust.marquee:focus-within .tq-track{animation-play-state:paused}
+@keyframes tq{to{transform:translateX(-50%)}}
+@media (max-width:760px){ .trust.marquee ul{padding:18px 0} .trust.marquee li{padding:0 22px;font-size:14px} }
+@media (prefers-reduced-motion:reduce){
+  .trust.marquee .tq-track{animation:none;width:auto}
+  .trust.marquee ul[aria-hidden]{display:none}
+  .trust.marquee ul{overflow-x:auto;padding-left:20px;padding-right:20px}
+  .trust.marquee .tq-view{-webkit-mask-image:none;mask-image:none}
+}
+
+/* ---------- footer ---------- */
+footer .cols{grid-template-columns:1.4fr 1fr 1fr}
+footer .ft-tag p{font-size:15px;line-height:1.55}
+footer .ft-links{display:inline-flex;gap:18px}
+@media (max-width:760px){
+  footer.site{padding:28px 0 112px;text-align:center}                 /* bottom room so the floating bag never covers a link */
+  footer .wrap{padding-left:24px;padding-right:24px}
+  footer .cols{grid-template-columns:1fr 1fr;gap:36px 16px;justify-items:center}
+  footer .ft-tag{grid-column:1 / -1}
+  footer .ft-tag p{margin:0 auto!important;font-size:16px;color:var(--mist)}
+  footer .col{width:100%}
+  footer .col ul{gap:0;justify-items:center}
+  footer .col a{display:inline-flex;align-items:center;min-height:44px;font-size:16px}
+  footer h2.fh{margin-bottom:6px}
+  footer .legal{margin-top:36px;padding-top:22px;flex-direction:column;align-items:center;gap:10px;text-align:center}
+  footer .ft-links{gap:24px}
+  footer .ft-links a{display:inline-flex;align-items:center;min-height:44px}
+}
+
+/* laptops with short screens: keep the subtitle (it answers "what is this?"), just tighter */
+@media (min-width:761px) and (max-height:780px){
+  .copy p.sub{display:block;font-size:15.5px;line-height:1.5;margin-top:10px;max-width:520px;margin-left:auto;margin-right:auto}
+  .copy h1{font-size:clamp(40px,8.2vh,64px)}
+  .copy .cta{margin-top:16px}
+  .hero-finder{margin-top:10px}
+}
+.cf-card h2.cf-h{margin:20px 0 0;font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:clamp(36px,5vw,52px);line-height:1.05;letter-spacing:0;text-align:inherit}
+/* very narrow phones: the four gallery thumbnails share the row instead of pushing past it */
+@media (max-width:760px){ .gal-thumbs button{flex:1 1 0;width:auto;max-width:72px;min-width:0} }

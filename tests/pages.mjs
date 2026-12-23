@@ -22,4 +22,9 @@ export const PAGES = [
   { path: '/northvale/brand/motion/', name: 'northvale logo animation', project: 'northvale' },
   { path: '/northvale/brand/type/', name: 'northvale type directions', project: 'northvale' },
   { path: '/northvale/brand/palette/', name: 'northvale palette directions', project: 'northvale' },
+  { path: '/velluma/', name: 'velluma landing', project: 'velluma' },
+  { path: '/velluma/product.html', name: 'velluma product', project: 'velluma' },
+  { path: '/velluma/finder.html', name: 'velluma scent finder', project: 'velluma', app: true },
+  { path: '/velluma/checkout.html', name: 'velluma checkout', project: 'velluma', app: true },
+  { path: '/velluma/case-study.html', name: 'velluma case study', project: 'velluma' },
 ];

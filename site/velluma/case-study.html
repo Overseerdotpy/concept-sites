@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Velluma case study · Selling a scent you can't smell</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231F2C56'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Georgia,serif' font-size='20' fill='%23E6E8EB'%3EV%3C/text%3E%3C/svg%3E">
+<meta name="description" content="How I designed and built Velluma, a concept fragrance store: numbered weather scents, a $24 discovery set, and a letter-zoom intro.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ash · Concept sites">
+<meta property="og:title" content="Velluma case study · Selling a scent you can't smell">
+<meta property="og:description" content="How I designed and built Velluma, a concept fragrance store: numbered weather scents, a $24 discovery set, and a letter-zoom intro.">
+<meta property="og:url" content="https://overseerdotpy.github.io/concept-sites/velluma/case-study.html">
+<meta property="og:image" content="https://overseerdotpy.github.io/concept-sites/assets/og/velluma-case-study.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Velluma case study: "Selling a scent you can't smell through a screen." beside two phone screens of the store.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="UX/UI case study for Velluma, a concept water-based fragrance store in grey and navy. It covers the problem of buying scent online, the audience, key decisions such as number naming, an oil-plus-mist pairing and a credited Discovery Set, what was cut after a review, accessibility work, and the tools used. Also known as a portfolio project write-up or design case study.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/minimal.css">
+<style>
+  .cs-top{padding:22px 0;border-bottom:1px solid rgba(20,28,45,.1)}
+  .cs-top .bar{display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .cs-top a.back{font-size:14px;font-weight:600}
+  .cs-hero{padding:clamp(48px,8vw,110px) 0 clamp(36px,5vw,64px)}
+  .cs-hero h1{margin:14px 0 18px;font-family:'DM Serif Display',Georgia,serif;font-weight:400;letter-spacing:-.01em;font-size:clamp(40px,5.6vw,76px);line-height:1.02;max-width:16ch}
+  .cs-hero .lead{max-width:62ch;font-size:18px;color:#3E4656;margin:0}
+  .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:40px;padding-top:24px;border-top:1px solid rgba(20,28,45,.12)}
+  .facts b{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#34497A;margin-bottom:6px}
+  .facts span{font-size:15px}
+  .cs-shot{margin:0 0 clamp(48px,6vw,80px);border-radius:16px;overflow:hidden;background:#26375E}
+  .cs-shot img{display:block;width:100%;height:auto}
+  .cs-sec{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(24px,5vw,72px);padding:clamp(40px,5vw,64px) 0;border-top:1px solid rgba(20,28,45,.12)}
+  .cs-sec h2{margin:0;font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:clamp(28px,3vw,38px);line-height:1.1}
+  .cs-sec .k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#34497A;margin-bottom:10px;font-weight:600}
+  .cs-body{max-width:68ch;font-size:16.5px;line-height:1.65}
+  .cs-body p{margin:0 0 16px}
+  .cs-body h3{margin:26px 0 6px;font-size:17px}
+  .cs-body h3:first-child{margin-top:0}
+  .cs-body ul{margin:0 0 16px;padding-left:20px}
+  .cs-body li{margin-bottom:8px}
+  .cut{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:8px 0 18px}
+  .cut div{background:#F3F4F6;border:1px solid rgba(20,28,45,.08);border-radius:14px;padding:16px 18px}
+  .cut b{display:block;margin-bottom:4px}
+  .cut span{font-size:14.5px;color:#3E4656}
+  .bars{margin:6px 0 18px}
+  .bars .row{display:grid;grid-template-columns:120px minmax(0,1fr) 70px;gap:12px;align-items:center;margin-bottom:10px;font-size:14.5px}
+  .bars .tr{height:10px;border-radius:999px;background:#D9DDE3;overflow:hidden}
+  .bars .tr i{display:block;height:100%;background:#1F2C56;border-radius:999px}
+  .slot{border:1.5px dashed rgba(31,44,86,.35);border-radius:14px;padding:28px 20px;text-align:center;color:#3E4656;font-size:14.5px;background:rgba(255,255,255,.35);margin:8px 0 18px}
+  .slot b{display:block;color:#1F2C56;margin-bottom:4px}
+  .links{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+  @media (max-width:760px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.cs-sec{grid-template-columns:minmax(0,1fr);gap:14px}.cut{grid-template-columns:minmax(0,1fr)}.bars .row{grid-template-columns:96px minmax(0,1fr) 60px}}
+
+  /* phones: tailored reading layout */
+  @media (max-width:760px){
+    .cs-top{padding:14px 0}
+    .cs-hero{padding:44px 24px 32px;text-align:center}
+    .cs-hero h1{font-size:clamp(34px,9.6vw,42px);line-height:1.06;max-width:none;margin:12px auto 16px}
+    .cs-hero .lead{font-size:16.5px;line-height:1.6;margin:0 auto}
+    .facts{gap:20px 16px;margin-top:30px;padding-top:22px;text-align:center}
+    .facts span{font-size:14.5px;line-height:1.45;display:block}
+    .cs-shot{margin:0 0 8px;border-radius:18px}
+    .cs-sec{padding:44px 0 36px;gap:18px}
+    .cs-sec>div:first-child{text-align:center}
+    .cs-sec h2{font-size:31px}
+    .cs-sec .k{margin-bottom:6px}
+    .cs-body{font-size:16px;line-height:1.68}
+    .cs-body h3{margin:30px 0 8px;padding-left:12px;border-left:3px solid #C3CEE2;font-size:16.5px;line-height:1.35}
+    .cs-body ul{padding-left:18px}
+    .cut div{padding:16px}
+    .bars{background:#F3F4F6;border:1px solid rgba(20,28,45,.08);border-radius:14px;padding:16px 16px 8px}
+    .bars .row{grid-template-columns:52px minmax(0,1fr) auto;gap:10px;font-size:14px}
+    .bars .row>:last-child{white-space:nowrap;text-align:right}
+
+    .links{flex-direction:column;align-items:stretch;max-width:320px;margin:22px auto 0}
+    .links .btn{justify-content:center;text-align:center}
+    footer.site{padding-bottom:32px}   /* no floating bag on this page */
+  }
+  .qa3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:6px 0 18px}
+  .qa3 div{background:#F3F4F6;border:1px solid rgba(20,28,45,.08);border-radius:14px;padding:16px 18px}
+  .qa3 b{display:block;font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:19px;line-height:1.25;color:#1F2C56;margin-bottom:6px}
+  .qa3 span{font-size:14.5px;color:#3E4656;line-height:1.5}
+  .sw{list-style:none;padding:0!important;margin:8px 0 22px!important;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+  .sw li{margin:0;display:flex;flex-direction:column;gap:2px;font-size:13px}
+  .sw i{display:block;aspect-ratio:1/1;border-radius:14px;border:1px solid rgba(20,28,45,.12);margin-bottom:8px}
+  .sw b{font-size:14px;color:#1F2C56}
+  .sw span{color:#4F586A;font-variant-numeric:tabular-nums}
+  .ty{display:grid;gap:4px;margin:0 0 22px;border-top:1px solid rgba(20,28,45,.12)}
+  .ty>div{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid rgba(20,28,45,.12)}
+  .ty small{font-size:12.5px;color:#4F586A;white-space:nowrap}
+  .ty-a{font-size:34px;line-height:1.1;color:#1F2C56}
+  .ty-b{font-size:38px;line-height:1;color:#34497A}
+  .ty-c{font-size:17px;color:#1F2C56}
+  .kit{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:18px;border-radius:16px;background:#F3F4F6;border:1px solid rgba(20,28,45,.08);margin-bottom:8px}
+  .kit .btn{pointer-events:none}
+  .kchip{display:inline-flex;align-items:center;min-height:32px;padding:0 14px;border-radius:999px;background:#fff;border:1px solid rgba(20,28,45,.1);font-size:14px;color:#1F2C56}
+  .kdots{display:inline-flex;gap:6px;align-items:center;margin-left:4px}
+  .kdots i{width:6px;height:6px;border-radius:9px;background:#B8C0CF}
+  .kdots i.on{width:18px;background:#1F2C56}
+  .cs-sec.cs-wide{grid-template-columns:minmax(0,1fr)}
+  .cs-sec.cs-wide .cs-body{max-width:none}
+  .cs-sec.cs-wide .cs-body>p{max-width:68ch}
+  .gal-d{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:10px 0 22px}
+  .gal-m{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+  .gal-d figure,.gal-m figure{margin:0}
+  .gal-d img,.gal-m img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid rgba(20,28,45,.1);box-shadow:0 24px 50px -30px rgba(31,44,86,.55);background:#26375E}
+  .gal-m img{border-radius:22px}
+  .gal-d figcaption,.gal-m figcaption{font-size:13px;color:#4F586A;margin-top:8px}
+  @media (max-width:760px){
+    .qa3{grid-template-columns:minmax(0,1fr)}
+    .sw{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+    .sw li{font-size:11px;text-align:center}
+    .sw b{font-size:12px}
+    .sw i{border-radius:10px}
+    .ty>div{flex-direction:column;align-items:flex-start;gap:4px}
+    .ty-a{font-size:28px}
+    .kit{justify-content:center}
+    .gal-d{grid-template-columns:minmax(0,1fr)}
+    .gal-m{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -20px;padding:4px 20px 10px}
+    .gal-m figure{flex:0 0 62%;scroll-snap-align:center}
+    .gal-d figcaption,.gal-m figcaption{text-align:center}
+  }
+  .cs-top .me{font-weight:600;font-size:17px;color:var(--smoke);text-decoration:none}
+  .cs-top .pf{display:flex;align-items:center;gap:22px;font-size:14px}
+  .cs-top .pf a{color:var(--smoke);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+  .cs-top .pf a:hover{text-decoration:underline}
+  @media (max-width:760px){.cs-top .pf{gap:14px;font-size:13px}.cs-top .pf a:not(.back){display:none}}
+</style>
+</head>
+<body>
+<header class="cs-top">
+  <div class="wrap bar">
+    <a class="me" href="../">Ash</a>
+    <nav class="pf" aria-label="Portfolio"><a href="../#work">Work</a><a href="https://github.com/Overseerdotpy">About</a><a href="mailto:ashlundg1@gmail.com">Contact</a><a class="back" href="index.html">View the site →</a></nav>
+  </div>
+</header>
+
+<main>
+  <section class="wrap cs-hero">
+    <div class="eyebrow">Case study · Concept project</div>
+    <h1>Selling a scent you can't smell through a screen.</h1>
+    <p class="lead">Velluma is a made-up fragrance brand I designed and built end to end: brand, landing page, product page, scent finder and checkout. The goal was a store that feels calm and premium, and that makes a first purchase feel low-risk.</p>
+    <div class="facts">
+      <div><b>Role</b><span>Brand, UX/UI design, front-end build</span></div>
+      <div><b>Scope</b><span>Landing, product, scent finder, checkout</span></div>
+      <div><b>Timeline</b><span>Nov – Dec 2026</span></div>
+      <div><b>Built with</b><span>HTML, CSS, JavaScript</span></div>
+    </div>
+  </section>
+
+  <div class="wrap"><figure class="cs-shot"><img src="assets/hero.webp" alt="The Velluma hero: five numbered perfume bottles on a wet slate ledge under a rainy dusk sky." width="3000" height="1286" loading="lazy"></figure></div>
+
+  <div class="wrap">
+    <section class="cs-sec" aria-labelledby="h-problem">
+      <div><div class="k">01</div><h2 id="h-problem">The problem</h2></div>
+      <div class="cs-body">
+        <p>Fragrance is one of the hardest things to buy online. You can't smell it, the names rarely say what it smells like, and a full bottle costs $60 or more. Most shoppers either buy something they already know or leave.</p>
+        <p>So the design questions were: how do you help someone choose a scent they've never smelled, and how do you make the first purchase feel safe?</p>
+      </div>
+    </section>
+
+    <section class="cs-sec" aria-labelledby="h-who">
+      <div><div class="k">02</div><h2 id="h-who">Who it's for</h2></div>
+      <div class="cs-body">
+        <p>My target customer: someone curious about niche fragrance who wants something subtle and wearable every day, not a loud signature scent. They're comfortable shopping online but cautious about spending on a smell they can't test.</p>
+        <p>Before buying, that person has three questions. The site answers each one where it comes up, before they have to ask.</p>
+        <div class="qa3">
+          <div><b>"What does it smell like?"</b><span>Every number names a weather and three notes, right on the card.</span></div>
+          <div><b>"Will it last?"</b><span>A wear time on each card, and a layering chart on the product page.</span></div>
+          <div><b>"What if I hate it?"</b><span>A $24 set of all five, credited to the first bottle, and one free swap.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-sec" aria-labelledby="h-decisions">
+      <div><div class="k">03</div><h2 id="h-decisions">Key decisions</h2></div>
+      <div class="cs-body">
+        <h3>Numbers and weather instead of perfume names</h3>
+        <p>Each scent is a number (No. 1 to No. 5) paired with a weather and a mood, such as No. 3 Black Tea Rain, "the first minute of rain." Numbers are easy to remember and compare, and a weather is something everyone has already "smelled."</p>
+        <h3>A base and a booster</h3>
+        <p>Every number comes as a perfume oil (the base) and a water parfum (the booster). Each works alone, and layering both lasts longest. The site shows this as a simple three-step ritual and offers the two together as a Pair at a $12 saving.</p>
+        <h3>A low-risk first step</h3>
+        <p>The main call to action is a $24 Discovery Set of all five, credited toward a first full bottle. It turns "will I like it?" into a cheap, reversible decision. A four-question scent finder supports shoppers who'd rather be guided.</p>
+        <h3>An intro that is also the loading screen</h3>
+        <p>The wordmark fills with navy while the page loads, then visitors pick any letter and scroll through it into the hero. Making the intro do the loader's job removed a separate loading screen. It has a skip button, skips itself on repeat visits, and switches off entirely for people who turn off motion.</p>
+      </div>
+    </section>
+
+    <section class="cs-sec" aria-labelledby="h-system">
+      <div><div class="k">04</div><h2 id="h-system">The visual system</h2></div>
+      <div class="cs-body">
+        <p>Soft greys and one navy, so the bottles and their colours do the talking. One serif for display, one sans for reading, and an italic serif only for the numbers.</p>
+        <ul class="sw" aria-label="Colour palette">
+          <li><i style="background:#E6E8EB"></i><b>Bone</b><span>#E6E8EB</span></li>
+          <li><i style="background:#1F2C56"></i><b>Navy</b><span>#1F2C56</span></li>
+          <li><i style="background:#34497A"></i><b>Ink blue</b><span>#34497A</span></li>
+          <li><i style="background:#C3CEE2"></i><b>Steel</b><span>#C3CEE2</span></li>
+          <li><i style="background:#26375E"></i><b>Dusk</b><span>#26375E</span></li>
+        </ul>
+        <div class="ty">
+          <div><span class="ty-a" style="font-family:'DM Serif Display',Georgia,serif">Wear the weather.</span><small>DM Serif Display · headlines</small></div>
+          <div><span class="ty-b" style="font-family:'Cormorant Garamond',Georgia,serif;font-style:italic">No. 3</span><small>Cormorant Garamond italic · numbers</small></div>
+          <div><span class="ty-c">Five scents, each as an oil and a mist.</span><small>Inter · reading and UI</small></div>
+        </div>
+        <div class="kit" aria-label="Components">
+          <span class="btn btn-dark" aria-hidden="true">Add to bag</span>
+          <span class="btn btn-line" aria-hidden="true">View details</span>
+          <span class="kchip">Lasts 5–7 hrs</span>
+          <span class="kdots" aria-hidden="true"><i></i><i class="on"></i><i></i><i></i></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-sec cs-wide" aria-labelledby="h-screens">
+      <div><div class="k">05</div><h2 id="h-screens">The screens</h2></div>
+      <div class="cs-body">
+        <p>Every page is built for both sizes. On a phone, each section takes one screen and centres on a single line, and the shop's promises glide past as a marquee instead of a four-column grid.</p>
+        <div class="gal-d">
+          <figure><img src="assets/cs-d-home.webp" width="1440" height="900" loading="lazy" alt="Desktop landing page: 'Wear the weather.' above five numbered bottles on a slate ledge at dusk."><figcaption>Landing page</figcaption></figure>
+          <figure><img src="assets/cs-d-product.webp" width="1440" height="900" loading="lazy" alt="Desktop product page for No. 3 Black Tea Rain, with notes, three formats and an add-to-bag button."><figcaption>Product page</figcaption></figure>
+          <figure><img src="assets/cs-d-finder.webp" width="1440" height="900" loading="lazy" alt="Scent finder, question one of four: 'Pick a sky.' with five weather cards."><figcaption>Scent finder</figcaption></figure>
+          <figure><img src="assets/cs-d-reviews.webp" width="1440" height="900" loading="lazy" alt="Reviews as a 3D coverflow of cards, with a progress bar, dots and arrows."><figcaption>Reviews coverflow</figcaption></figure>
+        </div>
+        <div class="gal-m">
+          <figure><img src="assets/cs-m-home.webp" width="520" height="885" loading="lazy" alt="Phone hero: headline, buttons and the bottles standing on slate."><figcaption>Hero</figcaption></figure>
+          <figure><img src="assets/cs-m-collection.webp" width="520" height="885" loading="lazy" alt="Phone: 'Five scents. Five moods.' centred under a photo of a hand spraying No. 2."><figcaption>Collection</figcaption></figure>
+          <figure><img src="assets/cs-m-cards.webp" width="520" height="885" loading="lazy" alt="Phone: a swipeable scent card for No. 1 Slow Fig with wear time and price."><figcaption>Scent cards</figcaption></figure>
+          <figure><img src="assets/cs-m-product.webp" width="520" height="885" loading="lazy" alt="Phone product page for No. 3 Black Tea Rain with gallery thumbnails."><figcaption>Product</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-sec" aria-labelledby="h-cut">
+      <div><div class="k">06</div><h2 id="h-cut">What I cut</h2></div>
+      <div class="cs-body">
+        <p>The first full version had every idea in it. A review from a recruiter's point of view showed the landing page had become too long, too busy and inconsistent: about 20 laptop screens, products shown four times, two different color schemes, and several effects competing for attention. I cut it back hard.</p>
+        <div class="bars" role="img" aria-label="Landing page length: about 20 screens before, about 7 after.">
+          <div class="row"><span>Before</span><div class="tr"><i style="width:100%"></i></div><span>~20 screens</span></div>
+          <div class="row"><span>After</span><div class="tr"><i style="width:35%"></i></div><span>~7 screens</span></div>
+        </div>
+        <div class="cut">
+          <div><b>Five-screen weather journey</b><span>Each scent's mood now lives on its product page.</span></div>
+          <div><b>Rain on glass, spray, custom cursor</b><span>Impressive alone, distracting together. Only the letter intro stayed.</span></div>
+          <div><b>Charts, ingredients, FAQ</b><span>Moved to the product page, where shoppers look for detail.</span></div>
+          <div><b>Two color schemes</b><span>Unified on soft greys and navy, with one wordmark everywhere.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-sec" aria-labelledby="h-quality">
+      <div><div class="k">07</div><h2 id="h-quality">Accessibility and quality</h2></div>
+      <div class="cs-body">
+        <ul>
+          <li>Every image has descriptive alt text, and the letter picker works with a keyboard.</li>
+          <li>Motion respects the "reduce motion" setting; the intro is skipped for those visitors.</li>
+          <li>Mouse-only interactions are switched off on touch screens.</li>
+          <li>Text contrast was measured and adjusted to meet accessibility guidelines (WCAG AA).</li>
+          <li>The bag is saved in the browser, so it follows the shopper from page to page.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="cs-sec" aria-labelledby="h-tools">
+      <div><div class="k">08</div><h2 id="h-tools">Tools and credits</h2></div>
+      <div class="cs-body">
+        <p>Product photography was generated with Nano Banana from my own art-direction prompts, then selected and placed by me. The site was built in HTML, CSS and JavaScript with AI coding assistance (Claude); I set the direction, made the design decisions and reviewed every change. The letter intro is inspired by the Glyph Portal component by Christian Katzmann on 21st.dev (MIT license).</p>
+      </div>
+    </section>
+
+    <section class="cs-sec" aria-labelledby="h-next">
+      <div><div class="k">09</div><h2 id="h-next">What I'd test next</h2></div>
+      <div class="cs-body">
+        <ul>
+          <li>Do first-time visitors understand "base and booster" without reading the ritual section?</li>
+          <li>Does the Discovery Set or the scent finder lead more people to a first purchase?</li>
+          <li>Do people use the letter picker, or scroll straight past it?</li>
+        </ul>
+        <div class="links">
+          <a class="btn btn-dark" href="index.html">View the site</a>
+          <a class="btn btn-line" href="product.html">Product page</a>
+          <a class="btn btn-line" href="finder.html">Scent finder</a>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="legal"><span>Velluma is a concept project by Ashlund Gibson. Not a real brand.</span><span><a href="index.html">Back to the site</a></span></div>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>
