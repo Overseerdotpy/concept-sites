@@ -542,7 +542,7 @@ function go() {
   S.view = v;
   VIEWS.forEach(([k]) => $("v-" + k).classList.toggle("on", k === v));
   $("vt").textContent = VIEWS.find(x => x[0] === v)[1];
-  document.title = (v === "overview" ? "" : VIEWS.find(x => x[0] === v)[1] + " · ") + "STRATA ops console";
+  document.title = (v === "overview" ? "" : VIEWS.find(x => x[0] === v)[1] + " · ") + "Strata ops console";
   renderNav(); render();
 }
 
