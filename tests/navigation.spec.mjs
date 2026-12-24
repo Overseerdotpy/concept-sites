@@ -5,6 +5,7 @@ test('the hub lists every project and each link opens the right page', async ({ 
   const expected = [
     ['Landing page', 'obsidra/', /Obsidra/], ['Dashboard', 'obsidra/dashboard/', /h100-07/], ['Case study', 'obsidra/case-study/', /Obsidra case study/],
     ['Landing page', 'amberline/', /Amberline/], ['App home', 'amberline/app/', /Home · Amberline/], ['Logo guidelines', 'amberline/logo/', /logo/i], ['Case study', 'amberline/case-study/', /Amberline case study/],    ['Open the project', 'northvale/', /Northvale Expeditions/], ['Website', 'northvale/site/', /Northvale Expeditions — guided alpine trips/], ['Book a trip', 'northvale/book/', /Book your trip/], ['Case study', 'northvale/case-study/', /Northvale Expeditions case study/], ['Single file', 'northvale/standalone/', /Northvale · Landing page/],
+    ['Website', 'strata/', /Strata/], ['Ops console', 'strata/console/', /Strata ops console/],
     ['Website', 'velluma/', /Velluma · Wear the weather/], ['Product page', 'velluma/product.html', /Velluma/], ['Scent finder', 'velluma/finder.html', /Scent Finder \| Velluma/], ['Case study', 'velluma/case-study.html', /Velluma case study/],
   ];
   for (const [label, href, title] of expected) {
@@ -15,7 +16,7 @@ test('the hub lists every project and each link opens the right page', async ({ 
     await expect(page).toHaveTitle(title);
     await page.goBack();
   }
-  await expect(page.locator('.card')).toHaveCount(5);
+  await expect(page.locator('.card')).toHaveCount(6);
 });
 
 test('the hub links out to TRAVL, its case study, story and source', async ({ page }) => {

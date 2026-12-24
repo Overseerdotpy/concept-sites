@@ -27,4 +27,6 @@ export const PAGES = [
   { path: '/velluma/finder.html', name: 'velluma scent finder', project: 'velluma', app: true },
   { path: '/velluma/checkout.html', name: 'velluma checkout', project: 'velluma', app: true },
   { path: '/velluma/case-study.html', name: 'velluma case study', project: 'velluma' },
+  { path: '/strata/', name: 'strata landing', project: 'strata' },
+  { path: '/strata/console/', name: 'strata ops console', project: 'strata', app: true },
 ];

@@ -1,6 +1,6 @@
 # Concept sites
 
-**Websites and product UI, designed, built and tested.** Five concept brands, each with a landing page, a product screen and a case study. Static HTML, CSS and JavaScript, with automated tests on every page and a deploy that only runs when they pass.
+**Websites and product UI, designed, built and tested.** Six concept brands, each with a landing page, a product screen and a case study. Static HTML, CSS and JavaScript, with automated tests on every page and a deploy that only runs when they pass.
 
 **Live:** https://overseerdotpy.github.io/concept-sites/
 
@@ -12,6 +12,7 @@
 
 | Project | Industry | What it is | Pages |
 | --- | --- | --- | --- |
+| **Strata** | Data centers and cloud | A Dallas colocation brand: a 3D building you take apart layer by layer, a rack builder that adds up power, heat and weight and picks your plan, live portal readings, and a staff ops console with a floor map, ticket queue and door log, for phone and desktop. | [Website](site/strata/index.html), [ops console](site/strata/console/index.html) |
 | **Velluma** | Beauty and fragrance | A perfume store that helps you choose a scent you can't smell: a letter-zoom intro, five numbered "weather" scents, a scent finder, a $24 discovery set, a reviews coverflow and checkout, tailored for phone and desktop. | [Website](site/velluma/index.html), [product page](site/velluma/product.html), [scent finder](site/velluma/finder.html), [checkout](site/velluma/checkout.html), [case study](site/velluma/case-study.html) |
 | **Northvale Expeditions** | Travel and outdoor | A guiding company: brand, website, booking flow and traveler's trip page, with a case study. All five parts open in [one tabbed page](site/northvale/index.html). | [Website](site/northvale/site/index.html), [booking](site/northvale/book/index.html), [trip page](site/northvale/trip/index.html), [case study](site/northvale/case-study/index.html), [brand](site/northvale/brand/system/index.html), [single file](site/northvale/standalone/index.html) |
 | **Obsidra** | Cloud infrastructure | A GPU cloud that bills by the second. Brand identity, design system, product UI. | [Landing page](site/obsidra/index.html), [dashboard](site/obsidra/dashboard/index.html), [case study](site/obsidra/case-study/index.html) |
@@ -22,6 +23,20 @@
 | --- | --- |
 | ![Northvale: choosing a departure on the website opens the booking with that trip and date](docs/screenshots/10-northvale-booking.jpg) | ![Northvale's light beam footer](docs/screenshots/11-northvale-footer.jpg) |
 | ![Obsidra dashboard, scaling to 16 GPUs](docs/screenshots/04-obsidra-dashboard.jpg) | ![Amberline app, filtered to overdue invoices](docs/screenshots/06-amberline-app.jpg) |
+
+### Strata
+
+![Strata: "Infrastructure you can see." over an aisle of server racks with live readings](docs/screenshots/16-strata.jpg)
+
+| | |
+| --- | --- |
+| ![Strata ops console overview with live facility readings, alarms and the ticket queue](docs/screenshots/17-strata-console.jpg) | ![Strata ops console floor map of 72 racks coloured by power use](docs/screenshots/18-strata-floor.jpg) |
+
+![Strata on a phone: the landing page and the ops console's overview, ticket queue and floor map](docs/screenshots/19-strata-mobile.jpg)
+
+- **The building, in layers:** a 3D model of DAL1 comes apart as you scroll: power, cooling, data hall, network, security.
+- **Rack builder:** add servers and watch power, heat and weight add up; it picks the plan and price. On phones, a summary bar follows you while you build.
+- **Ops console:** the staff side. Live facility readings and alarms, a remote-hands queue with SLA countdowns, a data hall map you can colour by power, temperature or customer, customers by revenue and power use, and a live door log with badge approvals.
 
 ### Velluma
 
@@ -134,6 +149,7 @@ Northvale has no server, and neither does the rest of this site: it is static fi
 site/                  everything that gets deployed
   index.html           the hub page
   assets/              thumbnails and link-preview images
+  strata/              landing page, plus console/ (staff ops console)
   velluma/             landing page, product, finder, checkout and case study
   northvale/           combined page, plus site/, book/, trip/, case-study/, brand/
     standalone/        the whole project as one HTML file
