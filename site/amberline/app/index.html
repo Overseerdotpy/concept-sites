@@ -87,7 +87,7 @@ h1,h2,h3{margin:0;font-weight:600;text-wrap:balance}
 p{margin:0}
 .wrap{max-width:1180px;margin:0 auto;padding-left:24px;padding-right:24px}
 .money{font-weight:600;letter-spacing:-.02em;white-space:nowrap}
-.cents{font-size:.6em;font-weight:500;color:var(--fg-muted);letter-spacing:0}
+.cents{font-size:max(.6em,12px);font-weight:500;color:var(--fg-muted);letter-spacing:0}
 .ref{font-feature-settings:"zero" 1}
 
 /* Buttons */
@@ -480,9 +480,9 @@ dialog::backdrop{background:rgba(10,18,11,.45)}
   var $ = function (id) { return document.getElementById(id); };
   var MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   var TODAY = new Date(2026, 9, 15);
-  var POT_GOAL = 5200, nextId = 149, paidEarlier = AL.paidEarlier, pot, inv, feed, potItems;
+  var POT_GOAL = 5200, nextId = 149, pot, inv, feed, potItems;
   function toDash(b) {
-    return { id: b.id, client: b.client, desc: b.items[0][0] + (b.items.length > 1 ? " +" + (b.items.length - 1) + " more" : ""), amt: AL.amount(b), due: AL.parse(b.due), state: b.state, note: b.note };
+    return { id: b.id, client: b.client, desc: b.items[0][0] + (b.items.length > 1 ? " +" + (b.items.length - 1) + " more" : ""), amt: AL.amount(b), due: AL.parse(b.due), state: b.state, note: b.note, thisMonth: AL.paidThisMonth(b) };
   }
   function sync() {
     inv = AL.bills().map(toDash);
@@ -531,10 +531,10 @@ dialog::backdrop{background:rgba(10,18,11,.45)}
   }
 
   function renderSummary() {
-    var pd = sum("paid"), ins = sum("in"), lt = sum("late"), dr = sum("draft");
+    var pd = inv.filter(function (i) { return i.thisMonth; }).reduce(function (a, i) { return a + i.amt; }, 0), ins = sum("in"), lt = sum("late"), dr = sum("draft");
     setMoney("s-coming", ins + lt);
     $("s-coming-n").textContent = (count("in") + count("late")) + " bills on their way";
-    setMoney("s-paid", pd + paidEarlier);
+    setMoney("s-paid", pd);
     setMoney("s-pot", pot);
     setMoney("s-late", lt);
     $("s-late-n").textContent = count("late") ? count("late") + (count("late") === 1 ? " bill needs a nudge" : " bills need a nudge") : "Nothing overdue";

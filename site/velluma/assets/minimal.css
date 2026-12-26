@@ -28,7 +28,7 @@ footer .mark{width:150px;color:var(--bone)}
   font-size:0;line-height:0;color:transparent}
 
 /* the floating bag stays clear of text on phones */
-@media (max-width:760px){.float-cart{top:auto;bottom:16px;right:16px}}
+@media (max-width:760px){.float-cart{top:auto;bottom:16px;right:16px}.float-cart.is-empty{opacity:0;visibility:hidden}}   /* and out of the way until there is something in it */
 
 /* small "about this project" line in every footer */
 .legal a{color:inherit;text-decoration:underline;text-underline-offset:3px}

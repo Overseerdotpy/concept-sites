@@ -37,6 +37,21 @@ test.describe('app home', () => {
     expect(await rows(page)).toBe(3);
   });
 
+  test('"Paid this month" and the October bar agree, and count only money that arrived in October', async ({ page }) => {
+    const both = async () => [money(await text(page, '#s-paid')), money(await text(page, '#l-paid'))];
+    expect(await both(), 'the $2,100 bill paid on 30 September is left out').toEqual([3150, 3150]);
+    await page.locator('#rows button', { hasText: 'Mark paid' }).first().click();
+    const [stat, bar] = await both();
+    expect(stat).toBeGreaterThan(3150);
+    expect(bar).toBe(stat);
+  });
+
+  test('cents are never smaller than 12px', async ({ page }) => {
+    const sizes = await page.$$eval('.cents', (els) => els.map((e) => parseFloat(getComputedStyle(e).fontSize)));
+    expect(sizes.length).toBeGreaterThan(5);
+    expect(Math.min(...sizes)).toBeGreaterThanOrEqual(12);
+  });
+
   test('reminding an overdue client confirms and updates the row', async ({ page }) => {
     await filter(page, 'Overdue');
     await page.locator('#rows button', { hasText: 'Remind' }).first().click();

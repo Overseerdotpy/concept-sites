@@ -48,6 +48,7 @@
     listeners.forEach(fn => { try { fn(); } catch (e) {} });
     const list = $('bag-list'), count = bag.reduce((a, i) => a + i.q, 0), sub = bag.reduce((a, i) => a + i.q * i.p, 0);
     document.querySelectorAll('.cart .n').forEach(el => el.textContent = count);
+    document.querySelectorAll('.float-cart').forEach(el => el.classList.toggle('is-empty', !count));
     document.querySelectorAll('.cart').forEach(el => el.setAttribute('aria-label', 'Bag, ' + count + ' item' + (count === 1 ? '' : 's')));
     if (!list) return;
     list.innerHTML = bag.length ? '' : '<li class="empty" style="display:block;border:0">Your bag is empty. Start with the Discovery Set and smell all five.</li>';

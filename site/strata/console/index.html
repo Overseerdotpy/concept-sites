@@ -561,7 +561,7 @@ function renderOverview() {
   ];
   $("kpis").innerHTML = K.map(k => `<div class="kpi ${k[0]}"><small>${k[1]}</small><b>${k[2]}<i>${k[3]}</i></b><span>${k[4]}</span></div>`).join("");
   const live = S.alarms.filter(a => !S.acks[a.id]);
-  $("ov-state").textContent = live.some(a => a.sev === "") ? "running, one alarm" : "running";
+  $("ov-state").textContent = live.length ? "running, " + (["", "one", "two", "three"][live.length] || live.length) + " alarm" + (live.length > 1 ? "s" : "") : "running";
   $("ov-sum").textContent = "DAL1 is on both utility feeds and the generators are on standby. " + (p1 ? p1 + " urgent ticket" + (p1 > 1 ? "s" : "") + " in the queue." : "No urgent tickets.");
   $("al-count").textContent = live.length ? live.length + " active" : "All clear";
   $("alarms").innerHTML = S.alarms.map(a => `<li class="${S.acks[a.id] ? "ack" : ""}"><span class="sev ${a.sev}" aria-hidden="true"></span><div><b>${esc(a.t)}</b><span>${esc(a.d)}${S.acks[a.id] ? " · acknowledged" : ""}</span></div>

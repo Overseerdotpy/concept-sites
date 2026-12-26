@@ -12,7 +12,7 @@
 
 | Project | Industry | What it is | Pages |
 | --- | --- | --- | --- |
-| **Strata** | Data centers and cloud | A Dallas colocation brand: a 3D building you take apart layer by layer, a rack builder that adds up power, heat and weight and picks your plan, live portal readings, and a staff ops console with a floor map, ticket queue and door log, for phone and desktop. | [Website](site/strata/index.html), [ops console](site/strata/console/index.html) |
+| **Strata** | Data centers and cloud | A Dallas colocation brand: a 3D building you take apart layer by layer, a rack builder that adds up power, heat and weight and picks your plan, live portal readings, and a staff ops console with a floor map, ticket queue and door log, for phone and desktop. | [Website](site/strata/index.html), [ops console](site/strata/console/index.html), [case study](site/strata/case-study/index.html) |
 | **Velluma** | Beauty and fragrance | A perfume store that helps you choose a scent you can't smell: a letter-zoom intro, five numbered "weather" scents, a scent finder, a $24 discovery set, a reviews coverflow and checkout, tailored for phone and desktop. | [Website](site/velluma/index.html), [product page](site/velluma/product.html), [scent finder](site/velluma/finder.html), [checkout](site/velluma/checkout.html), [case study](site/velluma/case-study.html) |
 | **Northvale Expeditions** | Travel and outdoor | A guiding company: brand, website, booking flow and traveler's trip page, with a case study. All five parts open in [one tabbed page](site/northvale/index.html). | [Website](site/northvale/site/index.html), [booking](site/northvale/book/index.html), [trip page](site/northvale/trip/index.html), [case study](site/northvale/case-study/index.html), [brand](site/northvale/brand/system/index.html), [single file](site/northvale/standalone/index.html) |
 | **Obsidra** | Cloud infrastructure | A GPU cloud that bills by the second. Brand identity, design system, product UI. | [Landing page](site/obsidra/index.html), [dashboard](site/obsidra/dashboard/index.html), [case study](site/obsidra/case-study/index.html) |
@@ -37,6 +37,7 @@
 - **The building, in layers:** a 3D model of DAL1 comes apart as you scroll: power, cooling, data hall, network, security.
 - **Rack builder:** add servers and watch power, heat and weight add up; it picks the plan and price. On phones, a summary bar follows you while you build.
 - **Ops console:** the staff side. Live facility readings and alarms, a remote-hands queue with SLA countdowns, a data hall map you can colour by power, temperature or customer, customers by revenue and power use, and a live door log with badge approvals.
+- **Case study:** [why the building comes apart, how the rack builder picks a plan, and what the staff see](site/strata/case-study/index.html).
 
 ### Velluma
 
@@ -79,14 +80,17 @@ npm run report                  # open the HTML report
 
 | Spec | What it proves |
 | --- | --- |
-| `pages` | Every page loads without errors, has a title, a description, a language and one `h1`; no private or dead placeholder links; every same-site link, image, script and stylesheet resolves; no horizontal scroll at 320, 390 and 1360px; reduced motion is respected; every page has a complete link preview whose image exists at 1200×630 |
+| `pages` | Every page loads without errors, has a title, a description, a language and one visible `h1`; no private or dead placeholder links; every same-site link, image, script and stylesheet resolves; no horizontal scroll at 320, 390 and 1360px; reduced motion is respected; every page has a complete link preview whose image exists at 1200×630 |
 | `a11y` | axe-core (WCAG 2.0/2.1 A and AA) finds no serious or critical issues on any page |
 | `hub` | Thumbnails load and keep their shape, every card names its industry and has its summary, tags and links, the skip link works |
 | `navigation` | Each hub link opens the right page, case studies link to their project's pages and back to the hub, disabled screens in the mockups do nothing |
 | `northvale` | Tabs, keyboard use and deep links; each page keeps its state while you look at another; the website, booking and trip pages hand data to each other; a full booking from website to trip page; every page still works on its own; exactly one footer on the combined page, with the website's links carried over; the light beam footer: a slow shaft of light, a pointer glow, a wordmark cropped by the bottom edge, and stillness for reduced motion; behind the scenes: nothing is sent anywhere, the waitlist, seat limits, price and deposit maths, kit rental, card validation, and checklist progress saved per booking |
 | `northvale-standalone` | The single file: self-contained (no outside scripts, no private links, no provenance data), the intro plays out and can be skipped, the tab bar by keyboard and with Back and Forward, one light beam footer on the four pages that end in one and none on the rest, every footer link (including links that cross pages), the beam and pointer glow, all the booking rules, nothing sent anywhere, saved trip progress, accessibility on every page, and no sideways scroll at four widths |
 | `obsidra` | Live billing, Pause stops only the log feed, scaling price math for 4, 8, 16 and 32 GPUs, the stop dialog, keyboard access to the command lines |
-| `amberline` | Filters partition the invoices, amount validation (malformed amounts rejected, normal formats accepted), sending and drafting invoices, the 25% tax-pot rule, reminders |
+| `amberline` | Filters partition the invoices, amount validation (malformed amounts rejected, normal formats accepted), sending and drafting invoices, the 25% tax-pot rule, reminders, "Paid this month" matching the October bar, no cents under 12px |
+| `northvale-website` | The phone menu, elevation chart labels that never overlap, a readout that stays inside its card, a short first-visit intro |
+| `strata` | The console headline counts the same alarms as the list; the case study quotes the numbers the rack builder gives |
+| `velluma` | The home page's wear times cover every scent; the floating bag stays hidden on phones while it is empty |
 
 Several of the fixes below came straight out of this suite (the invoice amounts, the booking link that never carried the booking, the sideways scroll on phones, the stretched hub thumbnails). Their regression tests fail on the original code and pass on the fixed code.
 
@@ -149,7 +153,7 @@ Northvale has no server, and neither does the rest of this site: it is static fi
 site/                  everything that gets deployed
   index.html           the hub page
   assets/              thumbnails and link-preview images
-  strata/              landing page, plus console/ (staff ops console)
+  strata/              landing page, plus console/ (staff ops console) and case-study/
   velluma/             landing page, product, finder, checkout and case study
   northvale/           combined page, plus site/, book/, trip/, case-study/, brand/
     standalone/        the whole project as one HTML file
@@ -173,7 +177,7 @@ There's no build step. `site/` is deployed as it is.
 ## Roadmap
 
 1. Move the Northvale website's photographs out of the HTML into compressed files.
-2. More projects in the same pattern (Strata, Postwright).
+2. More projects in the same pattern (Postwright).
 3. Self-host the fonts.
 4. Rename the Obsidra dashboard's "Pause" so it can't read as pausing billing.
 

@@ -35,6 +35,21 @@ test('the skip link jumps to the projects and the nav reaches them', async ({ pa
   await expect(page.locator('#work')).toBeInViewport();
 });
 
+test('the intro counts the brands correctly, and every one of them has a case study', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('.lede')).toContainText('Six concept brands');
+  const cards = await page.locator('.card').all();
+  expect(cards).toHaveLength(6);
+  for (const card of cards) await expect(card.locator('.links a', { hasText: /^Case study$/ })).toHaveCount(1);
+});
+
+test('the nav reaches the About section, which links to LinkedIn', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('header nav a', { hasText: 'About' }).click();
+  await expect(page.locator('#about')).toBeInViewport();
+  await expect(page.locator('#about a', { hasText: 'LinkedIn' })).toHaveAttribute('href', 'https://www.linkedin.com/in/ashlundgibson/');
+});
+
 test('the hub says what the work is, in the same words as the preview card', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Websites and product UI, designed, built and tested.');

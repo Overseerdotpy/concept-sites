@@ -6,7 +6,6 @@
   var KEY = "amberline:demo:v1";
   var TODAY = new Date(2026, 9, 15);
   var EARLIER_POT = 2499.5;     // tax saved earlier this quarter (Jul to Sep)
-  var PAID_EARLIER = 4070;      // paid this month before these bills
   function iso(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
   function parse(s) { if (!s) return null; var p = s.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
   function seed() {
@@ -50,7 +49,9 @@
     get: get,
     feed: function () { return load().feed.slice(); },
     pot: function () { return EARLIER_POT + load().bills.reduce(function (a, b) { return a + (b.state === "paid" ? (b.tax || 0) : 0); }, 0); },
-    earlierPot: EARLIER_POT, paidEarlier: PAID_EARLIER,
+    earlierPot: EARLIER_POT,
+    // money that arrived in October: a bill paid on 30 Sep is paid, but not this month
+    paidThisMonth: function (b) { return b.state === "paid" && (b.paidOn === "Today" || / Oct$/.test(b.paidOn || "")); },
     potItems: function () {
       var list = load().bills.filter(function (b) { return b.state === "paid" && b.tax; }).map(function (b) { return [b.client, b.paidOn || "Today", b.tax, b.id, amt(b)]; });
       return list.concat([["Earlier this quarter", "Jul to Sep", EARLIER_POT, 0, 9998]]);

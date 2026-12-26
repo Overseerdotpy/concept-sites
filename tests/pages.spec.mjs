@@ -22,7 +22,8 @@ for (const { path, name, app, standalone } of PAGES) {
       expect(desc.length).toBeLessThan(200);
       await expect(page.locator('html')).toHaveAttribute('lang', 'en');
       // the standalone file is a shell: its headings live inside its pages, so the shell itself has none
-      if (!standalone) await expect(page.locator('h1')).toHaveCount(1);
+      // step-by-step pages (sign up, new bill) hold one h1 per step and show one step at a time
+      if (!standalone) await expect(page.locator('h1:visible')).toHaveCount(1);
     });
 
     test('has no private links and no dead placeholder links', async ({ page }) => {
