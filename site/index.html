@@ -62,6 +62,14 @@ h2{margin:0 0 36px;font-size:clamp(26px,3vw,38px);letter-spacing:-.02em;font-wei
 .links a.primary{background:var(--navy);color:#fff}
 .links a.primary:hover{background:var(--navy-2)}
 .note{margin:40px 0 0;color:var(--muted);font-size:15px;max-width:44em}
+.about{padding:clamp(48px,6vw,88px) 0}
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px 48px}
+.about p{margin:0;color:var(--muted);max-width:36em}
+.about .big-p{color:var(--navy);font-weight:600;font-size:clamp(20px,2.2vw,26px);line-height:1.35;margin-bottom:14px}
+.about .links{margin-top:22px}
+@media (max-width:760px){.about .wrap{grid-template-columns:minmax(0,1fr)}.about h2{margin-bottom:8px}}
+@media (max-width:420px){header.top{padding:16px 0}header.top nav{gap:0;flex-wrap:nowrap}header.top nav a{padding:10px 8px;font-size:14px}}
+@media (max-width:359px){header.top nav .gh{display:none}}   /* the footer has this link too */
 footer{background:var(--navy);color:#DCE6F7;padding:48px 0}
 footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-end}
 footer a{color:#fff}
@@ -79,7 +87,8 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;gap:22px;flex-wrap:wra
     <a class="me" href="./">Ash</a>
     <nav aria-label="Primary">
       <a href="#work">Work</a>
-      <a href="https://github.com/Overseerdotpy">GitHub</a>
+      <a href="#about">About</a>
+      <a class="gh" href="https://github.com/Overseerdotpy">GitHub</a>
       <a href="mailto:ashlundg1@gmail.com">Contact</a>
     </nav>
   </header>
@@ -90,7 +99,7 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;gap:22px;flex-wrap:wra
     <div class="wrap">
       <p class="kicker">Concept sites by Ash, Dallas</p>
       <h1 id="top-h">Websites and product UI, designed, built and tested.</h1>
-      <p class="lede">Four concept brands, each designed and built end to end: a landing page, a product screen, and a case study that explains the decisions.</p>
+      <p class="lede">Six concept brands, each designed and built end to end: a landing page, a product screen, and a case study that explains the decisions.</p>
     </div>
   </section>
 
@@ -110,6 +119,7 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;gap:22px;flex-wrap:wra
               <a class="primary" href="strata/">Website</a>
               <a href="strata/#builder">Rack builder</a>
               <a href="strata/console/">Ops console</a>
+              <a href="strata/case-study/">Case study</a>
             </div>
           </div>
         </article>
@@ -196,6 +206,20 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;gap:22px;flex-wrap:wra
         </article>
       </div>
       <p class="note">Every brand here is a fictional company I invented to practice end-to-end product design. Nothing is sold, and no real customer data appears anywhere.</p>
+    </div>
+  </section>
+
+  <section class="about" id="about" aria-labelledby="about-h">
+    <div class="wrap">
+      <h2 id="about-h">About</h2>
+      <div>
+        <p class="big-p">I'm Ash Gibson, a UI/UX designer in Dallas.</p>
+        <p>I take a product from the brand to the tested build: the logo, the website, the product screens and the code that runs them. Every project on this page was made that way.</p>
+        <div class="links">
+          <a class="primary" href="https://www.linkedin.com/in/ashlundgibson/">LinkedIn</a>
+          <a href="mailto:ashlundg1@gmail.com">Email me</a>
+        </div>
+      </div>
     </div>
   </section>
 </main>

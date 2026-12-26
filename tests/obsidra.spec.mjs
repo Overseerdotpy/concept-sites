@@ -236,3 +236,12 @@ test.describe('dashboard console sections', () => {
     for (const b of await page.locator('.tabs-m button').all()) expect((await b.boundingBox()).height).toBeGreaterThanOrEqual(44);
   });
 });
+
+test('GPU tiles always fill their rows', async ({ page }) => {
+  await page.goto('/obsidra/dashboard/');
+  for (const width of [390, 900, 1360]) {
+    await page.setViewportSize({ width, height: 900 });
+    const cols = await page.locator('#gpus').evaluate((g) => getComputedStyle(g).gridTemplateColumns.split(' ').length);
+    expect(8 % cols, `${cols} per row at ${width}px`).toBe(0);
+  }
+});

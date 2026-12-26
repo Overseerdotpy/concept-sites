@@ -30,8 +30,8 @@
   const rp = document.querySelector('.ritual-pin');
   const steps = rp ? [...rp.querySelectorAll('.rp-steps li')] : [];
   const oil = document.getElementById('rp-oil'), mist = document.getElementById('rp-mist'), read = document.getElementById('rp-read');
-  const READ = ['Oil alone · 5–7 hrs', 'Oil + mist · 7–9 hrs', 'The full day · up to 9 hrs'];
-  const OIL = 58, MIST = 17;                       // 7 h and +2 h on a 12 h scale
+  const READ = ['Oil alone · 5–10 hrs', 'Oil + mist · 7–12 hrs', 'The full day · up to 12 hrs'];
+  const OIL = 83, MIST = 17;                       // 10 h and +2 h on a 12 h scale: No. 4, the longest-lasting scent
   let stage = -1, shownStatic = false;
   const pinned = () => !still && innerWidth >= 900 && innerHeight >= 640;
   function ritual() {
@@ -44,7 +44,7 @@
         shownStatic = true;
         steps.forEach(li => li.classList.add('on'));
         oil.style.width = OIL + '%'; mist.style.width = MIST + '%';
-        read.textContent = 'Oil alone 5–7 hrs · layered 7–9 hrs';
+        read.textContent = 'Oil alone 5–10 hrs · layered 7–12 hrs';
       }
       return;
     }

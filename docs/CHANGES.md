@@ -63,6 +63,24 @@ The file is the version you uploaded, with these changes made before it was adde
 | The embedded logo provenance data was removed (seven blocks, about 60 KB). | It leaked into the case study's heading text. |
 | GSAP and ScrollTrigger are inside the file instead of loaded from a CDN. | Offline or on a restricted network the title letters' scroll animation did not run. |
 
+## UX review fixes (December 2026)
+| Page | Change | Why |
+| --- | --- | --- |
+| Hub | The intro says six brands. New About section. | It said four, and the page said little about who made the work. |
+| Strata case study (new) | Linked from the hub and the landing page's footer. | The hub promises a case study for every brand and Strata had none. |
+| Strata console | The headline counts every unacknowledged alarm. | It said "one alarm" beside a list of three. |
+| Northvale website | On phones, hut names sit beside their icons, height labels move to the right, and the drag readout stops at the card's edges. | Labels collided and the readout was cut off. |
+| Northvale website | A menu button below 860px, with the four section links. | The links disappeared from the bar with nothing in their place. |
+| Northvale website | The first-visit intro is one turn instead of two and ends by the clock in under 2 seconds. | It ran for more than 7. The full version is still the logo animation page. |
+| Amberline app | "Paid this month" and the October bar both count bills paid in October ($3,150). | They read $9,320 and $5,250, and both counted a bill paid on 30 September. |
+| Amberline, all pages | Cents are at least 12px. | They shrank to 8 or 9px beside small amounts. |
+| Amberline, nine pages | Descriptions and link previews added; the pages joined the test list. | They were never checked. |
+| Velluma home | Wear times cover all five scents: oil 5 to 10 hours, layered 7 to 12. | "Up to 9 hours" contradicted the product pages of No. 3 and No. 4. |
+| Velluma, phones | The floating bag is hidden while it is empty. | It covered text. |
+| Obsidra dashboard | GPU tiles sit four to a row, or two on narrower screens. | Eight tiles in rows of six left a gap. |
+
+The Northvale single file is unchanged, so its landing page still has the earlier chart, bar and intro.
+
 ## Design notes (left as designed)
 - **Obsidra dashboard, "Pause".** It pauses the log feed only; the billing clock keeps running, which is correct for a billing product. The button just says "Pause" beside "Stop cluster", so it can read as pausing the meter. "Pause log" would remove the ambiguity.
 - **Lighthouse layout shift.** Lighthouse reports one shift (0.165) on the Amberline app at desktop size and 0.071 on the Obsidra dashboard. A direct layout-shift observer sees none on either page, so I could not reproduce or fix it.
